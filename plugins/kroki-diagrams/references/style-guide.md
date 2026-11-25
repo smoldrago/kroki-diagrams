@@ -35,7 +35,7 @@ Diagrams are usually viewed shrunk to fit a doc column or screen, so a long stri
 
 - Aim for a rendered aspect ratio between 1:2 and 3:1, and about 1600px wide at most. Sequence diagrams may be taller.
 - If left-to-right layout produces a strip, switch to top-down, stack groups into rows with `rank=same` or `together`, move external systems below the main flow instead of after it, or split the diagram.
-- Check the width and height of the rendered SVG before returning it.
+- The render script measures the result and prints a `Warning:` line when it is outside these limits. Fix each warning before returning the diagram.
 
 ## Good Defaults
 

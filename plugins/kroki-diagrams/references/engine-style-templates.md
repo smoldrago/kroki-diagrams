@@ -194,7 +194,7 @@ For medium or large flowcharts, use `subgraph` blocks before writing cross-group
 
 ### Mermaid Gantt
 
-The flowchart init block does not style Gantt charts: they render about 580px wide in a serif font. Use this header instead:
+The flowchart init block does not style Gantt charts: they render about 580px wide in a serif font. The render script adds this header automatically when the source has no init block, and replaces an init block that has no `useWidth`. Copy it yourself only if you need to change it:
 
 ```mermaid
 %%{init: {

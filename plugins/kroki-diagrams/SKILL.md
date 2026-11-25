@@ -16,8 +16,8 @@ Create repository-friendly visual artifacts that stay readable under change. Thi
 4. Choose the output location and folder structure using `references/output-placement.md`.
 5. Apply the readability rules in `references/style-guide.md`, the engine scaffold in `references/engine-style-templates.md`, and the layout constraints in `references/layout-control.md`.
 6. Write the diagram source or structured text artifact.
-7. Render it with `scripts/render_kroki_diagram.py` only if it is a Kroki-backed diagram. Pass `--summary "<one line saying what the diagram shows>"` so the gallery card describes it.
-8. Look at the rendered output before returning it: check its proportions, check for edges passing through nodes or labels, and fix and re-render if needed.
+7. Render it with `scripts/render_kroki_diagram.py` only if it is a Kroki-backed diagram. Pass `--summary "<one line saying what the diagram shows>"`. The script refuses to build the gallery without a summary unless the source has a `title` line.
+8. Fix every `Warning:` the script prints (too wide, too tall) and re-render. Then open the `rendered.png` preview it writes and check for edges passing through nodes or labels.
 9. Let the render step create or update the shared `index.html` in the artifact base unless there is a strong reason not to.
 10. Only emit an `interactive.html` wrapper when the user asks for something clickable or explorable, or when the diagram has more than about 15 nodes. Read `references/interactive-support.md` first.
 11. Re-read the request. Every component, constraint, and grouping the user named must appear. For example, "across two availability zones" means the workloads are drawn in each zone.
@@ -98,6 +98,8 @@ python3 scripts/render_kroki_diagram.py --engine plantuml --input /path/to/<arti
 ```
 
 The gallery and viewer title comes from the artifact folder name, so give the folder a descriptive name.
+
+Every SVG render also writes a `rendered.png` preview (rendered by Kroki, so Mermaid labels are kept) and prints a warning when the diagram is wider than about 1600px, wider than 3:1, or taller than 1:2 (sequence diagrams, Gantt charts and diagrams under 600px are exempt from the shape limits). Mermaid Gantt charts get the tested Gantt header automatically unless the source already sets `useWidth`.
 
 or:
 

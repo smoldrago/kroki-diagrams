@@ -281,7 +281,7 @@ $("kd-fit").addEventListener("click", fit);
 $("kd-actual").addEventListener("click", keys[1]);
 $("kd-copy").addEventListener("click", () => kd.copy(kd.data.link));
 $("kd-search").addEventListener("input", list);
-window.addEventListener("pageshow", list);
+window.addEventListener("pageshow", (event) => event.persisted || list());
 window.addEventListener("resize", apply);
 window.addEventListener("hashchange", fromHash);
 fromHash();

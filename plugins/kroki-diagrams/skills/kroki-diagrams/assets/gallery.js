@@ -101,7 +101,7 @@ const find = () => {
   draw();
 };
 search.addEventListener("input", find);
-window.addEventListener("pageshow", find);
+window.addEventListener("pageshow", (event) => event.persisted || find());
 document.addEventListener("keydown", (event) => {
   if (event.key === "/" && document.activeElement !== search) {
     event.preventDefault();

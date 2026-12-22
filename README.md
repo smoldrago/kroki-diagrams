@@ -1,10 +1,12 @@
 <p>
-  <img src="banner.png" alt="Kroki Diagrams overview banner" width="1200">
+  <img src="banner.jpg" alt="The words kroki-diagrams next to a flow diagram, both made of cut paper" width="1200">
 </p>
 
 # kroki-diagrams
 
 An agent skill that turns code, documentation, or a description into clean, readable diagrams. The diagrams live in your repository as source text and are rendered through [Kroki](https://kroki.io/).
+
+https://github.com/user-attachments/assets/672ae406-8be5-4567-829e-8a3146ee8e04
 
 The skill gives a coding agent the whole diagram workflow, not only "render this text":
 

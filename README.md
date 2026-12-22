@@ -34,11 +34,16 @@ It works in Claude Code, pi, omp, and the Antigravity CLI (`agy`).
 ## Requirements
 
 - `python3` 3.9 or newer. Nothing to install: the tools use only the standard library.
-- A Kroki server. By default the tools use the public `https://kroki.io`. To use your own server, set `KROKI_URL`:
+- A Kroki server. The default is the public `https://kroki.io`, so there is nothing to set up.
+
+  A local server is optional and recommended if you make many diagrams or work on private systems: it is faster, and the diagram text stays on your machine. It needs Docker and about 6 GB of disk space. From a clone of this repository:
 
   ```bash
-  export KROKI_URL=http://localhost:8000
+  docker compose up -d
+  export KROKI_URL=http://localhost:8010
   ```
+
+  Put the `export` line in your shell profile to keep it. `compose.yaml` opens port 8010 to your machine only, and Docker starts the server again after a restart. `docker compose down` removes it.
 
 - A browser, to open the generated viewer and gallery pages. They work from the file system, without a server and without network access.
 
@@ -185,10 +190,9 @@ git config core.hooksPath .githooks
 python3 tools/lint.py
 docker compose up -d
 KROKI_URL=http://localhost:8010 python3 e2e.py
-docker compose down
 ```
 
-`compose.yaml` starts a local Kroki server on port 8010, reachable only from your machine. The e2e script takes about one minute with it and about six minutes against `https://kroki.io`.
+The e2e script takes about one minute with the local server and about six minutes against `https://kroki.io`.
 
 `tools/lint.py` needs `ruff` and `eslint` on the `PATH`. `e2e.py` needs a reachable Kroki server (`KROKI_URL`, default `https://kroki.io`), `node` 22 or newer and `chromium` (or another Chromium-based browser in `CHROME_BIN`) to drive the generated pages, and the `claude` CLI to validate and install the plugin (in a throwaway configuration directory).
 

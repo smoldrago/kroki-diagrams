@@ -9,7 +9,7 @@ Work autonomously until every requirement in `SPEC.md` is done. Do not stop to a
 - A **PR** is a local branch named `pr/NNN-short-slug` (NNN = 001, 002, ...). Only the operator pushes to the public remote. Split the work into PRs of a reviewable size.
 - A PR is merged into `main` with `git merge --no-ff`, after the full PR workflow below is complete.
 - The **e2e script** is one script in the repository (you choose the name) that runs the real tools against the real Kroki server at `KROKI_URL` and checks the real output files.
-- For development, use the local Kroki server: `docker compose up -d`, then `KROKI_URL=http://localhost:8010` for the render tool and the e2e script. Stop it with `docker compose down` when you are done.
+- For development, use the local Kroki server: `docker compose up -d`, then `KROKI_URL=http://localhost:8010` for the render tool and the e2e script. Leave it running: the operator's installed skill uses the same server.
 
 ## Rules
 

@@ -3,6 +3,7 @@ name: kroki-local
 services:
   kroki:
     image: yuzutech/kroki
+    restart: unless-stopped
     environment:
       KROKI_SAFE_MODE: secure
       KROKI_MERMAID_HOST: mermaid
@@ -13,3 +14,4 @@ services:
 
   mermaid:
     image: yuzutech/kroki-mermaid
+    restart: unless-stopped

@@ -13,6 +13,7 @@ the result of every "eval" step. Used by e2e.py to drive the generated pages lik
 
 steps: {"eval": "js expression"} | {"click": [x, y]} | {"clickOn": "css selector"} | {"drag": [x1, y1, x2, y2]}
        | {"wheel": [x, y, deltaY]} | {"key": "Escape"} | {"type": "text"} | {"size": [width, height]}
+       | {"navigate": "js expression that opens another page"}
 The run fails after 60 seconds.
 environment: CHROME_BIN (default: chromium)`);
   process.exit(url === "--help" ? 0 : 1);
@@ -86,6 +87,14 @@ const actions = {
     await send("Input.dispatchKeyEvent", { type: "keyUp", key }, page);
   },
   type: (page, text) => send("Input.insertText", { text }, page),
+  async navigate(page, expression) {
+    const before = await actions.eval(page, "location.href");
+    await actions.eval(page, `setTimeout(() => { ${expression}; })`);
+    const arrived = `location.href !== ${JSON.stringify(before)} && document.readyState === "complete"`;
+    while (!await actions.eval(page, arrived).catch(() => false)) {
+      await new Promise((done) => setTimeout(done, 50));
+    }
+  },
   size: (page, [width, height]) =>
     send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false }, page),
 };

@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="kroki-diagrams viewer">
+<title>PR 010: search after Back</title>
+<style>[hidden] {
+  display: none !important;
+}
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --ink: #1f2937;
+  --muted: #64748b;
+  --line: #d9e0e8;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --soft: #e8effc;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.06);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0e131a;
+  --panel: #161d27;
+  --ink: #e6eaf0;
+  --muted: #94a3b8;
+  --line: #283341;
+  --accent: #6ea8fe;
+  --accent-ink: #0e131a;
+  --soft: #1c2a40;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.paper {
+  background: #ffffff;
+}
+[data-theme="dark"] .paper {
+  background: #141414;
+}
+[data-theme="dark"] .diagram {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+button,
+input,
+.button {
+  font: inherit;
+  color: inherit;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+button:hover,
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+input[type="search"] {
+  height: 32px;
+  width: 100%;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.bar h1 {
+  min-width: 6ch;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spacer {
+  flex: 1;
+}
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.muted {
+  color: var(--muted);
+}
+#kd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: 90vw;
+  overflow-wrap: anywhere;
+  background: var(--ink);
+  color: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+#kd-toast.show {
+  opacity: 1;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#kd-zoom {
+  min-width: 44px;
+  text-align: center;
+}
+#kd-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+#kd-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 260px;
+  padding: 12px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+#kd-nodes {
+  flex: 1;
+  min-height: 80px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+#kd-nodes button,
+#kd-detail button {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+  white-space: normal;
+}
+#kd-nodes button[aria-pressed="true"],
+#kd-detail button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+#kd-detail {
+  max-height: 45%;
+  padding-top: 10px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+#kd-detail h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+#kd-detail h3 {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#kd-detail .out {
+  color: #ea580c;
+}
+#kd-detail .in {
+  color: #0891b2;
+}
+#kd-detail .link {
+  color: #7c3aed;
+}
+#kd-stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: grab;
+  outline-offset: -2px;
+  touch-action: none;
+  user-select: none;
+}
+#kd-stage.dragging {
+  cursor: grabbing;
+}
+#kd-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+#kd-canvas svg {
+  display: block;
+  max-width: none;
+  line-height: normal;
+}
+#kd-canvas svg * {
+  box-sizing: content-box;
+}
+#kd-canvas foreignObject {
+  overflow: visible;
+}
+#kd-minimap {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: crosshair;
+  z-index: 2;
+}
+[data-theme="dark"] #kd-minimap {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+#kd-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#kd-window {
+  position: absolute;
+  border: 2px solid #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  pointer-events: none;
+}
+#kd-keys {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+[data-kd-node] {
+  cursor: pointer;
+}
+[data-kd-node] * {
+  pointer-events: all;
+}
+.kd-dim {
+  opacity: 0.14;
+}
+.kd-sel {
+  filter: drop-shadow(0 0 2px #2563eb) drop-shadow(0 0 7px #2563eb);
+}
+.kd-out {
+  --kd-edge: #ea580c;
+}
+.kd-in {
+  --kd-edge: #0891b2;
+}
+.kd-link {
+  --kd-edge: #7c3aed;
+}
+path.kd-on,
+.kd-on path,
+.kd-on line,
+.kd-on polyline {
+  stroke: var(--kd-edge) !important;
+  stroke-width: 2.6px !important;
+}
+.kd-on polygon:not([fill="none"]) {
+  stroke: var(--kd-edge) !important;
+  fill: var(--kd-edge) !important;
+}
+.kd-on text {
+  fill: var(--kd-edge) !important;
+  font-weight: bold;
+}
+.kd-flow {
+  stroke-dasharray: 9 6 !important;
+  animation: kd-flow 0.6s linear infinite;
+}
+.kd-rev {
+  animation-direction: reverse;
+}
+@keyframes kd-flow {
+  from {
+    stroke-dashoffset: 15;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kd-flow {
+    animation: none;
+  }
+}
+@media (max-width: 720px) {
+  #kd-layout {
+    flex-direction: column;
+  }
+  #kd-side {
+    width: auto;
+    max-height: 40%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #kd-nodes {
+    min-height: 40px;
+  }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>PR 010: search after Back</h1>
+  <span class="tag" id="kd-engine"></span>
+  <span class="muted" id="kd-level"></span>
+  <span class="spacer"></span>
+  <button id="kd-out" title="Zoom out ( - )">−</button>
+  <span class="muted" id="kd-zoom"></span>
+  <button id="kd-in" title="Zoom in ( + )">+</button>
+  <button id="kd-fit" title="Fit to view ( 0 )">Fit</button>
+  <button id="kd-actual" title="Actual size ( 1 )">100%</button>
+  <button id="kd-copy" title="Copy the shareable Kroki link">Copy link</button>
+  <button id="kd-theme" title="Toggle dark and light theme"></button>
+</header>
+<div id="kd-toast" role="status"></div>
+<script type="application/json" id="kd-data">{"title": "PR 010: search after Back", "engine": "mermaid", "link": "https://kroki.io/mermaid/svg/eNpdkdFr2zAQxt_zVxwKgQ0ctixx2phRqJN6exys9MX04WyfbRHZCielSVbyv1eSW5JVD9Jx3_e7D0mTyavspU3gVdiWOhIJiAINiQhErXubYSfVyXd_k3ohK0uM4J4lqggM9mZqiGXt3QF_QicViozwE_2Av_JfGDpb7I7etmPZIZ_WWmn2_XF2m91n6ysp1VwRXwzz-WIWx1eGRzraizzLfqzmN15WsqdLf7m4Wdymvl-qvbHE6bYZAsO6FkJg0NbpJn6YifP5PJmMaqUPZYts4TEdARRYbr_kqduh2Fur--evMJ3eQcV4yMUfbCiU5mfB3-7ca0C9VwqUNFY8O9xrwc9krGbKRcr64J7vo3EBDSGXLVh3z4C-GwJtWu3Sdi7NV4nTsPoMFvoI2KDsA-19AW1QKeJTLn4NRVCG1A5t2cq-gUpiw9iZ_8kXSQfiXDyFM9zpE9frigaoVGjMhmrAqqIKaqlUMn5YZ5ssjoxlvaVk_D1eLZerqPSflbz_4Ac6pAZ49AZPqNcs", "width": 360, "height": 527, "level": "full", "nodes": [{"label": "Back button", "els": ["container-flowchart-back-0"]}, {"label": "Page draws the full list", "els": ["container-flowchart-draw-1"]}, {"label": "Browser restores the search text", "els": ["container-flowchart-restore-3"]}, {"label": "pageshow: read the search box again", "els": ["container-flowchart-show-5"]}, {"label": "Gallery shows matching diagrams", "els": ["container-flowchart-gallery-7"]}, {"label": "Viewer lists matching nodes", "els": ["container-flowchart-viewer-9"]}], "edges": [{"el": "container-L_back_draw_0", "from": 0, "to": 1, "directed": true}, {"el": "container-L_draw_restore_0", "from": 1, "to": 2, "directed": true}, {"el": "container-L_restore_show_0", "from": 2, "to": 3, "directed": true}, {"el": "container-L_show_gallery_0", "from": 3, "to": 4, "directed": true}, {"el": "container-L_show_viewer_0", "from": 3, "to": 5, "directed": true}]}</script>
+<div id="kd-layout">
+  <aside id="kd-side">
+    <input type="search" id="kd-search" placeholder="Search nodes ( / )" aria-label="Search nodes">
+    <ul id="kd-nodes"></ul>
+    <section id="kd-detail"></section>
+  </aside>
+  <main id="kd-stage" tabindex="0" aria-label="Diagram. Drag to pan, scroll to zoom, click a node to select it.">
+    <div id="kd-minimap" title="Minimap: click or drag to move"><img id="kd-map" alt=""><div id="kd-window"></div></div>
+    <div id="kd-keys" class="muted">drag: pan · wheel: zoom · + − 0 1 · arrows · click node · Esc: reset</div>
+    <div id="kd-canvas" class="diagram"><svg id="container" width="360" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="527" viewBox="4 4 360 527" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#container{font-family:Helvetica,Arial,sans-serif;font-size:14px;fill:#1F2937;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#container .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#container .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#container .error-icon{fill:hsl(30, 40%, 100%);}#container .error-text{fill:rgb(0, 0, 0);stroke:rgb(0, 0, 0);}#container .edge-thickness-normal{stroke-width:1px;}#container .edge-thickness-thick{stroke-width:3.5px;}#container .edge-pattern-solid{stroke-dasharray:0;}#container .edge-thickness-invisible{stroke-width:0;fill:none;}#container .edge-pattern-dashed{stroke-dasharray:3;}#container .edge-pattern-dotted{stroke-dasharray:2;}#container .marker{fill:#64748B;stroke:#64748B;}#container .marker.cross{stroke:#64748B;}#container svg{font-family:Helvetica,Arial,sans-serif;font-size:14px;}#container p{margin:0;}#container .label{font-family:Helvetica,Arial,sans-serif;color:#1F2937;}#container .cluster-label text{fill:rgb(0, 0, 0);}#container .cluster-label span{color:rgb(0, 0, 0);}#container .cluster-label span p{background-color:transparent;}#container .label text,#container span{fill:#1F2937;color:#1F2937;}#container .node rect,#container .node circle,#container .node ellipse,#container .node polygon,#container .node path{fill:#F8FAFC;stroke:#334155;stroke-width:1px;}#container .rough-node .label text,#container .node .label text,#container .image-shape .label,#container .icon-shape .label{text-anchor:middle;}#container .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#container .rough-node .label,#container .node .label,#container .image-shape .label,#container .icon-shape .label{text-align:center;}#container .node.clickable{cursor:pointer;}#container .root .anchor path{fill:#64748B!important;stroke-width:0;stroke:#64748B;}#container .arrowheadPath{fill:#0b0b0b;}#container .edgePaths .path{stroke:#64748B;stroke-width:1px;}#container .flowchart-link{stroke:#64748B;fill:none;}#container .edgeLabel{background-color:hsl(90, 40%, 98.0392156863%);text-align:center;}#container .edgeLabel p{background-color:hsl(90, 40%, 98.0392156863%);}#container .edgeLabel rect{opacity:0.5;background-color:hsl(90, 40%, 98.0392156863%);fill:hsl(90, 40%, 98.0392156863%);}#container .labelBkg{background-color:rgba(250.0000000001, 252, 248.0000000001, 0.5);}#container .cluster rect{fill:#FFFFFF;stroke:#CBD5E1;stroke-width:1px;}#container .cluster text{fill:rgb(0, 0, 0);}#container .cluster span{color:rgb(0, 0, 0);}#container .node .collapsed-indicator{fill:#CBD5E1;stroke:none;opacity:0.6;}#container .node .collapsed-separator{stroke:#CBD5E1;stroke-width:0.75px;}#container div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Helvetica,Arial,sans-serif;font-size:12px;background:hsl(30, 40%, 100%);border:1px solid hsl(30, 0%, 90%);border-radius:2px;pointer-events:none;z-index:100;}#container .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1F2937;}#container rect.text{fill:none;stroke-width:0;}#container .icon-shape,#container .image-shape{background-color:hsl(90, 40%, 98.0392156863%);text-align:center;}#container .icon-shape p,#container .image-shape p{background-color:hsl(90, 40%, 98.0392156863%);padding:2px;}#container .icon-shape .label rect,#container .image-shape .label rect{opacity:0.5;background-color:hsl(90, 40%, 98.0392156863%);fill:hsl(90, 40%, 98.0392156863%);}#container .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#container .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#container .node .neo-node{stroke:#334155;}#container [data-look="neo"].node rect,#container [data-look="neo"].cluster rect,#container [data-look="neo"].node polygon{stroke:url(#container-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#container [data-look="neo"].swimlane.cluster rect{filter:none;}#container [data-look="neo"].node path{stroke:url(#container-gradient);stroke-width:1px;}#container [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#container [data-look="neo"].node .neo-line path{stroke:#334155;filter:none;}#container [data-look="neo"].node circle{stroke:url(#container-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#container [data-look="neo"].node circle .state-start{fill:#000000;}#container [data-look="neo"].icon-shape .icon{fill:url(#container-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#container [data-look="neo"].icon-shape .icon-neo path{stroke:url(#container-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#container :root{--mermaid-font-family:Helvetica,Arial,sans-serif;}#container .added&gt;*{fill:rgb(236, 253, 245)!important;stroke:rgb(5, 150, 105)!important;color:rgb(31, 41, 55)!important;}#container .added span{fill:rgb(236, 253, 245)!important;stroke:rgb(5, 150, 105)!important;color:rgb(31, 41, 55)!important;}#container .added tspan{fill:rgb(31, 41, 55)!important;}</style><g><marker id="container_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="container_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="container_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="container_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="container_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="container_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="container_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="container_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="container_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="container_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="container_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="container_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edges edgePaths"><path d="M184,57L184,93" id="container-L_back_draw_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_back_draw_0" data-points="W3sieCI6MTg0LCJ5Ijo1N30seyJ4IjoxODQsInkiOjk3fV0=" data-look="neo" marker-end="url(#container_flowchart-v2-pointEnd-margin)"></path><path d="M184,163L184,199" id="container-L_draw_restore_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_draw_restore_0" data-points="W3sieCI6MTg0LCJ5IjoxNjN9LHsieCI6MTg0LCJ5IjoyMDN9XQ==" data-look="neo" marker-end="url(#container_flowchart-v2-pointEnd-margin)"></path><path d="M184,269L184,305" id="container-L_restore_show_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 32 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_restore_show_0" data-points="W3sieCI6MTg0LCJ5IjoyNjl9LHsieCI6MTg0LCJ5IjozMDl9XQ==" data-look="neo" marker-end="url(#container_flowchart-v2-pointEnd-margin)"></path><path d="M162,396L162,408.9289321881345Q162,416 154.92893218813452,416L95.07106781186548,416Q88,416 88,423.0710678118655L88,432" id="container-L_show_gallery_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 100.67170715332031 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_show_gallery_0" data-points="W3sieCI6MTYyLCJ5IjozOTZ9LHsieCI6MTYyLCJ5Ijo0MTZ9LHsieCI6ODgsInkiOjQxNn0seyJ4Ijo4OCwieSI6NDM2fV0=" data-look="neo" marker-end="url(#container_flowchart-v2-pointEnd-margin)"></path><path d="M206,396L206,408.9289321881345Q206,416 213.07106781186548,416L272.9289321881345,416Q280,416 280,423.0710678118655L280,432" id="container-L_show_viewer_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="stroke-dasharray: 0 0 100.67171478271484 4; stroke-dashoffset: 0;;" data-edge="true" data-et="edge" data-id="L_show_viewer_0" data-points="W3sieCI6MjA2LCJ5IjozOTZ9LHsieCI6MjA2LCJ5Ijo0MTZ9LHsieCI6MjgwLCJ5Ijo0MTZ9LHsieCI6MjgwLCJ5Ijo0MzZ9XQ==" data-look="neo" marker-end="url(#container_flowchart-v2-pointEnd-margin)"></path></g><g class="edgeLabels"></g><g class="nodes"><g class="node default" id="container-flowchart-back-0" data-look="neo" transform="translate(184, 34.5)"><g class="basic label-container outer-path"><path d="M-63.125 -22.5 C-25.224372492807454 -22.5, 12.676255014385092 -22.5, 63.125 -22.5 C63.125 -22.5, 63.125 -22.5, 63.125 -22.5 C63.69071093328624 -22.481858751459043, 64.25642186657248 -22.463717502918087, 64.56657994956603 -22.453771336882568 C64.8895124818808 -22.422618423873356, 65.21244501419557 -22.39146551086414, 66.00223613790138 -22.31527531102304 C66.55681948390202 -22.225614576499737, 67.11140282990266 -22.135953841976438, 67.42606914578087 -22.085081032298973 C67.8845693978981 -21.980431341746975, 68.34306965001534 -21.875781651194977, 68.83222813796391 -21.764134418378163 C69.14046750313005 -21.672650592778297, 69.44870686829618 -21.58116676717843, 70.21493490553146 -21.353754307740044 C70.5281861002989 -21.238474972403328, 70.84143729506633 -21.123195637066612, 71.56850760978591 -20.85562704028549 C72.03372519961641 -20.649689013457007, 72.49894278944693 -20.44375098662852, 72.88738413014505 -20.27179952780443 C73.37848470930335 -20.01559267022248, 73.86958528846166 -19.759385812640527, 74.1661449200886 -19.604670842776265 C74.48337399615743 -19.412364712618366, 74.80060307222624 -19.220058582460467, 75.39953527723735 -18.856982360066414 C75.73092055838863 -18.625822333372895, 76.0623058395399 -18.394662306679376, 76.58248693605236 -18.031806492029023 C76.85596673764611 -17.813713627861162, 77.12944653923988 -17.5956207636933, 77.71013889442523 -17.132534063305528 C78.09314387017243 -16.784699078088273, 78.47614884591961 -16.43686409287102, 78.77785738857844 -16.16286037719887 C79.03486998447474 -15.89747377080939, 79.29188258037104 -15.632087164419907, 79.78125493419459 -15.126770030879634 C79.9873306424521 -14.884701777920395, 80.19340635070958 -14.642633524961157, 80.71620835553067 -14.028520541821505 C81.04756464433984 -13.584533301996125, 81.37892093314903 -13.140546062170742, 81.5788757284315 -12.872624852748823 C81.86556094043716 -12.432199381349678, 82.15224615244283 -11.991773909950533, 82.36571216762029 -11.663832786986816 C82.64761217452703 -11.163290779252847, 82.92951218143375 -10.66274877151888, 83.0734843933925 -10.407111530418794 C83.28183894195249 -9.974458852260817, 83.49019349051247 -9.54180617410284, 83.69928401785577 -9.107625220253865 C83.83237459675777 -8.778888917234632, 83.96546517565977 -8.450152614215398, 84.24053949611961 -7.770713724479433 C84.40234435647972 -7.283383265178271, 84.56414921683982 -6.7960528058771095, 84.69502669332486 -6.401870699198236 C84.78216689675943 -6.0695673366991345, 84.86930710019402 -5.737263974200034, 85.06087802409104 -5.006721014017076 C85.14450985773234 -4.577289223863261, 85.22814169137365 -4.1478574337094445, 85.33659012682513 -3.590997638251041 C85.41012360911816 -3.0206864704147702, 85.4836570914112 -2.4503753025784993, 85.52103004135697 -2.160518082922844 C85.54614165511919 -1.7693844288463745, 85.5712532688814 -1.378250774769905, 85.61343986451547 -0.7211604953622412 C85.61343986451547 -0.14625557995355132, 85.61343986451547 0.4286493354551386, 85.61343986451547 0.7211604953622358 C85.57942020216338 1.2510441966732677, 85.5454005398113 1.7809278979842995, 85.52103004135697 2.1605180829228283 C85.47709138926902 2.5012975918486244, 85.43315273718109 2.842077100774421, 85.33659012682513 3.590997638251025 C85.27646924471064 3.8997056613559824, 85.21634836259616 4.20841368446094, 85.06087802409104 5.006721014017072 C84.97268525223384 5.343038276097656, 84.88449248037665 5.679355538178241, 84.69502669332486 6.401870699198222 C84.57120266953287 6.774808930180724, 84.44737864574087 7.147747161163227, 84.24053949611961 7.7707137244794176 C84.03649419659787 8.274709559245586, 83.83244889707615 8.778705394011753, 83.69928401785577 9.10762522025386 C83.50770577100816 9.505441548950758, 83.31612752416054 9.903257877647654, 83.0734843933925 10.407111530418788 C82.82938328926464 10.840537758714918, 82.58528218513678 11.273963987011047, 82.36571216762029 11.663832786986811 C82.14332869005824 12.005473526847208, 81.92094521249618 12.347114266707603, 81.57887572843151 12.87262485274881 C81.24264799811006 13.323139380403184, 80.9064202677886 13.773653908057558, 80.71620835553067 14.0285205418215 C80.39247766594895 14.408793030602272, 80.06874697636722 14.789065519383042, 79.7812549341946 15.12677003087962 C79.43989301790262 15.479254235785646, 79.09853110161063 15.831738440691675, 78.77785738857845 16.162860377198864 C78.54927295563294 16.370454711187307, 78.32068852268742 16.57804904517575, 77.71013889442526 17.132534063305513 C77.38137618089797 17.394713578600285, 77.05261346737069 17.65689309389506, 76.58248693605236 18.03180649202902 C76.24726583581143 18.265642220069548, 75.9120447355705 18.499477948110076, 75.39953527723736 18.856982360066407 C74.98408619399964 19.108830035774915, 74.56863711076194 19.360677711483426, 74.1661449200886 19.60467084277626 C73.75558544679527 19.818859457017503, 73.34502597350193 20.033048071258744, 72.88738413014507 20.27179952780443 C72.53260880192349 20.428848041571925, 72.17783347370192 20.585896555339424, 71.56850760978593 20.855627040285487 C71.28611450111026 20.959550314691413, 71.0037213924346 21.063473589097338, 70.21493490553148 21.35375430774004 C69.82131031313148 21.470580020586713, 69.42768572073146 21.58740573343339, 68.83222813796394 21.76413441837816 C68.35912507015232 21.872117106320122, 67.88602200234071 21.98009979426208, 67.42606914578089 22.08508103229897 C67.06875662114328 22.142848550282363, 66.71144409650567 22.200616068265756, 66.00223613790139 22.315275311023036 C65.57015382514236 22.35695777207989, 65.13807151238333 22.398640233136746, 64.56657994956603 22.453771336882568 C64.24891418529614 22.463958259643803, 63.93124842102626 22.47414518240504, 63.12500000000001 22.5 C63.12500000000001 22.5, 63.125 22.5, 63.125 22.5 C17.045415741734544 22.5, -29.03416851653091 22.5, -63.12499999999999 22.5 C-63.66605412303044 22.482649447372378, -64.20710824606088 22.465298894744752, -64.56657994956603 22.453771336882568 C-65.00855061866275 22.411134957982306, -65.45052128775947 22.368498579082043, -66.00223613790139 22.315275311023036 C-66.33716008159946 22.261127405179906, -66.67208402529754 22.20697949933678, -67.42606914578087 22.08508103229897 C-67.88869809266002 21.979488994109815, -68.35132703953917 21.873896955920664, -68.83222813796391 21.764134418378163 C-69.32460883317339 21.617998412599, -69.81698952838288 21.471862406819838, -70.21493490553145 21.35375430774005 C-70.62541015539668 21.202695621398032, -71.03588540526192 21.05163693505601, -71.56850760978593 20.85562704028549 C-71.95050912792811 20.686526299876366, -72.33251064607029 20.517425559467238, -72.88738413014505 20.271799527804433 C-73.26879192779778 20.072819324072363, -73.65019972545049 19.873839120340293, -74.1661449200886 19.604670842776265 C-74.45948991557717 19.426843382624558, -74.75283491106572 19.249015922472847, -75.39953527723733 18.856982360066425 C-75.65002753942807 18.682249801597436, -75.9005198016188 18.507517243128444, -76.58248693605236 18.031806492029027 C-77.00660808376352 17.693581163067112, -77.43072923147469 17.355355834105193, -77.71013889442523 17.13253406330553 C-77.97109859975517 16.895537363540324, -78.2320583050851 16.658540663775117, -78.77785738857844 16.162860377198882 C-79.15192381820367 15.77660607718581, -79.52599024782889 15.39035177717274, -79.7812549341946 15.126770030879628 C-80.0188121588571 14.847721797402045, -80.2563693835196 14.568673563924461, -80.71620835553067 14.028520541821509 C-80.99199424369644 13.65899257629065, -81.26778013186221 13.289464610759794, -81.5788757284315 12.872624852748825 C-81.80412369953066 12.5265834815912, -82.02937167062984 12.180542110433576, -82.36571216762027 11.663832786986825 C-82.62532774428307 11.202859041694223, -82.88494332094587 10.741885296401621, -83.0734843933925 10.407111530418796 C-83.32016435255903 9.894875317103896, -83.56684431172557 9.382639103788998, -83.69928401785577 9.107625220253869 C-83.90087949906169 8.609680484091779, -84.10247498026762 8.11173574792969, -84.24053949611961 7.770713724479434 C-84.36604250579903 7.392718655514073, -84.49154551547845 7.014723586548711, -84.69502669332486 6.40187069919823 C-84.81803531100047 5.9327855277289645, -84.9410439286761 5.4637003562597, -85.06087802409102 5.00672101401708 C-85.15149182039622 4.541438321222598, -85.2421056167014 4.0761556284281175, -85.33659012682513 3.5909976382510433 C-85.39694872811401 3.1228682458084713, -85.4573073294029 2.6547388533658993, -85.52103004135697 2.1605180829228563 C-85.55359277004509 1.653327299443708, -85.58615549873322 1.1461365159645596, -85.61343986451547 0.721160495362244 C-85.61343986451547 0.25987784566937616, -85.61343986451547 -0.2014048040234917, -85.61343986451547 -0.7211604953622331 C-85.57860397932197 -1.2637575262715872, -85.54376809412845 -1.8063545571809412, -85.52103004135697 -2.1605180829228257 C-85.47357747319874 -2.528550830988539, -85.42612490504052 -2.896583579054252, -85.33659012682513 -3.5909976382510327 C-85.23561235368396 -4.109497161671044, -85.1346345805428 -4.627996685091055, -85.06087802409104 -5.006721014017069 C-84.93121412577894 -5.50118565497011, -84.80155022746683 -5.99565029592315, -84.69502669332486 -6.401870699198219 C-84.51885011072515 -6.932486496062109, -84.34267352812543 -7.463102292925998, -84.24053949611962 -7.770713724479406 C-84.10213913951391 -8.112565281084363, -83.96373878290821 -8.454416837689319, -83.69928401785577 -9.107625220253858 C-83.5667082486041 -9.382921641772011, -83.43413247935241 -9.658218063290164, -83.0734843933925 -10.407111530418787 C-82.8125313874472 -10.870460016831904, -82.55157838150188 -11.33380850324502, -82.36571216762029 -11.663832786986818 C-82.08904576512974 -12.088866676543692, -81.8123793626392 -12.513900566100565, -81.57887572843151 -12.872624852748817 C-81.25909950476262 -13.301095860251849, -80.93932328109373 -13.729566867754881, -80.71620835553068 -14.0285205418215 C-80.47007361248482 -14.317644416466802, -80.22393886943897 -14.606768291112102, -79.7812549341946 -15.12677003087962 C-79.50046068431192 -15.416713147520147, -79.21966643442923 -15.706656264160676, -78.77785738857845 -16.162860377198857 C-78.3815593813099 -16.52276774192948, -77.98526137404133 -16.882675106660102, -77.71013889442526 -17.13253406330551 C-77.25930539390109 -17.492061782790238, -76.80847189337692 -17.851589502274965, -76.58248693605236 -18.03180649202902 C-76.27055538209298 -18.249396440771754, -75.95862382813358 -18.466986389514492, -75.39953527723736 -18.856982360066407 C-74.95642551092016 -19.125598104409924, -74.51331574460293 -19.39421384875344, -74.1661449200886 -19.604670842776258 C-73.7180779697747 -19.838427083754446, -73.2700110194608 -20.07218332473263, -72.88738413014507 -20.27179952780443 C-72.37970507803875 -20.496533984407886, -71.87202602593244 -20.721268441011343, -71.56850760978593 -20.855627040285484 C-71.28332530445238 -20.960576764844564, -70.99814299911883 -21.065526489403645, -70.21493490553148 -21.35375430774004 C-69.72962665336213 -21.497791249548904, -69.24431840119279 -21.641828191357764, -68.83222813796394 -21.764134418378156 C-68.27044170133978 -21.892358506538514, -67.70865526471562 -22.020582594698872, -67.42606914578089 -22.085081032298966 C-66.91690602195605 -22.167398577539966, -66.40774289813123 -22.24971612278097, -66.0022361379014 -22.315275311023036 C-65.62284887289181 -22.35187434419857, -65.24346160788221 -22.388473377374105, -64.56657994956605 -22.453771336882568 C-64.10435284253138 -22.468594060534684, -63.64212573549672 -22.483416784186804, -63.12500000000001 -22.5 C-63.12500000000001 -22.5, -63.125 -22.5, -63.125 -22.5" stroke="none" stroke-width="0" fill="#F8FAFC" style=""></path><path d="M-63.125 -22.5 C-24.967641585863277 -22.5, 13.189716828273447 -22.5, 63.125 -22.5 M-63.125 -22.5 C-16.146868644976934 -22.5, 30.831262710046133 -22.5, 63.125 -22.5 M63.125 -22.5 C63.125 -22.5, 63.125 -22.5, 63.125 -22.5 M63.125 -22.5 C63.125 -22.5, 63.125 -22.5, 63.125 -22.5 M63.125 -22.5 C63.574283168689796 -22.485592363256753, 64.02356633737959 -22.47118472651351, 64.56657994956603 -22.453771336882568 M63.125 -22.5 C63.43482668379426 -22.490064461291773, 63.74465336758852 -22.480128922583546, 64.56657994956603 -22.453771336882568 M64.56657994956603 -22.453771336882568 C65.00788653764158 -22.411199021079742, 65.44919312571714 -22.368626705276917, 66.00223613790138 -22.31527531102304 M64.56657994956603 -22.453771336882568 C64.89677632298408 -22.42191768985817, 65.22697269640213 -22.39006404283377, 66.00223613790138 -22.31527531102304 M66.00223613790138 -22.31527531102304 C66.4950045668099 -22.23560833291335, 66.98777299571843 -22.15594135480366, 67.42606914578087 -22.085081032298973 M66.00223613790138 -22.31527531102304 C66.36621434721137 -22.25643013683497, 66.73019255652137 -22.1975849626469, 67.42606914578087 -22.085081032298973 M67.42606914578087 -22.085081032298973 C67.75120493589014 -22.010870909915845, 68.07634072599942 -21.93666078753272, 68.83222813796391 -21.764134418378163 M67.42606914578087 -22.085081032298973 C67.78150498875917 -22.003955120574815, 68.13694083173746 -21.922829208850658, 68.83222813796391 -21.764134418378163 M68.83222813796391 -21.764134418378163 C69.34206714546082 -21.612816877152643, 69.85190615295772 -21.461499335927122, 70.21493490553146 -21.353754307740044 M68.83222813796391 -21.764134418378163 C69.23681033177182 -21.644056546951244, 69.64139252557975 -21.523978675524326, 70.21493490553146 -21.353754307740044 M70.21493490553146 -21.353754307740044 C70.56095143649482 -21.22641702580378, 70.90696796745817 -21.099079743867517, 71.56850760978591 -20.85562704028549 M70.21493490553146 -21.353754307740044 C70.63050450606059 -21.200820853262048, 71.04607410658973 -21.047887398784052, 71.56850760978591 -20.85562704028549 M71.56850760978591 -20.85562704028549 C72.00536632263271 -20.6622426470615, 72.4422250354795 -20.468858253837507, 72.88738413014505 -20.27179952780443 M71.56850760978591 -20.85562704028549 C71.86162551196554 -20.7258724400242, 72.15474341414517 -20.59611783976291, 72.88738413014505 -20.27179952780443 M72.88738413014505 -20.27179952780443 C73.17576568499098 -20.12135105535851, 73.46414723983692 -19.97090258291259, 74.1661449200886 -19.604670842776265 M72.88738413014505 -20.27179952780443 C73.33277877163071 -20.039437428630247, 73.77817341311638 -19.807075329456065, 74.1661449200886 -19.604670842776265 M74.1661449200886 -19.604670842776265 C74.44050142293503 -19.438354318452987, 74.71485792578146 -19.27203779412971, 75.39953527723735 -18.856982360066414 M74.1661449200886 -19.604670842776265 C74.47056193455164 -19.42013145965582, 74.77497894901468 -19.235592076535376, 75.39953527723735 -18.856982360066414 M75.39953527723735 -18.856982360066414 C75.70188996964372 -18.646072815367408, 76.0042446620501 -18.435163270668404, 76.58248693605236 -18.031806492029023 M75.39953527723735 -18.856982360066414 C75.65749202910436 -18.677042896731795, 75.91544878097139 -18.497103433397175, 76.58248693605236 -18.031806492029023 M76.58248693605236 -18.031806492029023 C76.9440284033137 -17.743486792910605, 77.30556987057504 -17.455167093792188, 77.71013889442523 -17.132534063305528 M76.58248693605236 -18.031806492029023 C76.89248694376319 -17.784589735326293, 77.20248695147403 -17.537372978623566, 77.71013889442523 -17.132534063305528 M77.71013889442523 -17.132534063305528 C78.10985427698105 -16.769523128757815, 78.50956965953687 -16.4065121942101, 78.77785738857844 -16.16286037719887 M77.71013889442523 -17.132534063305528 C77.93260143349771 -16.930499471356136, 78.1550639725702 -16.728464879406744, 78.77785738857844 -16.16286037719887 M78.77785738857844 -16.16286037719887 C79.15091639790164 -15.777646321358382, 79.52397540722485 -15.392432265517895, 79.78125493419459 -15.126770030879634 M78.77785738857844 -16.16286037719887 C79.14695244660518 -15.781739426518426, 79.51604750463194 -15.40061847583798, 79.78125493419459 -15.126770030879634 M79.78125493419459 -15.126770030879634 C80.03538969606385 -14.82824887891041, 80.2895244579331 -14.529727726941186, 80.71620835553067 -14.028520541821505 M79.78125493419459 -15.126770030879634 C80.14021989625667 -14.70510936075655, 80.49918485831873 -14.283448690633465, 80.71620835553067 -14.028520541821505 M80.71620835553067 -14.028520541821505 C81.0183529370231 -13.623674328559291, 81.32049751851552 -13.218828115297077, 81.5788757284315 -12.872624852748823 M80.71620835553067 -14.028520541821505 C81.0327745743173 -13.604350648423239, 81.34934079310393 -13.180180755024974, 81.5788757284315 -12.872624852748823 M81.5788757284315 -12.872624852748823 C81.73665569342442 -12.630232456666745, 81.89443565841736 -12.387840060584667, 82.36571216762029 -11.663832786986816 M81.5788757284315 -12.872624852748823 C81.78653846275672 -12.55359912757325, 81.99420119708194 -12.234573402397679, 82.36571216762029 -11.663832786986816 M82.36571216762029 -11.663832786986816 C82.57123984118884 -11.298897590632128, 82.7767675147574 -10.93396239427744, 83.0734843933925 -10.407111530418794 M82.36571216762029 -11.663832786986816 C82.5952015804817 -11.256351096128453, 82.82469099334311 -10.84886940527009, 83.0734843933925 -10.407111530418794 M83.0734843933925 -10.407111530418794 C83.21072184665582 -10.122135022306434, 83.34795929991913 -9.837158514194076, 83.69928401785577 -9.107625220253865 M83.0734843933925 -10.407111530418794 C83.20907722381864 -10.125550116817122, 83.34467005424477 -9.843988703215452, 83.69928401785577 -9.107625220253865 M83.69928401785577 -9.107625220253865 C83.8858363348397 -8.646837390559888, 84.07238865182363 -8.18604956086591, 84.24053949611961 -7.770713724479433 M83.69928401785577 -9.107625220253865 C83.90147311113724 -8.608214250788475, 84.1036622044187 -8.108803281323084, 84.24053949611961 -7.770713724479433 M84.24053949611961 -7.770713724479433 C84.36901902613363 -7.3837538505103915, 84.49749855614763 -6.996793976541351, 84.69502669332486 -6.401870699198236 M84.24053949611961 -7.770713724479433 C84.3687344126946 -7.384611060841763, 84.49692932926958 -6.998508397204095, 84.69502669332486 -6.401870699198236 M84.69502669332486 -6.401870699198236 C84.78515754028892 -6.05816271676813, 84.87528838725297 -5.714454734338022, 85.06087802409104 -5.006721014017076 M84.69502669332486 -6.401870699198236 C84.79012859984414 -6.039205912213212, 84.88523050636343 -5.676541125228188, 85.06087802409104 -5.006721014017076 M85.06087802409104 -5.006721014017076 C85.15299210513135 -4.533734676193045, 85.24510618617164 -4.060748338369013, 85.33659012682513 -3.590997638251041 M85.06087802409104 -5.006721014017076 C85.13710070310518 -4.6153336669483815, 85.21332338211931 -4.223946319879686, 85.33659012682513 -3.590997638251041 M85.33659012682513 -3.590997638251041 C85.40169625079643 -3.0860473973879388, 85.46680237476775 -2.5810971565248364, 85.52103004135697 -2.160518082922844 M85.33659012682513 -3.590997638251041 C85.3821396437145 -3.2377245800266263, 85.42768916060386 -2.8844515218022115, 85.52103004135697 -2.160518082922844 M85.52103004135697 -2.160518082922844 C85.54343945832053 -1.8114733251593265, 85.56584887528412 -1.4624285673958093, 85.61343986451547 -0.7211604953622412 M85.52103004135697 -2.160518082922844 C85.55089836327784 -1.69529485972973, 85.5807666851987 -1.230071636536616, 85.61343986451547 -0.7211604953622412 M85.61343986451547 -0.7211604953622412 C85.61343986451547 -0.1835567878373292, 85.61343986451547 0.35404691968758284, 85.61343986451547 0.7211604953622358 M85.61343986451547 -0.7211604953622412 C85.61343986451547 -0.34145730413799047, 85.61343986451547 0.03824588708626031, 85.61343986451547 0.7211604953622358 M85.61343986451547 0.7211604953622358 C85.58740967144989 1.1266017635523178, 85.56137947838431 1.5320430317424, 85.52103004135697 2.1605180829228283 M85.61343986451547 0.7211604953622358 C85.5889549435569 1.1025329031644198, 85.56447002259834 1.4839053109666038, 85.52103004135697 2.1605180829228283 M85.52103004135697 2.1605180829228283 C85.46134020849657 2.623460639497354, 85.40165037563617 3.08640319607188, 85.33659012682513 3.590997638251025 M85.52103004135697 2.1605180829228283 C85.47329916953312 2.530709299261827, 85.42556829770928 2.9009005156008265, 85.33659012682513 3.590997638251025 M85.33659012682513 3.590997638251025 C85.24106224820358 4.081513105148426, 85.14553436958202 4.572028572045826, 85.06087802409104 5.006721014017072 M85.33659012682513 3.590997638251025 C85.26984560126192 3.933716670557622, 85.20310107569871 4.276435702864219, 85.06087802409104 5.006721014017072 M85.06087802409104 5.006721014017072 C84.93544287559646 5.485059599164116, 84.81000772710189 5.963398184311161, 84.69502669332486 6.401870699198222 M85.06087802409104 5.006721014017072 C84.97640404756544 5.328856897762198, 84.89193007103984 5.650992781507323, 84.69502669332486 6.401870699198222 M84.69502669332486 6.401870699198222 C84.59052349281305 6.71661768881596, 84.48602029230123 7.031364678433699, 84.24053949611961 7.7707137244794176 M84.69502669332486 6.401870699198222 C84.57298912831845 6.769428400952094, 84.45095156331205 7.136986102705967, 84.24053949611961 7.7707137244794176 M84.24053949611961 7.7707137244794176 C84.0925583386959 8.13623004433705, 83.94457718127217 8.501746364194684, 83.69928401785577 9.10762522025386 M84.24053949611961 7.7707137244794176 C84.06598300067621 8.201871643044873, 83.8914265052328 8.633029561610329, 83.69928401785577 9.10762522025386 M83.69928401785577 9.10762522025386 C83.54575825966515 9.426424742061673, 83.39223250147454 9.745224263869487, 83.0734843933925 10.407111530418788 M83.69928401785577 9.10762522025386 C83.50542516014913 9.510177286196782, 83.31156630244249 9.912729352139705, 83.0734843933925 10.407111530418788 M83.0734843933925 10.407111530418788 C82.81529056685413 10.865560814397671, 82.55709674031576 11.324010098376553, 82.36571216762029 11.663832786986811 M83.0734843933925 10.407111530418788 C82.79524165613421 10.901159685553234, 82.51699891887593 11.395207840687677, 82.36571216762029 11.663832786986811 M82.36571216762029 11.663832786986811 C82.19148505841514 11.931492413255464, 82.01725794921 12.199152039524115, 81.57887572843151 12.87262485274881 M82.36571216762029 11.663832786986811 C82.15423784857946 11.988714129839373, 81.94276352953862 12.313595472691933, 81.57887572843151 12.87262485274881 M81.57887572843151 12.87262485274881 C81.3110382893886 13.231502620573645, 81.0432008503457 13.59038038839848, 80.71620835553067 14.0285205418215 M81.57887572843151 12.87262485274881 C81.27211023708544 13.283662664241366, 80.96534474573936 13.69470047573392, 80.71620835553067 14.0285205418215 M80.71620835553067 14.0285205418215 C80.5094057008046 14.271442707467145, 80.30260304607854 14.51436487311279, 79.7812549341946 15.12677003087962 M80.71620835553067 14.0285205418215 C80.37465598286492 14.42972739363526, 80.03310361019918 14.830934245449019, 79.7812549341946 15.12677003087962 M79.7812549341946 15.12677003087962 C79.45346956934775 15.465235331762942, 79.1256842045009 15.803700632646265, 78.77785738857845 16.162860377198864 M79.7812549341946 15.12677003087962 C79.51596262736632 15.400706118583292, 79.25067032053802 15.674642206286967, 78.77785738857845 16.162860377198864 M78.77785738857845 16.162860377198864 C78.43305385264176 16.47600182553493, 78.08825031670509 16.78914327387099, 77.71013889442526 17.132534063305513 M78.77785738857845 16.162860377198864 C78.55075834798843 16.36910571715137, 78.32365930739842 16.57535105710388, 77.71013889442526 17.132534063305513 M77.71013889442526 17.132534063305513 C77.40448590131112 17.376284191546294, 77.09883290819698 17.62003431978707, 76.58248693605236 18.03180649202902 M77.71013889442526 17.132534063305513 C77.4762446438874 17.319058503922054, 77.24235039334953 17.50558294453859, 76.58248693605236 18.03180649202902 M76.58248693605236 18.03180649202902 C76.1826195468878 18.310736672729927, 75.78275215772325 18.589666853430835, 75.39953527723736 18.856982360066407 M76.58248693605236 18.03180649202902 C76.23267406609867 18.275820806953647, 75.88286119614497 18.519835121878273, 75.39953527723736 18.856982360066407 M75.39953527723736 18.856982360066407 C74.96853002269317 19.118260278239113, 74.53752476814898 19.37953819641182, 74.1661449200886 19.60467084277626 M75.39953527723736 18.856982360066407 C75.04440740353759 19.07226296406624, 74.68927952983783 19.287543568066074, 74.1661449200886 19.60467084277626 M74.1661449200886 19.60467084277626 C73.82158006833627 19.78443010523113, 73.47701521658394 19.964189367686, 72.88738413014507 20.27179952780443 M74.1661449200886 19.60467084277626 C73.90655818579762 19.740097075782625, 73.64697145150664 19.87552330878899, 72.88738413014507 20.27179952780443 M72.88738413014507 20.27179952780443 C72.39928894022555 20.48786478955242, 71.91119375030604 20.703930051300414, 71.56850760978593 20.855627040285487 M72.88738413014507 20.27179952780443 C72.60311920503412 20.397635177731647, 72.31885427992316 20.523470827658866, 71.56850760978593 20.855627040285487 M71.56850760978593 20.855627040285487 C71.0679575107549 21.0398341037633, 70.56740741172386 21.224041167241115, 70.21493490553148 21.35375430774004 M71.56850760978593 20.855627040285487 C71.07408813220712 21.037577978398037, 70.57966865462832 21.219528916510583, 70.21493490553148 21.35375430774004 M70.21493490553148 21.35375430774004 C69.701520520587 21.506133002224463, 69.18810613564251 21.658511696708885, 68.83222813796394 21.76413441837816 M70.21493490553148 21.35375430774004 C69.84493068034278 21.463569619584234, 69.4749264551541 21.573384931428425, 68.83222813796394 21.76413441837816 M68.83222813796394 21.76413441837816 C68.27107880086554 21.89221309272923, 67.70992946376712 22.020291767080295, 67.42606914578089 22.08508103229897 M68.83222813796394 21.76413441837816 C68.36094070736328 21.871702698974858, 67.88965327676263 21.97927097957156, 67.42606914578089 22.08508103229897 M67.42606914578089 22.08508103229897 C67.09990229557643 22.137813159178325, 66.77373544537197 22.19054528605768, 66.00223613790139 22.315275311023036 M67.42606914578089 22.08508103229897 C67.13182837736315 22.13265159786551, 66.83758760894541 22.18022216343205, 66.00223613790139 22.315275311023036 M66.00223613790139 22.315275311023036 C65.55282393297955 22.358629565934592, 65.1034117280577 22.40198382084615, 64.56657994956603 22.453771336882568 M66.00223613790139 22.315275311023036 C65.5958464040862 22.354479239889027, 65.18945667027101 22.393683168755015, 64.56657994956603 22.453771336882568 M64.56657994956603 22.453771336882568 C64.17906306458102 22.46619824912818, 63.791546179596 22.478625161373788, 63.12500000000001 22.5 M64.56657994956603 22.453771336882568 C64.0725011239122 22.46961548315519, 63.57842229825838 22.48545962942782, 63.12500000000001 22.5 M63.12500000000001 22.5 C63.12500000000001 22.5, 63.125 22.5, 63.125 22.5 M63.12500000000001 22.5 C63.12500000000001 22.5, 63.12500000000001 22.5, 63.125 22.5 M63.125 22.5 C26.408913925104827 22.5, -10.307172149790347 22.5, -63.12499999999999 22.5 M63.125 22.5 C19.55123745990791 22.5, -24.02252508018418 22.5, -63.12499999999999 22.5 M-63.12499999999999 22.5 C-63.54214545478432 22.48662295718944, -63.95929090956864 22.473245914378875, -64.56657994956603 22.453771336882568 M-63.12499999999999 22.5 C-63.625330027210694 22.48395538986067, -64.12566005442139 22.467910779721343, -64.56657994956603 22.453771336882568 M-64.56657994956603 22.453771336882568 C-64.86027550346391 22.42543888001862, -65.15397105736179 22.397106423154675, -66.00223613790139 22.315275311023036 M-64.56657994956603 22.453771336882568 C-65.01730623525488 22.410290314179832, -65.46803252094371 22.366809291477097, -66.00223613790139 22.315275311023036 M-66.00223613790139 22.315275311023036 C-66.4909119017862 22.23627000325529, -66.97958766567102 22.15726469548754, -67.42606914578087 22.08508103229897 M-66.00223613790139 22.315275311023036 C-66.43497867019339 22.245312854370525, -66.86772120248537 22.175350397718017, -67.42606914578087 22.08508103229897 M-67.42606914578087 22.08508103229897 C-67.83002811756077 21.992880033068854, -68.23398708934066 21.90067903383874, -68.83222813796391 21.764134418378163 M-67.42606914578087 22.08508103229897 C-67.97471285775839 21.959856685274914, -68.52335656973591 21.834632338250856, -68.83222813796391 21.764134418378163 M-68.83222813796391 21.764134418378163 C-69.37827911341869 21.602069355143247, -69.92433008887348 21.440004291908327, -70.21493490553145 21.35375430774005 M-68.83222813796391 21.764134418378163 C-69.12231116302546 21.678039299216767, -69.412394188087 21.591944180055368, -70.21493490553145 21.35375430774005 M-70.21493490553145 21.35375430774005 C-70.62642033952372 21.202323864301242, -71.03790577351599 21.050893420862437, -71.56850760978593 20.85562704028549 M-70.21493490553145 21.35375430774005 C-70.53002267699873 21.237799095200664, -70.84511044846599 21.12184388266128, -71.56850760978593 20.85562704028549 M-71.56850760978593 20.85562704028549 C-71.86267970954492 20.725405778027476, -72.15685180930392 20.59518451576946, -72.88738413014505 20.271799527804433 M-71.56850760978593 20.85562704028549 C-71.83482325245542 20.737737005248558, -72.1011388951249 20.61984697021163, -72.88738413014505 20.271799527804433 M-72.88738413014505 20.271799527804433 C-73.15691855535833 20.131183590815702, -73.42645298057161 19.99056765382697, -74.1661449200886 19.604670842776265 M-72.88738413014505 20.271799527804433 C-73.24460402062853 20.085438139749463, -73.601823911112 19.899076751694494, -74.1661449200886 19.604670842776265 M-74.1661449200886 19.604670842776265 C-74.50396896118096 19.39987992379165, -74.8417930022733 19.195089004807038, -75.39953527723733 18.856982360066425 M-74.1661449200886 19.604670842776265 C-74.5453973183732 19.37476581020166, -74.92464971665781 19.144860777627052, -75.39953527723733 18.856982360066425 M-75.39953527723733 18.856982360066425 C-75.72723824754902 18.628390954009934, -76.05494121786072 18.399799547953442, -76.58248693605236 18.031806492029027 M-75.39953527723733 18.856982360066425 C-75.8267793890088 18.558955362794155, -76.25402350078028 18.260928365521885, -76.58248693605236 18.031806492029027 M-76.58248693605236 18.031806492029027 C-77.01496068086094 17.686920189153863, -77.44743442566951 17.3420338862787, -77.71013889442523 17.13253406330553 M-76.58248693605236 18.031806492029027 C-76.94401533944885 17.743497210995177, -77.30554374284536 17.455187929961323, -77.71013889442523 17.13253406330553 M-77.71013889442523 17.13253406330553 C-77.93790562197796 16.925682347719523, -78.16567234953068 16.718830632133514, -78.77785738857844 16.162860377198882 M-77.71013889442523 17.13253406330553 C-78.08901893603667 16.7884452341306, -78.46789897764809 16.44435640495567, -78.77785738857844 16.162860377198882 M-78.77785738857844 16.162860377198882 C-79.05964834331361 15.87188808096718, -79.34143929804877 15.580915784735478, -79.7812549341946 15.126770030879628 M-78.77785738857844 16.162860377198882 C-79.14737286592484 15.781305309053838, -79.51688834327122 15.399750240908796, -79.7812549341946 15.126770030879628 M-79.7812549341946 15.126770030879628 C-80.06221923777295 14.796733372574721, -80.34318354135131 14.466696714269814, -80.71620835553067 14.028520541821509 M-79.7812549341946 15.126770030879628 C-80.04298546387379 14.819326457829415, -80.30471599355299 14.511882884779203, -80.71620835553067 14.028520541821509 M-80.71620835553067 14.028520541821509 C-81.03222945947172 13.605081052655333, -81.34825056341278 13.181641563489155, -81.5788757284315 12.872624852748825 M-80.71620835553067 14.028520541821509 C-81.00503376542292 13.641520805102035, -81.29385917531516 13.254521068382562, -81.5788757284315 12.872624852748825 M-81.5788757284315 12.872624852748825 C-81.83648859409558 12.476862312348418, -82.09410145975967 12.081099771948011, -82.36571216762027 11.663832786986825 M-81.5788757284315 12.872624852748825 C-81.83630388014771 12.477146082574997, -82.09373203186392 12.081667312401168, -82.36571216762027 11.663832786986825 M-82.36571216762027 11.663832786986825 C-82.60435790214524 11.240093119836722, -82.8430036366702 10.816353452686617, -83.0734843933925 10.407111530418796 M-82.36571216762027 11.663832786986825 C-82.60973640231914 11.230543048145751, -82.85376063701801 10.797253309304677, -83.0734843933925 10.407111530418796 M-83.0734843933925 10.407111530418796 C-83.22655728763907 10.089252390280553, -83.37963018188563 9.771393250142312, -83.69928401785577 9.107625220253869 M-83.0734843933925 10.407111530418796 C-83.31332752153084 9.909072143018705, -83.55317064966917 9.411032755618614, -83.69928401785577 9.107625220253869 M-83.69928401785577 9.107625220253869 C-83.86335556459616 8.70236532769756, -84.02742711133655 8.297105435141251, -84.24053949611961 7.770713724479434 M-83.69928401785577 9.107625220253869 C-83.88182476001441 8.656746057936882, -84.06436550217305 8.205866895619897, -84.24053949611961 7.770713724479434 M-84.24053949611961 7.770713724479434 C-84.39169332578757 7.315462472611734, -84.54284715545553 6.8602112207440324, -84.69502669332486 6.40187069919823 M-84.24053949611961 7.770713724479434 C-84.37222366065893 7.374102001909314, -84.50390782519827 6.977490279339193, -84.69502669332486 6.40187069919823 M-84.69502669332486 6.40187069919823 C-84.81507875845936 5.944060143946209, -84.93513082359387 5.486249588694188, -85.06087802409102 5.00672101401708 M-84.69502669332486 6.40187069919823 C-84.80147073369972 5.995953440110009, -84.90791477407456 5.590036181021789, -85.06087802409102 5.00672101401708 M-85.06087802409102 5.00672101401708 C-85.12705951388693 4.666893051377952, -85.19324100368283 4.3270650887388244, -85.33659012682513 3.5909976382510433 M-85.06087802409102 5.00672101401708 C-85.15179005312613 4.539906959185974, -85.24270208216123 4.073092904354869, -85.33659012682513 3.5909976382510433 M-85.33659012682513 3.5909976382510433 C-85.40075273591718 3.0933651124733323, -85.46491534500925 2.595732586695621, -85.52103004135697 2.1605180829228563 M-85.33659012682513 3.5909976382510433 C-85.40941620484864 3.026172958236415, -85.48224228287215 2.461348278221787, -85.52103004135697 2.1605180829228563 M-85.52103004135697 2.1605180829228563 C-85.55691883145025 1.6015212083100423, -85.59280762154351 1.0425243336972283, -85.61343986451547 0.721160495362244 M-85.52103004135697 2.1605180829228563 C-85.54890174027682 1.7263938746155922, -85.57677343919667 1.292269666308328, -85.61343986451547 0.721160495362244 M-85.61343986451547 0.721160495362244 C-85.61343986451547 0.23042396104114649, -85.61343986451547 -0.26031257327995105, -85.61343986451547 -0.7211604953622331 M-85.61343986451547 0.721160495362244 C-85.61343986451547 0.34606103150692363, -85.61343986451547 -0.02903843234839676, -85.61343986451547 -0.7211604953622331 M-85.61343986451547 -0.7211604953622331 C-85.57902329842341 -1.2572262927983786, -85.54460673233133 -1.793292090234524, -85.52103004135697 -2.1605180829228257 M-85.61343986451547 -0.7211604953622331 C-85.57804317322416 -1.2724925339193482, -85.54264648193286 -1.8238245724764632, -85.52103004135697 -2.1605180829228257 M-85.52103004135697 -2.1605180829228257 C-85.48038492598289 -2.475753571478239, -85.43973981060883 -2.7909890600336524, -85.33659012682513 -3.5909976382510327 M-85.52103004135697 -2.1605180829228257 C-85.45187756091862 -2.6968510655008178, -85.38272508048027 -3.23318404807881, -85.33659012682513 -3.5909976382510327 M-85.33659012682513 -3.5909976382510327 C-85.242094382211 -4.076213315161906, -85.14759863759687 -4.561428992072781, -85.06087802409104 -5.006721014017069 M-85.33659012682513 -3.5909976382510327 C-85.25227182272282 -4.0239543091365215, -85.16795351862051 -4.456910980022011, -85.06087802409104 -5.006721014017069 M-85.06087802409104 -5.006721014017069 C-84.93910921243251 -5.471078267807854, -84.81734040077397 -5.935435521598638, -84.69502669332486 -6.401870699198219 M-85.06087802409104 -5.006721014017069 C-84.98423840393318 -5.29898110150047, -84.90759878377531 -5.59124118898387, -84.69502669332486 -6.401870699198219 M-84.69502669332486 -6.401870699198219 C-84.56867462079224 -6.782423010197662, -84.4423225482596 -7.162975321197105, -84.24053949611962 -7.770713724479406 M-84.69502669332486 -6.401870699198219 C-84.59530652846277 -6.7022119475122315, -84.4955863636007 -7.002553195826244, -84.24053949611962 -7.770713724479406 M-84.24053949611962 -7.770713724479406 C-84.12311858032758 -8.060745656664697, -84.00569766453555 -8.350777588849988, -83.69928401785577 -9.107625220253858 M-84.24053949611962 -7.770713724479406 C-84.04522717119568 -8.25313894314847, -83.84991484627172 -8.735564161817534, -83.69928401785577 -9.107625220253858 M-83.69928401785577 -9.107625220253858 C-83.4776030001446 -9.567950596745044, -83.25592198243343 -10.028275973236228, -83.0734843933925 -10.407111530418787 M-83.69928401785577 -9.107625220253858 C-83.45413554876097 -9.616681261666159, -83.20898707966619 -10.12573730307846, -83.0734843933925 -10.407111530418787 M-83.0734843933925 -10.407111530418787 C-82.85691321947905 -10.791655579911513, -82.6403420455656 -11.17619962940424, -82.36571216762029 -11.663832786986818 M-83.0734843933925 -10.407111530418787 C-82.89679713178339 -10.720837654931108, -82.72010987017427 -11.03456377944343, -82.36571216762029 -11.663832786986818 M-82.36571216762029 -11.663832786986818 C-82.07514029217195 -12.110229217149175, -81.78456841672362 -12.556625647311535, -81.57887572843151 -12.872624852748817 M-82.36571216762029 -11.663832786986818 C-82.11667029346115 -12.046427982802133, -81.86762841930204 -12.429023178617445, -81.57887572843151 -12.872624852748817 M-81.57887572843151 -12.872624852748817 C-81.39509725121134 -13.118871269660142, -81.21131877399118 -13.365117686571464, -80.71620835553068 -14.0285205418215 M-81.57887572843151 -12.872624852748817 C-81.37220666731119 -13.149542566711247, -81.16553760619088 -13.426460280673677, -80.71620835553068 -14.0285205418215 M-80.71620835553068 -14.0285205418215 C-80.49527061630614 -14.288046582028148, -80.27433287708159 -14.547572622234798, -79.7812549341946 -15.12677003087962 M-80.71620835553068 -14.0285205418215 C-80.44706567170364 -14.344670852897297, -80.1779229878766 -14.660821163973093, -79.7812549341946 -15.12677003087962 M-79.7812549341946 -15.12677003087962 C-79.49097733903378 -15.426505480116951, -79.20069974387296 -15.726240929354283, -78.77785738857845 -16.162860377198857 M-79.7812549341946 -15.12677003087962 C-79.52998262611098 -15.38622931881612, -79.27871031802735 -15.645688606752621, -78.77785738857845 -16.162860377198857 M-78.77785738857845 -16.162860377198857 C-78.55240144535794 -16.36761349959435, -78.32694550213745 -16.57236662198984, -77.71013889442526 -17.13253406330551 M-78.77785738857845 -16.162860377198857 C-78.4965122142871 -16.418370620504874, -78.21516703999575 -16.67388086381089, -77.71013889442526 -17.13253406330551 M-77.71013889442526 -17.13253406330551 C-77.30402795695795 -17.456396728869766, -76.89791701949065 -17.780259394434026, -76.58248693605236 -18.03180649202902 M-77.71013889442526 -17.13253406330551 C-77.27759674445953 -17.477474917473156, -76.8450545944938 -17.822415771640802, -76.58248693605236 -18.03180649202902 M-76.58248693605236 -18.03180649202902 C-76.20313508374002 -18.296425922325096, -75.8237832314277 -18.56104535262117, -75.39953527723736 -18.856982360066407 M-76.58248693605236 -18.03180649202902 C-76.28384944432064 -18.240123078452413, -75.98521195258891 -18.44843966487581, -75.39953527723736 -18.856982360066407 M-75.39953527723736 -18.856982360066407 C-75.10172486953077 -19.03751677934636, -74.80391446182416 -19.218051198626316, -74.1661449200886 -19.604670842776258 M-75.39953527723736 -18.856982360066407 C-74.92446091119078 -19.14497523261071, -74.44938654514418 -19.432968105155016, -74.1661449200886 -19.604670842776258 M-74.1661449200886 -19.604670842776258 C-73.78832609352455 -19.80177868259022, -73.41050726696048 -19.998886522404185, -72.88738413014507 -20.27179952780443 M-74.1661449200886 -19.604670842776258 C-73.68370043824028 -19.85636181993609, -73.20125595639196 -20.108052797095922, -72.88738413014507 -20.27179952780443 M-72.88738413014507 -20.27179952780443 C-72.61669598839305 -20.39162513847962, -72.34600784664102 -20.511450749154807, -71.56850760978593 -20.855627040285484 M-72.88738413014507 -20.27179952780443 C-72.51333098672335 -20.437381758504962, -72.13927784330163 -20.602963989205495, -71.56850760978593 -20.855627040285484 M-71.56850760978593 -20.855627040285484 C-71.15833864367649 -21.00657301137412, -70.74816967756705 -21.15751898246275, -70.21493490553148 -21.35375430774004 M-71.56850760978593 -20.855627040285484 C-71.24795073785631 -20.97359493235082, -70.92739386592672 -21.091562824416158, -70.21493490553148 -21.35375430774004 M-70.21493490553148 -21.35375430774004 C-69.90845280636653 -21.44471658601483, -69.60197070720157 -21.535678864289622, -68.83222813796394 -21.764134418378156 M-70.21493490553148 -21.35375430774004 C-69.83327479276736 -21.467029025833618, -69.45161468000323 -21.580303743927196, -68.83222813796394 -21.764134418378156 M-68.83222813796394 -21.764134418378156 C-68.30717363642005 -21.88397468205472, -67.78211913487617 -22.003814945731285, -67.42606914578089 -22.085081032298966 M-68.83222813796394 -21.764134418378156 C-68.47064537083445 -21.846663325427397, -68.10906260370494 -21.929192232476638, -67.42606914578089 -22.085081032298966 M-67.42606914578089 -22.085081032298966 C-66.96621983879486 -22.15942590206783, -66.50637053180883 -22.2337707718367, -66.0022361379014 -22.315275311023036 M-67.42606914578089 -22.085081032298966 C-67.09338510468062 -22.138866808060786, -66.76070106358034 -22.19265258382261, -66.0022361379014 -22.315275311023036 M-66.0022361379014 -22.315275311023036 C-65.6392805770983 -22.350289197455787, -65.2763250162952 -22.385303083888534, -64.56657994956605 -22.453771336882568 M-66.0022361379014 -22.315275311023036 C-65.53340428882099 -22.360502955651032, -65.06457243974056 -22.40573060027903, -64.56657994956605 -22.453771336882568 M-64.56657994956605 -22.453771336882568 C-64.2393301063698 -22.464265602400694, -63.912080263173564 -22.474759867918817, -63.12500000000001 -22.5 M-64.56657994956605 -22.453771336882568 C-64.1301532552776 -22.467766691515372, -63.69372656098917 -22.481762046148173, -63.12500000000001 -22.5 M-63.12500000000001 -22.5 C-63.12500000000001 -22.5, -63.125 -22.5, -63.125 -22.5 M-63.12500000000001 -22.5 C-63.12500000000001 -22.5, -63.125 -22.5, -63.125 -22.5" stroke="#334155" stroke-width="1.3" fill="none" stroke-dasharray="0 0" style=""></path></g><g class="label" style="" transform="translate(-60, -10.5)"><rect></rect><foreignObject width="120" height="21"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Back button</p></span></div></foreignObject></g></g><g class="node default" id="container-flowchart-draw-1" data-look="neo" transform="translate(184, 130)"><rect class="basic label-container" style="" x="-76" y="-33" width="152" height="66"></rect><g class="label" style="" transform="translate(-60, -21)"><rect></rect><foreignObject width="120" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Page draws<br/>the full list</p></span></div></foreignObject></g></g><g class="node default" id="container-flowchart-restore-3" data-look="neo" transform="translate(184, 236)"><rect class="basic label-container" style="" x="-76" y="-33" width="152" height="66"></rect><g class="label" style="" transform="translate(-60, -21)"><rect></rect><foreignObject width="120" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Browser restores<br/>the search text</p></span></div></foreignObject></g></g><g class="node default added" id="container-flowchart-show-5" data-look="neo" transform="translate(184, 352.5)"><rect class="basic label-container" style="fill:#ECFDF5 !important;stroke:#059669 !important" x="-76" y="-43.5" width="152" height="87"></rect><g class="label" style="color:#1F2937 !important" transform="translate(-60, -31.5)"><rect></rect><foreignObject width="120" height="63"><div style="color: rgb(31, 41, 55) !important; display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;" xmlns="http://www.w3.org/1999/xhtml"><span style="color:#1F2937 !important" class="nodeLabel"><p>pageshow: read<br/>the search box again</p></span></div></foreignObject></g></g><g class="node default" id="container-flowchart-gallery-7" data-look="neo" transform="translate(88, 479.5)"><rect class="basic label-container" style="" x="-76" y="-43.5" width="152" height="87"></rect><g class="label" style="" transform="translate(-60, -31.5)"><rect></rect><foreignObject width="120" height="63"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Gallery shows<br/>matching diagrams</p></span></div></foreignObject></g></g><g class="node default" id="container-flowchart-viewer-9" data-look="neo" transform="translate(280, 469)"><rect class="basic label-container" style="" x="-76" y="-33" width="152" height="66"></rect><g class="label" style="" transform="translate(-60, -21)"><rect></rect><foreignObject width="120" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: nowrap; line-height: 1.5; max-width: 120px; text-align: center; width: 120px;"><span class="nodeLabel"><p>Viewer lists<br/>matching nodes</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="container-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="container-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="container-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#334155" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(90, 0%, 88.0392156863%)" stop-opacity="1"></stop></linearGradient></svg></div>
+  </main>
+</div>
+<script>const kd = {
+  data: JSON.parse(document.getElementById("kd-data").textContent),
+  read(key, allowed) {
+    try {
+      const value = localStorage.getItem(key);
+      return allowed.includes(value) ? value : allowed[0];
+    } catch {
+      return allowed[0];
+    }
+  },
+  write(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      return;
+    }
+  },
+  el(tag, props, children) {
+    const node = Object.assign(document.createElement(tag), props || {});
+    node.append(...(children || []));
+    return node;
+  },
+  theme(name, keep) {
+    document.documentElement.dataset.theme = name;
+    document.getElementById("kd-theme").textContent = name === "dark" ? "☀ Light" : "☾ Dark";
+    if (keep) {
+      kd.write("kd-theme", name);
+    }
+  },
+  toast(message) {
+    const box = document.getElementById("kd-toast");
+    box.textContent = message;
+    box.classList.add("show");
+    clearTimeout(kd.timer);
+    kd.timer = setTimeout(() => box.classList.remove("show"), 1600);
+  },
+  fallbackCopy(text) {
+    const focused = document.activeElement;
+    const area = kd.el("textarea", { value: text });
+    document.body.append(area);
+    area.select();
+    const done = document.execCommand("copy");
+    area.remove();
+    focused.focus();
+    return done;
+  },
+  copy(text) {
+    const done = () => kd.toast("Kroki link copied");
+    const failed = () => kd.toast(kd.fallbackCopy(text) ? "Kroki link copied" : "Copy failed: " + text);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, failed);
+    } else {
+      failed();
+    }
+  },
+};
+kd.system = matchMedia("(prefers-color-scheme: dark)").matches ? ["dark", "light"] : ["light", "dark"];
+kd.theme(kd.read("kd-theme", kd.system));
+document.getElementById("kd-theme").addEventListener("click", () => {
+  kd.theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+});
+const $ = (id) => document.getElementById(id);
+const stage = $("kd-stage");
+const canvas = $("kd-canvas");
+const svg = canvas.querySelector("svg");
+const view = { x: 0, y: 0, k: 1 };
+const size = { w: kd.data.width || 800, h: kd.data.height || 600 };
+const mapFit = Math.min(180 / size.w, 130 / size.h);
+const mapSize = { w: Math.max(24, Math.round(size.w * mapFit)), h: Math.max(24, Math.round(size.h * mapFit)) };
+const mapScale = { x: mapSize.w / size.w, y: mapSize.h / size.h };
+const byId = new Map([...svg.querySelectorAll("[id]")].reverse().map((el) => [el.id, el]));
+const find = (id) => byId.get(id);
+const nodes = kd.data.nodes.map((node) => ({ ...node, els: node.els.map(find).filter(Boolean) }));
+const edges = kd.data.edges.map((edge) => ({ ...edge, el: find(edge.el) })).filter((edge) => edge.el);
+const marks = ["kd-dim", "kd-sel", "kd-on", "kd-out", "kd-in", "kd-link", "kd-flow", "kd-rev"];
+let selected = -1;
+
+function apply() {
+  canvas.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`;
+  $("kd-zoom").textContent = `${Math.round(view.k * 100)}%`;
+  const box = stage.getBoundingClientRect();
+  const frame = $("kd-window").style;
+  const left = Math.max(0, -view.x / view.k);
+  const top = Math.max(0, -view.y / view.k);
+  frame.left = `${left * mapScale.x}px`;
+  frame.top = `${top * mapScale.y}px`;
+  frame.width = `${Math.max(4, (Math.min(size.w, (box.width - view.x) / view.k) - left) * mapScale.x)}px`;
+  frame.height = `${Math.max(4, (Math.min(size.h, (box.height - view.y) / view.k) - top) * mapScale.y)}px`;
+}
+
+function fitScale() {
+  return Math.min((stage.clientWidth - 48) / size.w, (stage.clientHeight - 48) / size.h, 3);
+}
+
+function zoomAt(factor, x, y) {
+  const k = Math.min(8, Math.max(Math.min(0.05, fitScale()), view.k * factor));
+  view.x = x - (x - view.x) * (k / view.k);
+  view.y = y - (y - view.y) * (k / view.k);
+  view.k = k;
+  apply();
+}
+
+function zoomCenter(factor) {
+  zoomAt(factor, stage.clientWidth / 2, stage.clientHeight / 2);
+}
+
+function centerOn(x, y, k) {
+  view.k = k;
+  view.x = stage.clientWidth / 2 - x * k;
+  view.y = stage.clientHeight / 2 - y * k;
+  apply();
+}
+
+function fit() {
+  centerOn(size.w / 2, size.h / 2, Math.max(0.001, fitScale()));
+}
+
+function pan(dx, dy) {
+  view.x += dx;
+  view.y += dy;
+  apply();
+}
+
+function middle(element) {
+  const box = element.getBoundingClientRect();
+  return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+}
+
+function mainLine(edge) {
+  const lines = edge.el.matches("path, line") ? [edge.el] : [...edge.el.querySelectorAll("path, line")];
+  const drawn = lines.filter((line) => line.getTotalLength);
+  return drawn.sort((a, b) => b.getTotalLength() - a.getTotalLength())[0];
+}
+
+function startsAtTarget(edge, line) {
+  if (!nodes[edge.from].els[0] || !nodes[edge.to].els[0]) {
+    return false;
+  }
+  const ends = [0, line.getTotalLength()].map((at) => line.getPointAtLength(at).matrixTransform(line.getScreenCTM()));
+  const gap = (end, index) => {
+    const point = middle(nodes[index].els[0]);
+    return Math.hypot(point.x - end.x, point.y - end.y);
+  };
+  return gap(ends[0], edge.to) + gap(ends[1], edge.from) < gap(ends[0], edge.from) + gap(ends[1], edge.to);
+}
+
+function animate(edge) {
+  const line = mainLine(edge);
+  if (line) {
+    line.classList.add("kd-flow");
+    line.classList.toggle("kd-rev", startsAtTarget(edge, line));
+  }
+}
+
+function edgeMarks(edge, index) {
+  if (edge.from !== index && edge.to !== index) {
+    return ["kd-dim"];
+  }
+  if (!edge.directed) {
+    return ["kd-on", "kd-link"];
+  }
+  animate(edge);
+  return ["kd-on", edge.from === index ? "kd-out" : "kd-in"];
+}
+
+function neighbors(index) {
+  const groups = { out: new Set(), in: new Set(), link: new Set() };
+  edges.forEach((edge) => {
+    if (edge.from !== index && edge.to !== index) {
+      return;
+    }
+    const other = edge.from === index ? edge.to : edge.from;
+    groups[edge.directed ? (edge.from === index ? "out" : "in") : "link"].add(other);
+  });
+  return groups;
+}
+
+function detail(index) {
+  const box = $("kd-detail");
+  if (index < 0) {
+    box.replaceChildren(kd.el("p", { className: "muted", textContent: "Click a node to see what it connects to." }));
+    return;
+  }
+  const titles = { out: "→ sends to", in: "← receives from", link: "— linked with" };
+  const groups = neighbors(index);
+  const parts = [kd.el("h2", { textContent: nodes[index].label })];
+  Object.keys(titles).forEach((kind) => {
+    if (groups[kind].size) {
+      parts.push(kd.el("h3", { className: kind, textContent: `${titles[kind]} (${groups[kind].size})` }));
+      groups[kind].forEach((other) => parts.push(nodeButton(other)));
+    }
+  });
+  box.replaceChildren(...parts);
+}
+
+function select(index, reveal) {
+  selected = index;
+  const related = new Set([index]);
+  svg.querySelectorAll(marks.map((mark) => `.${mark}`).join(",")).forEach((el) => el.classList.remove(...marks));
+  edges.forEach((edge) => {
+    if (index >= 0) {
+      edge.el.classList.add(...edgeMarks(edge, index));
+    }
+    if (edge.from === index || edge.to === index) {
+      related.add(edge.from).add(edge.to);
+    }
+  });
+  nodes.forEach((node, other) => {
+    const mark = other === index ? "kd-sel" : related.has(other) ? "" : "kd-dim";
+    node.els.forEach((el) => mark && index >= 0 && el.classList.add(mark));
+  });
+  if (reveal && index >= 0 && nodes[index].els[0]) {
+    bringIntoView(nodes[index].els[0]);
+  }
+  detail(index);
+  list();
+}
+
+function bringIntoView(element) {
+  const point = middle(element);
+  const box = stage.getBoundingClientRect();
+  const inside = point.x > box.left && point.x < box.right && point.y > box.top && point.y < box.bottom;
+  if (!inside) {
+    pan(box.left + box.width / 2 - point.x, box.top + box.height / 2 - point.y);
+  }
+}
+
+function nodeButton(index) {
+  const button = kd.el("button", { textContent: nodes[index].label, ariaPressed: String(index === selected) });
+  button.addEventListener("click", () => {
+    select(index, true);
+    $("kd-nodes").querySelector("[aria-pressed=true]")?.focus();
+  });
+  return button;
+}
+
+function list() {
+  const query = $("kd-search").value.trim().toLowerCase();
+  const items = nodes
+    .map((node, index) => ({ index, label: node.label }))
+    .filter((item) => item.label.toLowerCase().includes(query))
+    .sort((a, b) => a.label.localeCompare(b.label))
+    .map((item) => kd.el("li", {}, [nodeButton(item.index)]));
+  const none = kd.el("li", { className: "muted", textContent: nodes.length ? "No node matches." : "No selectable nodes found." });
+  $("kd-nodes").replaceChildren(...(items.length ? items : [none]));
+}
+
+function drag(target, onMove, onClick) {
+  target.addEventListener("pointerdown", (down) => {
+    let last = down;
+    let moved = 0;
+    target.setPointerCapture(down.pointerId);
+    target.classList.add("dragging");
+    const move = (event) => {
+      moved += Math.abs(event.clientX - last.clientX) + Math.abs(event.clientY - last.clientY);
+      onMove(event, last);
+      last = event;
+    };
+    const stop = (event) => {
+      ["pointermove", "pointerup", "pointercancel"].forEach((name, at) => target.removeEventListener(name, at ? stop : move));
+      target.classList.remove("dragging");
+      if (moved < 4 && event.type === "pointerup") {
+        onClick(event, down);
+      }
+    };
+    target.addEventListener("pointermove", move);
+    target.addEventListener("pointerup", stop);
+    target.addEventListener("pointercancel", stop);
+  });
+}
+
+function mapMove(event) {
+  const box = $("kd-minimap").getBoundingClientRect();
+  centerOn((event.clientX - box.left) / mapScale.x, (event.clientY - box.top) / mapScale.y, view.k);
+}
+
+function setup() {
+  svg.setAttribute("width", size.w);
+  svg.setAttribute("height", size.h);
+  svg.style.width = `${size.w}px`;
+  svg.style.height = `${size.h}px`;
+  svg.style.maxWidth = "none";
+  nodes.forEach((node, index) => node.els.forEach((el) => el.setAttribute("data-kd-node", index)));
+  const map = $("kd-map");
+  map.width = mapSize.w;
+  map.height = mapSize.h;
+  $("kd-minimap").style.width = `${mapSize.w}px`;
+  $("kd-minimap").style.height = `${mapSize.h}px`;
+  map.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+  $("kd-engine").textContent = kd.data.engine;
+  $("kd-level").textContent = `${kd.data.level} · ${nodes.length} nodes · ${edges.length} edges`;
+  $("kd-side").hidden = nodes.length === 0;
+}
+
+function fromHash() {
+  let wanted = window.location.hash.slice(1);
+  try {
+    wanted = decodeURIComponent(wanted);
+  } catch {
+    wanted = "";
+  }
+  wanted = wanted.toLowerCase();
+  select(wanted ? nodes.findIndex((node) => node.label.toLowerCase() === wanted) : -1, true);
+}
+
+const keys = {
+  "+": () => zoomCenter(1.25),
+  "=": () => zoomCenter(1.25),
+  "-": () => zoomCenter(0.8),
+  0: fit,
+  1: () => centerOn(size.w / 2, size.h / 2, 1),
+  ArrowLeft: () => pan(60, 0),
+  ArrowRight: () => pan(-60, 0),
+  ArrowUp: () => pan(0, 60),
+  ArrowDown: () => pan(0, -60),
+  Escape: () => select(-1),
+  "/": () => $("kd-search").focus(),
+};
+
+setup();
+drag(stage, (event, last) => pan(event.clientX - last.clientX, event.clientY - last.clientY), (event, down) => {
+  const hit = down.target.closest("[data-kd-node]");
+  select(hit ? Number(hit.getAttribute("data-kd-node")) : -1);
+});
+drag($("kd-minimap"), mapMove, mapMove);
+$("kd-minimap").addEventListener("pointerdown", (event) => event.stopPropagation());
+stage.addEventListener("wheel", (event) => {
+  event.preventDefault();
+  const box = stage.getBoundingClientRect();
+  zoomAt(Math.exp(-event.deltaY * 0.0015), event.clientX - box.left, event.clientY - box.top);
+}, { passive: false });
+document.addEventListener("keydown", (event) => {
+  const typing = event.target.matches("input") && event.key !== "Escape";
+  if (keys[event.key] && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    keys[event.key]();
+  }
+});
+$("kd-in").addEventListener("click", () => zoomCenter(1.25));
+$("kd-out").addEventListener("click", () => zoomCenter(0.8));
+$("kd-fit").addEventListener("click", fit);
+$("kd-actual").addEventListener("click", keys[1]);
+$("kd-copy").addEventListener("click", () => kd.copy(kd.data.link));
+$("kd-search").addEventListener("input", list);
+window.addEventListener("pageshow", list);
+window.addEventListener("resize", apply);
+window.addEventListener("hashchange", fromHash);
+fromHash();
+fit();
+</script>
+</body>
+</html>

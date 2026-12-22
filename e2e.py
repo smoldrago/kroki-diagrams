@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 import base64
+import functools
 import hashlib
+import http.server
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import threading
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -406,6 +409,44 @@ def check_gallery_search_filter_views_theme_and_copy():
     expect(results[5:8] == ["list", "row", "grid"], f"view toggle: {results[5:8]}")
     expect(sorted(results[8:10]) == ["dark", "light"] and results[10] != results[11], f"theme: {results[8:12]}")
     expect(results[12] == link and "show" in results[13], f"copy link: {results[12:]}")
+
+
+def check_search_text_and_results_agree_after_back():
+    gallery = gallery_of("dependency-graph.dot", "components.puml", "flow.mmd")
+    viewer = TMP / "diagrams" / "dependency-graph" / "dependency-graph.html"
+    away = {"navigate": f"location.href = {json.dumps(viewer.as_uri())}"}
+    back = {"navigate": "history.back()"}
+    cards = "[document.getElementById('search').value, document.querySelectorAll('.card').length]"
+    found = browse(gallery, {"clickOn": "#search"}, {"type": "flow.mmd"}, {"eval": cards}, away, back, {"eval": cards})
+    expect(found[0] == ["flow.mmd", 1] and found[1] in (["flow.mmd", 1], ["", 3]), f"gallery after Back: {found}")
+    away = {"navigate": f"location.href = {json.dumps(gallery.as_uri())}"}
+    nodes = "[document.getElementById('kd-search').value, document.querySelectorAll('#kd-nodes li').length]"
+    found = browse(viewer, {"eval": nodes}, {"clickOn": "#kd-search"}, {"type": "pricing"}, {"eval": nodes}, away, back,
+                   {"eval": nodes})
+    expect(found[1] == ["pricing", 1] and found[2] in (["pricing", 1], found[0]), f"viewer after Back: {found}")
+
+
+class QuietServer(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def check_keyboard_focus_survives_back_over_http():
+    gallery_of("dependency-graph.dot")
+    handler = functools.partial(QuietServer, directory=str(TMP / "diagrams"))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    pages = {"index.html": "document.querySelector('.card a.button[href$=\".html\"]')",
+             "dependency-graph/dependency-graph.html": "document.querySelector('#kd-nodes button')"}
+    focused = "document.activeElement.textContent"
+    for path, target in pages.items():
+        steps = [{"eval": f"{target}.focus()"}, {"eval": focused}, {"navigate": "location.href = '/dependency-graph/'"},
+                 {"navigate": "history.back()"}, {"eval": focused}]
+        result = run(BROWSER + [f"http://127.0.0.1:{server.server_port}/{path}", json.dumps(steps)], timeout=120)
+        expect(result.returncode == 0, f"browser run on {path} failed:\n{result.stderr}")
+        _, before, after = json.loads(result.stdout)
+        expect(before and before == after, f"{path}: focus was on {before!r}, after Back on {after[:40]!r}")
+    server.shutdown()
 
 
 def check_gallery_empty_state_and_rebuild():

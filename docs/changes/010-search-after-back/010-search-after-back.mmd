@@ -1,0 +1,9 @@
+%%{init: {"theme": "base", "fontFamily": "Helvetica, Arial, sans-serif", "themeVariables": {"fontSize": "14px", "primaryColor": "#F8FAFC", "primaryBorderColor": "#334155", "primaryTextColor": "#1F2937", "lineColor": "#64748B", "clusterBkg": "#FFFFFF", "clusterBorder": "#CBD5E1"}}}%%
+flowchart TB
+  back([Back button]) --> draw["Page draws<br/>the full list"]
+  draw --> restore["Browser restores<br/>the search text"]
+  restore --> show["pageshow: read<br/>the search box again"]
+  show --> gallery["Gallery shows<br/>matching diagrams"]
+  show --> viewer["Viewer lists<br/>matching nodes"]
+  classDef added fill:#ECFDF5,stroke:#059669,color:#1F2937
+  class show added

@@ -103,8 +103,13 @@ def write(path, content):
     return path
 
 
+def kroki(path):
+    request = urllib.request.Request(f"{KROKI}/{path}", headers={"User-Agent": "kroki-diagrams"})
+    return urllib.request.urlopen(request, timeout=120)
+
+
 def check_kroki_reachable():
-    with urllib.request.urlopen(f"{KROKI}/health", timeout=30) as response:
+    with kroki("health") as response:
         expect(response.status == 200, f"{KROKI}/health answered {response.status}")
 
 
@@ -202,7 +207,7 @@ def check_render_writes_svg_png_meta_and_link():
         payload = meta["link"][len(prefix):]
         decoded = zlib.decompress(base64.urlsafe_b64decode(payload))
         expect(decoded == source.read_bytes(), "link does not hold the source")
-        with urllib.request.urlopen(f"{KROKI}/{engine}/svg/{payload}", timeout=120) as response:
+        with kroki(f"{engine}/svg/{payload}") as response:
             expect(b"<svg" in response.read(), f"Kroki does not render the link payload of {name}")
 
 
@@ -484,7 +489,7 @@ def check_gallery_folder_choice_and_failures():
 
 
 def check_browser_driver_fails_fast():
-    for chrome, message in (("/bin/false", "Chromium exited"), ("/nonexistent", "cannot start Chromium")):
+    for chrome, message in ((shutil.which("false"), "Chromium exited"), ("/nonexistent", "cannot start Chromium")):
         result = run(BROWSER + ["about:blank", "[]"], env={**os.environ, "CHROME_BIN": chrome}, timeout=30)
         expect(result.returncode == 1 and message in result.stderr, f"{chrome}: {result.returncode} {result.stderr}")
     result = run(BROWSER + ["about:blank", '[{"eval": "missing()"}]'], timeout=30)

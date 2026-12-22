@@ -1,0 +1,13 @@
+{
+  "title": "PR 010: search after Back",
+  "engine": "mermaid",
+  "summary": "Search text and results agree again when the user returns with the Back button.",
+  "link": "https://kroki.io/mermaid/svg/eNpdkdFr2zAQxt_zVxwKgQ0ctixx2phRqJN6exys9MX04WyfbRHZCielSVbyv1eSW5JVD9Jx3_e7D0mTyavspU3gVdiWOhIJiAINiQhErXubYSfVyXd_k3ohK0uM4J4lqggM9mZqiGXt3QF_QicViozwE_2Av_JfGDpb7I7etmPZIZ_WWmn2_XF2m91n6ysp1VwRXwzz-WIWx1eGRzraizzLfqzmN15WsqdLf7m4Wdymvl-qvbHE6bYZAsO6FkJg0NbpJn6YifP5PJmMaqUPZYts4TEdARRYbr_kqduh2Fur--evMJ3eQcV4yMUfbCiU5mfB3-7ca0C9VwqUNFY8O9xrwc9krGbKRcr64J7vo3EBDSGXLVh3z4C-GwJtWu3Sdi7NV4nTsPoMFvoI2KDsA-19AW1QKeJTLn4NRVCG1A5t2cq-gUpiw9iZ_8kXSQfiXDyFM9zpE9frigaoVGjMhmrAqqIKaqlUMn5YZ5ssjoxlvaVk_D1eLZerqPSflbz_4Ac6pAZ49AZPqNcs",
+  "kind": "flowchart-v2",
+  "width": 360,
+  "height": 527,
+  "source": "010-search-after-back.mmd",
+  "svg": "010-search-after-back.svg",
+  "png": "010-search-after-back.png",
+  "viewer": "010-search-after-back.html"
+}

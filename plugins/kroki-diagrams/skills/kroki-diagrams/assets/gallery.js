@@ -96,10 +96,12 @@ function draw() {
     draw();
   });
 });
-search.addEventListener("input", () => {
+const find = () => {
   state.query = search.value.trim().toLowerCase();
   draw();
-});
+};
+search.addEventListener("input", find);
+window.addEventListener("pageshow", find);
 document.addEventListener("keydown", (event) => {
   if (event.key === "/" && document.activeElement !== search) {
     event.preventDefault();

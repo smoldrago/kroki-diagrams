@@ -408,6 +408,21 @@ def check_gallery_search_filter_views_theme_and_copy():
     expect(results[12] == link and "show" in results[13], f"copy link: {results[12:]}")
 
 
+def check_search_text_and_results_agree_after_back():
+    gallery = gallery_of("dependency-graph.dot", "components.puml", "flow.mmd")
+    viewer = TMP / "diagrams" / "dependency-graph" / "dependency-graph.html"
+    away = {"navigate": f"location.href = {json.dumps(viewer.as_uri())}"}
+    back = {"navigate": "history.back()"}
+    cards = "[document.getElementById('search').value, document.querySelectorAll('.card').length]"
+    found = browse(gallery, {"clickOn": "#search"}, {"type": "flow.mmd"}, {"eval": cards}, away, back, {"eval": cards})
+    expect(found[0] == ["flow.mmd", 1] and found[1] in (["flow.mmd", 1], ["", 3]), f"gallery after Back: {found}")
+    away = {"navigate": f"location.href = {json.dumps(gallery.as_uri())}"}
+    nodes = "[document.getElementById('kd-search').value, document.querySelectorAll('#kd-nodes li').length]"
+    found = browse(viewer, {"eval": nodes}, {"clickOn": "#kd-search"}, {"type": "pricing"}, {"eval": nodes}, away, back,
+                   {"eval": nodes})
+    expect(found[1] == ["pricing", 1] and found[2] in (["pricing", 1], found[0]), f"viewer after Back: {found}")
+
+
 def check_gallery_empty_state_and_rebuild():
     empty = TMP / "none"
     empty.mkdir()

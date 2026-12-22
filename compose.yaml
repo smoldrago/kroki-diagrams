@@ -1,0 +1,15 @@
+name: kroki-local
+
+services:
+  kroki:
+    image: yuzutech/kroki
+    environment:
+      KROKI_SAFE_MODE: secure
+      KROKI_MERMAID_HOST: mermaid
+    ports:
+      - 127.0.0.1:8010:8000
+    depends_on:
+      - mermaid
+
+  mermaid:
+    image: yuzutech/kroki-mermaid

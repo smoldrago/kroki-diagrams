@@ -183,8 +183,12 @@ The product is specified in `SPEC.md`, the development rules are in `CLAUDE.md`,
 ```bash
 git config core.hooksPath .githooks
 python3 tools/lint.py
-KROKI_URL=http://localhost:8000 python3 e2e.py
+docker compose up -d
+KROKI_URL=http://localhost:8010 python3 e2e.py
+docker compose down
 ```
+
+`compose.yaml` starts a local Kroki server on port 8010, reachable only from your machine. The e2e script takes about one minute with it and about six minutes against `https://kroki.io`.
 
 `tools/lint.py` needs `ruff` and `eslint` on the `PATH`. `e2e.py` needs a reachable Kroki server (`KROKI_URL`, default `https://kroki.io`), `node` 22 or newer and `chromium` (or another Chromium-based browser in `CHROME_BIN`) to drive the generated pages, and the `claude` CLI to validate and install the plugin (in a throwaway configuration directory).
 

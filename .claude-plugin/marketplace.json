@@ -4,24 +4,16 @@
     "name": "smoldrago"
   },
   "metadata": {
-    "description": "Plugin distribution for kroki-diagrams",
-    "version": "1.5.0",
-    "pluginRoot": "./plugins"
+    "description": "Diagrams as source text in your repository, rendered through Kroki."
   },
   "plugins": [
     {
       "name": "kroki-diagrams",
       "source": "./plugins/kroki-diagrams",
-      "description": "Create clean, readable diagrams with Kroki, interactive HTML wrappers, and generated diagram indexes",
-      "version": "1.5.0",
-      "author": {
-        "name": "smoldrago"
-      },
-      "repository": "https://github.com/smoldrago/kroki-diagrams",
+      "description": "Agent skill that turns code, docs or a description into readable diagrams (PlantUML, C4, Graphviz, Mermaid, ERD) rendered through Kroki, with an interactive viewer and a gallery.",
+      "version": "2.0.0",
       "license": "MIT",
-      "keywords": ["diagrams", "kroki", "plantuml", "graphviz", "mermaid"],
-      "category": "visualization",
-      "tags": ["diagrams", "kroki", "architecture", "svg", "interactive"]
+      "keywords": ["diagrams", "kroki", "plantuml", "c4", "graphviz", "mermaid"]
     }
   ]
 }

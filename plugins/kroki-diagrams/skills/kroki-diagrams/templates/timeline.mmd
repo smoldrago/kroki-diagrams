@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "fontFamily": "Helvetica, Arial, sans-serif", "gantt": {"useWidth": 1100}, "themeVariables": {"primaryColor": "#DBEAFE", "primaryBorderColor": "#2563EB", "primaryTextColor": "#1F2937", "lineColor": "#64748B", "secondaryColor": "#F1F5F9", "tertiaryColor": "#F8FAFC"}}}%%
+gantt
+  title Migration plan
+  dateFormat YYYY-MM-DD
+  axisFormat %b %d
+  section Preparation
+    Schema design        :done, design, 2026-01-05, 10d
+    Dual-write code      :active, dual, after design, 15d
+  section Rollout
+    Backfill data        :backfill, after dual, 10d
+    Switch reads         :switch, after backfill, 5d
+  section Cleanup
+    Remove old tables    :milestone, after switch, 0d

@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam roundCorner 8
+skinparam ArrowColor #64748B
+skinparam ArrowFontColor #334155
+skinparam ArrowFontSize 12
+skinparam sequence {
+  LifeLineBorderColor #94A3B8
+  ParticipantBackgroundColor #DBEAFE
+  ParticipantBorderColor #2563EB
+  ParticipantFontColor #1F2937
+  ActorBackgroundColor #F8FAFC
+  ActorBorderColor #334155
+  GroupBorderColor #94A3B8
+  GroupBackgroundColor #F1F5F9
+  DividerBackgroundColor #F1F5F9
+  BoxBackgroundColor #F8FAFC
+  BoxBorderColor #CBD5E1
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+}
+skinparam queue {
+  BackgroundColor #FEF3C7
+  BorderColor #F59E0B
+}
+skinparam note {
+  BackgroundColor #FEF3C7
+  BorderColor #F59E0B
+}
+title Checkout request flow
+
+actor Customer as customer
+participant "Web App" as web
+participant "Order API" as api
+database "Orders DB" as db
+queue "Event Bus" as bus
+
+customer -> web : Place order
+web -> api : POST /orders
+activate api
+api -> db : Insert order
+db --> api : Order id
+api ->> bus : OrderPlaced
+api --> web : 201 Created
+deactivate api
+web --> customer : Confirmation page
+note right of bus : Consumers react asynchronously
+@enduml

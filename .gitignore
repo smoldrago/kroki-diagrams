@@ -1,7 +1,6 @@
 .DS_Store
 __pycache__/
-*.pyc
-
-.agents/
-.claude/
-.mcp.json
+node_modules/
+.e2e-tmp/
+.claude/worktrees/
+harness-docs/

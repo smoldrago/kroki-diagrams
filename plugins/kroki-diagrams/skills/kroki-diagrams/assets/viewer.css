@@ -1,0 +1,213 @@
+html,
+body {
+  height: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#kd-zoom {
+  min-width: 44px;
+  text-align: center;
+}
+#kd-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+#kd-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 260px;
+  padding: 12px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+#kd-nodes {
+  flex: 1;
+  min-height: 80px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+#kd-nodes button,
+#kd-detail button {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+  white-space: normal;
+}
+#kd-nodes button[aria-pressed="true"],
+#kd-detail button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+#kd-detail {
+  max-height: 45%;
+  padding-top: 10px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+#kd-detail h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+#kd-detail h3 {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#kd-detail .out {
+  color: #ea580c;
+}
+#kd-detail .in {
+  color: #0891b2;
+}
+#kd-detail .link {
+  color: #7c3aed;
+}
+#kd-stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: grab;
+  outline-offset: -2px;
+  touch-action: none;
+  user-select: none;
+}
+#kd-stage.dragging {
+  cursor: grabbing;
+}
+#kd-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+#kd-canvas svg {
+  display: block;
+  max-width: none;
+  line-height: normal;
+}
+#kd-canvas svg * {
+  box-sizing: content-box;
+}
+#kd-canvas foreignObject {
+  overflow: visible;
+}
+#kd-minimap {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: crosshair;
+  z-index: 2;
+}
+[data-theme="dark"] #kd-minimap {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+#kd-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#kd-window {
+  position: absolute;
+  border: 2px solid #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  pointer-events: none;
+}
+#kd-keys {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+[data-kd-node] {
+  cursor: pointer;
+}
+[data-kd-node] * {
+  pointer-events: all;
+}
+.kd-dim {
+  opacity: 0.14;
+}
+.kd-sel {
+  filter: drop-shadow(0 0 2px #2563eb) drop-shadow(0 0 7px #2563eb);
+}
+.kd-out {
+  --kd-edge: #ea580c;
+}
+.kd-in {
+  --kd-edge: #0891b2;
+}
+.kd-link {
+  --kd-edge: #7c3aed;
+}
+path.kd-on,
+.kd-on path,
+.kd-on line,
+.kd-on polyline {
+  stroke: var(--kd-edge) !important;
+  stroke-width: 2.6px !important;
+}
+.kd-on polygon:not([fill="none"]) {
+  stroke: var(--kd-edge) !important;
+  fill: var(--kd-edge) !important;
+}
+.kd-on text {
+  fill: var(--kd-edge) !important;
+  font-weight: bold;
+}
+.kd-flow {
+  stroke-dasharray: 9 6 !important;
+  animation: kd-flow 0.6s linear infinite;
+}
+.kd-rev {
+  animation-direction: reverse;
+}
+@keyframes kd-flow {
+  from {
+    stroke-dashoffset: 15;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kd-flow {
+    animation: none;
+  }
+}
+@media (max-width: 720px) {
+  #kd-layout {
+    flex-direction: column;
+  }
+  #kd-side {
+    width: auto;
+    max-height: 40%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #kd-nodes {
+    min-height: 40px;
+  }
+}

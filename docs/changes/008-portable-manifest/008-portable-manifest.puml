@@ -1,0 +1,31 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam roundCorner 10
+skinparam ArrowColor #64748B
+skinparam packageBorderColor #CBD5E1
+skinparam component {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+skinparam artifact {
+  BackgroundColor #DBEAFE
+  BorderColor #2563EB
+}
+
+component "omp\nagent-plugins provider" as omp #F1F5F9
+component "Antigravity (agy)" as agy #F1F5F9
+component "Claude Code" as claude #F1F5F9
+
+package "plugins/kroki-diagrams/" {
+  artifact "plugin.json\n$schema Agent Plugins 1.0.0\nname, version 1.0.0, description" as manifest #ECFDF5
+  component "skills/kroki-diagrams/" as skill
+}
+artifact ".claude-plugin/\nmarketplace.json\nversion 1.0.0" as market
+
+omp --> manifest : schema found:\nportable package
+agy --> manifest : native manifest,\nversion listed
+claude --> market : plugin install
+market --> skill : source folder
+manifest --> skill : skills/<name>/SKILL.md
+@enduml

@@ -1,0 +1,30 @@
+digraph dependencies {
+  graph [rankdir=LR, bgcolor="white", fontname="Helvetica", fontsize=13, fontcolor="#334155",
+         label="Module dependencies", labelloc=t, nodesep=0.35, ranksep=0.8, pad=0.3, compound=true];
+  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#334155", penwidth=1.2,
+        fontname="Helvetica", fontsize=12, fontcolor="#1F2937", margin="0.18,0.10"];
+  edge [color="#64748B", fontname="Helvetica", fontsize=10, fontcolor="#334155", arrowsize=0.7];
+
+  subgraph cluster_app {
+    label="app"; style="rounded"; color="#CBD5E1"; fontcolor="#334155";
+    cli [label="cli", fillcolor="#DBEAFE", color="#2563EB"];
+    server [label="server", fillcolor="#DBEAFE", color="#2563EB"];
+  }
+  subgraph cluster_core {
+    label="core"; style="rounded"; color="#CBD5E1"; fontcolor="#334155";
+    orders; pricing; inventory;
+  }
+  subgraph cluster_infra {
+    label="infra"; style="rounded"; color="#CBD5E1"; fontcolor="#334155";
+    db [label="db", shape=cylinder, fillcolor="#ECFDF5", color="#059669"];
+    http [label="http client"];
+  }
+
+  cli -> orders;
+  server -> orders;
+  server -> inventory;
+  orders -> pricing;
+  orders -> db;
+  inventory -> db;
+  pricing -> http [label="tax rates", style=dashed];
+}

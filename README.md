@@ -4,279 +4,188 @@
 
 # kroki-diagrams
 
-**A distributable agent skill for turning architecture ideas, flows, schemas, and dependency maps into clean, versionable diagrams.**
+An agent skill that turns code, documentation, or a description into clean, readable diagrams. The diagrams live in your repository as source text and are rendered through [Kroki](https://kroki.io/).
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+The skill gives a coding agent the whole diagram workflow, not only "render this text":
 
-## What Is Kroki?
+1. read the code or the request,
+2. choose the artifact that answers it (sequence diagram, C4 container view, dependency graph, ER diagram, flowchart, Gantt chart, or a plain text tree),
+3. choose the engine that fits (`plantuml`, `c4plantuml`, `graphviz`, `mermaid`, `erd`),
+4. apply layout and style rules so the result is readable,
+5. write the source into a sensible folder of the repository,
+6. render it through Kroki, look at the result, and fix layout problems (the tool warns about size, shape, and diagrams with too many nodes or edges),
+7. build an interactive HTML viewer for every graph diagram,
+8. keep a gallery page of all diagrams up to date.
 
-[Kroki](https://kroki.io/) is a diagram rendering service. Instead of drawing boxes manually in a GUI, you write diagrams as text using engines like PlantUML, Mermaid, Graphviz, and ERD syntax, then Kroki renders them to SVG, PNG, PDF, or text output.
+It works in Claude Code, pi, omp, and the Antigravity CLI (`agy`).
 
-That gives you a few big advantages:
+## What you get
 
-- diagrams live in your repo as source files
-- changes are diffable in git
-- diagrams can be regenerated automatically
-- you can use the best diagram engine for each use case instead of forcing everything into one tool
+| Part | Path | What it does |
+|---|---|---|
+| Skill instructions | `plugins/kroki-diagrams/skills/kroki-diagrams/SKILL.md`, `references/` | The workflow, the artifact and engine chooser, readability rules, per-engine guides |
+| Render tool | `scripts/render.py` | Source file in; SVG, PNG preview, metadata, shareable `kroki.io` link, and layout and density warnings out |
+| Interactive viewer | `render.py`, for every graph diagram | One self-contained HTML file: pan, zoom, node search, click-to-highlight with flow direction, minimap, dark and light theme |
+| Gallery | `scripts/gallery.py`, updated by every render | One self-contained `index.html` per diagrams folder: previews, search, engine filter, grid and list view |
+| Templates | `templates/` | A starter source per diagram type in one shared visual style |
 
-This skill packages that workflow for coding agents so they do not just dump raw diagram syntax or pick a random engine. It helps them choose the right diagram type, style it sanely, render it, and optionally make it interactive.
+## Requirements
 
-## Quick Demo
+- `python3` 3.9 or newer. Nothing to install: the tools use only the standard library.
+- A Kroki server. By default the tools use the public `https://kroki.io`. To use your own server, set `KROKI_URL`:
 
-https://github.com/user-attachments/assets/e22072b9-ae73-4405-b6ad-659f2cefc868
+  ```bash
+  export KROKI_URL=http://localhost:8000
+  ```
 
-## What This Skill Actually Does
-
-From start to finish, the skill:
-
-1. reads your code, docs, or prompt
-2. decides whether you need a sequence diagram, C4 diagram, graph, ERD, Mermaid flow, or even a plain text tree
-3. chooses the most appropriate engine
-4. applies layout and styling rules to avoid spaghetti diagrams
-5. writes the diagram source file into a sensible repo-local folder
-6. renders the source through Kroki
-7. optionally builds an `interactive.html` viewer around the SVG
-8. automatically updates an `index.html` page for the diagram collection
-
-So it is not just “render this diagram.” It is a full diagram production workflow.
-
-## Feature Set
-
-- Use-case-first diagram selection instead of engine-first guessing
-- Support for `plantuml`, `c4plantuml`, `graphviz`, `mermaid`, and `erd`
-- Readability rules for layout direction, grouping, spacing, and diagram splitting
-- Engine-specific style templates so diagrams start from a sane visual baseline
-- Interactive HTML wrappers for supported SVG outputs
-- Auto-generated collection `index.html` pages with list and card views
-- Repo-friendly output placement like `docs/diagrams/<artifact-name>/`
-- Shareable Kroki URLs for generated diagram sources
-- Cross-agent packaging for Claude Code, Codex, and Pi
-
-## Interactive Viewer Features
-
-When you render an interactive wrapper, the generated HTML viewer can provide:
-
-- a refined dark interface with a dark/light theme toggle
-- click-to-select node highlighting in a calm, monochrome accent
-- connected-node and edge emphasis
-- directional edge flow when the SVG exposes source and target metadata
-- neutral current-style edge animation when direction is not reliable
-- dimming of unrelated nodes without making them disappear
-- a live, searchable node list built from the diagram
-- a minimap showing the current viewport region
-- pan and zoom (drag, scroll, buttons, keyboard) with fit-to-view and 100% controls
-- a copy-Kroki-URL action wired to the shareable link
-- a generated diagram gallery for browsing many diagrams, with an engine filter rail, search, grid/list views, and a matching theme toggle
-
-Support is strongest for:
-
-- PlantUML
-- C4-PlantUML
-- Graphviz
-
-Best-effort support exists for:
-
-- Mermaid
-- ERD
-
-## Supported Use Cases
-
-This skill is built for tasks like:
-
-- architecture diagrams
-- request and sequence flows
-- system context and container diagrams
-- dependency graphs
-- orchestration DAGs
-- schema and data relationship diagrams
-- planning structures and work breakdowns
-- repo layout visualizations
-
-Examples:
-
-- “diagram our authentication flow”
-- “show the runtime topology of this service”
-- “generate a dependency graph for these modules”
-- “make an ERD from this schema”
-- “visualize this product workflow”
-
-## How It Works In Practice
-
-The packaged skill payload lives at [`plugins/kroki-diagrams/`](plugins/kroki-diagrams).
-
-Important pieces:
-
-- [`SKILL.md`](plugins/kroki-diagrams/SKILL.md)
-  The main workflow and decision rules.
-- [`render_kroki_diagram.py`](plugins/kroki-diagrams/scripts/render_kroki_diagram.py)
-  Renders diagram source through Kroki, prints a shareable URL, writes metadata, and refreshes `index.html`.
-- [`build_interactive_kroki_html.py`](plugins/kroki-diagrams/scripts/build_interactive_kroki_html.py)
-  Wraps rendered SVG output in an interactive HTML viewer (dark/light theme, node list, minimap, copy-URL).
-- [`build_diagram_index.py`](plugins/kroki-diagrams/scripts/build_diagram_index.py)
-  Builds the collection gallery page for a directory of diagram artifacts (filter rail, search, grid/list, theme toggle).
-- `references/`
-  Holds the selection matrix, style templates, layout rules, and support notes the agent reads on demand.
-
-## Typical Output Structure
-
-The skill usually writes one folder per diagram artifact:
-
-```text
-docs/diagrams/my-diagram/
-  source.puml
-  rendered.svg
-  interactive.html
-  .diagram-meta.json
-```
-
-And at the parent level it can maintain:
-
-```text
-docs/diagrams/index.html
-```
-
-That index is useful once a repo accumulates a larger diagram library.
-
-## Example Render Flow
-
-Normal SVG render:
-
-```bash
-python3 plugins/kroki-diagrams/scripts/render_kroki_diagram.py \
-  --engine plantuml \
-  --input /path/to/source.puml \
-  --output /path/to/rendered.svg
-```
-
-SVG render plus interactive viewer:
-
-```bash
-python3 plugins/kroki-diagrams/scripts/render_kroki_diagram.py \
-  --engine plantuml \
-  --input /path/to/source.puml \
-  --output /path/to/rendered.svg \
-  --interactive-output /path/to/interactive.html
-```
-
-What you get back:
-
-- rendered SVG output
-- optional interactive HTML
-- a shareable Kroki URL
-- per-artifact metadata
-- an updated collection `index.html` by default
-
-## Bundled Examples
-
-This repo includes a ready-to-open sample set under [`examples/interactive-playground/`](examples/interactive-playground).
-
-It includes medium-complex examples across the main supported engines:
-
-- PlantUML sequence flow
-- C4-PlantUML container architecture
-- Graphviz orchestration DAG
-- Mermaid operational flowchart
-- ERD schema diagram
-
-Start with:
-
-- [`examples/interactive-playground/index.html`](examples/interactive-playground/index.html)
-- [`examples/interactive-playground/README.md`](examples/interactive-playground/README.md)
-
-To rebuild the sample outputs from source:
-
-```bash
-cd examples/interactive-playground
-./render_all.sh
-```
-
-## Why Use This Instead Of Plain Mermaid Everywhere?
-
-Because different diagram jobs want different engines.
-
-- PlantUML is strong for sequence and architecture diagrams
-- C4-PlantUML is better for C4 modeling than generic Mermaid boxes
-- Graphviz is much better for dense graph layouts
-- Mermaid is great for simpler flows and broad compatibility
-- ERD syntax is useful for schema views
-
-This skill handles that selection step so the agent does not force one engine onto every problem.
+- A browser, to open the generated viewer and gallery pages. They work from the file system, without a server and without network access.
 
 ## Install
 
+There is one copy of the skill in this repository: `plugins/kroki-diagrams/skills/kroki-diagrams/`. Every method below installs that same folder.
+
+### Upgrade from version 1
+
+Version 2 is a rewrite. Diagram sources from version 1 still render, but the scripts, their options, and the output file names are different.
+
+- **Claude Code:** the marketplace and plugin names are the same. Run `claude plugin marketplace update kroki-diagrams-marketplace`, then `claude plugin update kroki-diagrams@kroki-diagrams-marketplace`.
+- **pi:** `install-pi.sh` is gone. Delete `~/.pi/agent/skills/kroki-diagrams`, then follow the pi section below.
+- **Codex:** version 2 has no Codex package and was not tested there. Version 1 stays available under the tag `v1.5.0`.
+- **Existing diagrams:** version 1 wrote `source.<ext>`, `rendered.svg` and `interactive.html`. Version 2 names its outputs after the source file and lists only diagrams that it rendered itself in the gallery. Render the old sources again to list them. Delete the old `index.html` first: version 2 does not overwrite a page it did not make, and writes `diagram-gallery.html` next to it instead.
+
 ### Claude Code
 
-```bash
-/plugin marketplace add smoldrago/kroki-diagrams
-/plugin install kroki-diagrams@kroki-diagrams-marketplace
-```
-
-### OpenAI Codex
+The repository is a plugin marketplace (`.claude-plugin/marketplace.json`).
 
 ```bash
-git clone --depth 1 https://github.com/smoldrago/kroki-diagrams.git /tmp/kroki-diagrams
-cp -r /tmp/kroki-diagrams/plugins/kroki-diagrams ~/.agents/skills/kroki-diagrams
-rm -rf /tmp/kroki-diagrams
+claude plugin marketplace add smoldrago/kroki-diagrams
+claude plugin install kroki-diagrams@kroki-diagrams-marketplace
 ```
 
-Invoke with `$kroki-diagrams` or let Codex trigger it implicitly.
+From a local clone: `claude plugin marketplace add /path/to/kroki-diagrams`. Inside a session the same commands are `/plugin marketplace add smoldrago/kroki-diagrams` and `/plugin install kroki-diagrams@kroki-diagrams-marketplace`.
 
-### Pi
+Check it: `claude plugin details kroki-diagrams` lists `Skills (1)  kroki-diagrams`. In a session the skill is `/kroki-diagrams:kroki-diagrams`, and Claude loads it on its own when you ask for a diagram.
+
+### omp
+
+omp reads the same marketplace catalog (it is compatible with the Claude Code plugin registry format).
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/smoldrago/kroki-diagrams/main/install-pi.sh | bash
+omp plugin marketplace add smoldrago/kroki-diagrams
+omp plugin install kroki-diagrams@kroki-diagrams-marketplace
 ```
 
-Or clone and run:
+From a local clone: `omp plugin marketplace add /path/to/kroki-diagrams`. Inside a session: `/marketplace add smoldrago/kroki-diagrams`, then `/marketplace install kroki-diagrams@kroki-diagrams-marketplace`, then `/reload keep`.
+
+Check it: `omp plugin list` shows the plugin; the skill is `/skill:kroki-diagrams`.
+
+### pi
+
+pi loads skills from `~/.pi/agent/skills/` and `~/.agents/skills/`. Clone the repository and link the skill folder:
 
 ```bash
-git clone --depth 1 https://github.com/smoldrago/kroki-diagrams.git
-cd kroki-diagrams
-./install-pi.sh
+git clone https://github.com/smoldrago/kroki-diagrams.git ~/.local/share/kroki-diagrams
+mkdir -p ~/.pi/agent/skills
+ln -s ~/.local/share/kroki-diagrams/plugins/kroki-diagrams/skills/kroki-diagrams ~/.pi/agent/skills/kroki-diagrams
 ```
 
-## Repo Layout
+Update later with `git -C ~/.local/share/kroki-diagrams pull`. A copy works too (`cp -R` instead of `ln -s`), but then repeat it after each update. To try the skill without installing it: `pi --skill /path/to/kroki-diagrams/plugins/kroki-diagrams/skills/kroki-diagrams`.
+
+Check it: the skill is `/skill:kroki-diagrams`.
+
+### Antigravity CLI (`agy`)
+
+Antigravity needs its own manifest; it does not load a Claude Code plugin as is. The native plugin is the folder `plugins/kroki-diagrams/`, with its `plugin.json` and its `skills/` folder. A plugin lives in a `plugins/` folder of a customization root:
+
+```bash
+git clone https://github.com/smoldrago/kroki-diagrams.git ~/.local/share/kroki-diagrams
+agy plugin validate ~/.local/share/kroki-diagrams/plugins/kroki-diagrams
+mkdir -p ~/.agents/plugins
+ln -s ~/.local/share/kroki-diagrams/plugins/kroki-diagrams ~/.agents/plugins/kroki-diagrams
+```
+
+For one project only, link or copy the folder to `<project>/.agents/plugins/kroki-diagrams` instead. If your Antigravity version does not follow the link, copy the folder: `cp -R ~/.local/share/kroki-diagrams/plugins/kroki-diagrams ~/.agents/plugins/`. The plugin is enabled by default; `agy plugin disable kroki-diagrams` and `agy plugin enable kroki-diagrams` switch it.
+
+### One folder for pi, omp, and Antigravity
+
+All three also read plain skills from `~/.agents/skills/<name>/SKILL.md`. One link serves them all, without any plugin system:
+
+```bash
+git clone https://github.com/smoldrago/kroki-diagrams.git ~/.local/share/kroki-diagrams
+mkdir -p ~/.agents/skills
+ln -s ~/.local/share/kroki-diagrams/plugins/kroki-diagrams/skills/kroki-diagrams ~/.agents/skills/kroki-diagrams
+```
+
+Use either this link or the harness-specific method above, not both, so the skill is not listed twice.
+
+## Use
+
+Ask the agent for a diagram:
+
+- "Diagram how a checkout request flows through the services."
+- "Give me a C4 container view of this repository."
+- "Show the dependency graph between the packages, as something I can explore."
+- "Draw the data model of the billing tables."
+- "Make a Gantt chart of the migration plan in docs/migration.md."
+
+The agent writes each diagram into its own folder, by default under `docs/diagrams/`:
 
 ```text
-.claude-plugin/
-  plugin.json
-  marketplace.json
-plugins/
-  kroki-diagrams/
-    .claude-plugin/plugin.json
-    SKILL.md
-    agents/openai.yaml
-    references/
-    scripts/
-install-pi.sh
+docs/diagrams/
+├── index.html                          gallery of all diagrams here
+└── checkout-request-flow/
+    ├── checkout-request-flow.puml      source (edit this)
+    ├── checkout-request-flow.svg       render
+    ├── checkout-request-flow.png       preview
+    ├── checkout-request-flow.html      interactive viewer (graph diagrams)
+    └── checkout-request-flow.diagram.json   title, engine, summary, link
 ```
 
-## Limitations
+### Use the tools yourself
 
-- This repo packages the skill, not a standalone desktop app
-- Interactivity depends on inline SVG output and engine-emitted metadata
-- Not every Kroki engine is supported equally
-- Some diagram problems are better split into multiple diagrams instead of one giant graph
+```bash
+SKILL=plugins/kroki-diagrams/skills/kroki-diagrams
 
-## Credits
+python3 $SKILL/scripts/render.py docs/diagrams/checkout-request-flow/checkout-request-flow.puml \
+  --title "Checkout request flow" \
+  --summary "How an order travels from the browser to the database and the event bus."
 
-- [Kroki](https://kroki.io/) for the rendering service that turns text-based diagram source into generated outputs across multiple diagram engines
-- The PlantUML, C4-PlantUML, Graphviz, Mermaid, and ERD ecosystems that make the underlying diagram formats possible
+python3 $SKILL/scripts/gallery.py docs/diagrams
+```
 
-## Roadmap
+`render.py` options:
 
-Shipped:
+| Option | Meaning |
+|---|---|
+| `-e`, `--engine` | Kroki engine. Default: from the extension (`.puml`, `.dot`, `.gv`, `.mmd`, `.erd`); a C4 include selects `c4plantuml` |
+| `-t`, `--title` | Title for the gallery and the viewer. Kept from the last render when omitted |
+| `-s`, `--summary` | One line that says what the diagram shows. Kept from the last render when omitted |
+| `--viewer` | Build the interactive viewer `<name>.html` also when the tool finds no graph in the diagram (Gantt charts, timelines). Graph diagrams get one without this flag, and later renders refresh it |
+| `--no-viewer` | Do not build the viewer in this render, and remove one the tool made before. A later render without the flag builds it again |
+| `--no-gallery` | Do not update the gallery page |
 
-- ✅ UI refinement and general "desloppification" of the interactive viewer and gallery
-- ✅ Dark mode, plus a light theme toggle across the viewer and gallery
-- ✅ Node list, minimap, search/filter, and copy-Kroki-URL in the generated pages
+Exit codes: `0` rendered, `1` bad input, `2` Kroki rejected the source (its error message is printed, nothing is written), `3` Kroki could not be reached.
 
-Planned:
+The printed link always points to `https://kroki.io`, also when another server rendered, so that it opens in any browser.
 
-- Better edge-case handling for large diagrams and inconsistent SVG structures
-- Product presets for common use cases like architecture, sequence, schema, and planning
-- Theme packs for different visual directions and documentation contexts
+### Interactive viewer
+
+Drag to pan, scroll to zoom, or use the buttons and the keyboard (`+`, `-`, `0` fit, `1` 100%, arrow keys, `/` search, `Esc` reset). Click a node to highlight it and its edges: outgoing edges are orange, incoming edges are teal, and the dashes move in the direction of flow. Unrelated parts are dimmed, not hidden. A link such as `viewer.html#Order%20API` opens the viewer with that node selected.
+
+Node selection is fully supported for `plantuml` (including sequence diagrams), `c4plantuml`, and `graphviz`, and best effort for `mermaid` and `erd`. The render tool prints the level it reached, for example `viewer: … (full support: 7 nodes, 9 edges)`.
+
+## Development
+
+The product is specified in `SPEC.md`, the development rules are in `CLAUDE.md`, and the code structure is described in `architecture.md`. Each change is explained with a diagram in `docs/changes/` (open `docs/changes/index.html`).
+
+```bash
+git config core.hooksPath .githooks
+python3 tools/lint.py
+KROKI_URL=http://localhost:8000 python3 e2e.py
+```
+
+`tools/lint.py` needs `ruff` and `eslint` on the `PATH`. `e2e.py` needs a reachable Kroki server (`KROKI_URL`, default `https://kroki.io`), `node` 22 or newer and `chromium` (or another Chromium-based browser in `CHROME_BIN`) to drive the generated pages, and the `claude` CLI to validate and install the plugin (in a throwaway configuration directory).
 
 ## License
 
-MIT
+MIT, see `LICENSE`.

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="kroki-diagrams viewer">
+<title>{{title}}</title>
+<style>{{css}}</style>
+</head>
+<body>
+<header class="bar">
+  <h1>{{title}}</h1>
+  <span class="tag" id="kd-engine"></span>
+  <span class="muted" id="kd-level"></span>
+  <span class="spacer"></span>
+  <button id="kd-out" title="Zoom out ( - )">−</button>
+  <span class="muted" id="kd-zoom"></span>
+  <button id="kd-in" title="Zoom in ( + )">+</button>
+  <button id="kd-fit" title="Fit to view ( 0 )">Fit</button>
+  <button id="kd-actual" title="Actual size ( 1 )">100%</button>
+  <button id="kd-copy" title="Copy the shareable Kroki link">Copy link</button>
+  <button id="kd-theme" title="Toggle dark and light theme"></button>
+</header>
+<div id="kd-toast" role="status"></div>
+<script type="application/json" id="kd-data">{{data}}</script>
+<div id="kd-layout">
+  <aside id="kd-side">
+    <input type="search" id="kd-search" placeholder="Search nodes ( / )" aria-label="Search nodes">
+    <ul id="kd-nodes"></ul>
+    <section id="kd-detail"></section>
+  </aside>
+  <main id="kd-stage" tabindex="0" aria-label="Diagram. Drag to pan, scroll to zoom, click a node to select it.">
+    <div id="kd-minimap" title="Minimap: click or drag to move"><img id="kd-map" alt=""><div id="kd-window"></div></div>
+    <div id="kd-keys" class="muted">drag: pan · wheel: zoom · + − 0 1 · arrows · click node · Esc: reset</div>
+    <div id="kd-canvas" class="diagram">{{svg}}</div>
+  </main>
+</div>
+<script>{{js}}</script>
+</body>
+</html>

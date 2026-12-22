@@ -1,0 +1,34 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam roundCorner 10
+skinparam ArrowColor #64748B
+skinparam packageBorderColor #CBD5E1
+skinparam component {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+skinparam artifact {
+  BackgroundColor #DBEAFE
+  BorderColor #2563EB
+}
+
+artifact "<name>.svg\nfrom Kroki" as svg
+component "model.analyze\nnodes and edges" as analyze #ECFDF5
+
+package "New in PR 007" {
+  component "model.graph_problems\nnode, edge, hub and\nsequence limits" as problems #ECFDF5
+  component "viewer decision\ngraph found, --viewer,\nor an own viewer exists" as decide #ECFDF5
+}
+
+artifact "layout warning:\nlines in the report" as warnings
+artifact "<name>.html\ninteractive viewer" as html
+component "page.owns\ngenerator marker in\nthe first lines" as owns #F1F5F9
+
+svg --> analyze : every render
+analyze --> problems : counts
+problems --> warnings : over a limit
+analyze --> decide : level full
+decide --> html : writes, or\nremoves (--no-viewer)
+owns --> decide : foreign page:\nleave it alone
+@enduml

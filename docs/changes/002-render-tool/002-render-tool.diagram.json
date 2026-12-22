@@ -1,0 +1,12 @@
+{
+  "title": "PR 002: render tool",
+  "engine": "graphviz",
+  "summary": "How render.py turns a diagram source into SVG, PNG, metadata and a shareable link, and what happens on errors.",
+  "link": "https://kroki.io/graphviz/svg/eNqlVNtu00AQfe9XrMyrMU4c50JkpCaNAbVSqxR4aVC1safJkvWutbtOGlD_nfG1sSmiEnmwvCczs2fOmXHMNoqmW6JAxKDujZSc_DojpETvFBW7mKngammT9SaSXKrAOmyZAcsmD1IYQRMIrE_A92BYRCtUs58Q9LzyUGW98bxBz_ctG6tXP07XwAPrZklct_-emC1UPEjOA2sVAVxGgbGJkDFoSAPX8Xyb5MTK08gmKY1z-PsUS-dh5E5vaQrBWj7aRJsjR4pKZlg5th8Y5xDnPPGlphaOw_NwjmCXK0lBHFhstkHP6T8z_1fn_XbnvbA_8UYYkVC1YSKwXKc3tvHhWgVniDfIuY4eDkaD8ewV-rov60uoUvJQhKA6eAHeoGWmIryjUjxmFA1OKnglnDRLOHFiaYiTJDFxQHUlupgtzsPFiUR9f-gtZmUDBpKUUwO6uaFB3q0EmqEgJnumM8pLP7r690I_nJwUnwzOvdnYqshn63IcI55pczqlzQjpHVYjOlIsNdqadkxHoC48n134ix4CLyg3LSpWE1g3Uh6d9LgSINA8QOZgoq1NDgrXACcRUqlMqQMhCY4fb5KLU5GbUqUxOAGqM4UvP7Lcc06PMqtyn_JWd0ruWJN-WZw0qD2olbhcXl9-vv-6vEKdyvmOjpzl7NpiLubhReifiOn6k-Fw8jcxkUBbSwGPBhewWMdyQP5PUL3fNB3l4-wgUMuVis5_CKBYCvYMDjkJLuWO0Gd5wdB2QjXKzg8txUoYZjiqWzulswRX7ogfEiZ2tcyksqypo02ci1CiK1F44DBZJK1E6RE5UCWY2Oju5C5Cbz46ETv0Jwu3WosHyji63VwEj8yQPpGKeGhnYS7grioiBQqMRqLLQpot3lNMlwHx-utaa_j2Q3flI5kyXML1sfCVbkAYq_44xlRvIS4oV1mYXw7-9KzZCMTa43lzffsld9fObSw7fg5tL8Ltt4_dAExsA1ikUwLNbiOlRW2sKzJqWYj6Z3dPZ78BV_o4Ew==",
+  "kind": "diagram",
+  "width": 1403,
+  "height": 815,
+  "source": "002-render-tool.dot",
+  "svg": "002-render-tool.svg",
+  "png": "002-render-tool.png"
+}

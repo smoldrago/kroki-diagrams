@@ -1,0 +1,32 @@
+%%{init: {"theme": "base", "fontFamily": "Helvetica, Arial, sans-serif", "themeVariables": {"fontSize": "14px", "primaryColor": "#F8FAFC", "primaryBorderColor": "#334155", "primaryTextColor": "#1F2937", "lineColor": "#64748B", "clusterBkg": "#FFFFFF", "clusterBorder": "#CBD5E1"}}}%%
+flowchart LR
+  subgraph triggers [Triggers]
+    edit([Agent edits a file])
+    commit([git commit])
+    dev([Developer or agent])
+  end
+  subgraph wiring [Hook wiring]
+    claude[".claude/settings.json<br/>PostToolUse hook"]
+    githook[".githooks/pre-commit<br/>symlink"]
+  end
+  subgraph lint [tools/lint.py]
+    ruff["ruff --ignore-noqa<br/>complexity 8"]
+    eslint["eslint --no-inline-config<br/>complexity 8, max-depth"]
+    nocomment["no-comments check<br/>py, js, css, html, sh"]
+  end
+  e2e["e2e.py<br/>real tools, real Kroki"]
+  kroki[(Kroki server<br/>KROKI_URL)]
+  verdict{{"exit 0 = clean<br/>exit 2 = blocked"}}
+
+  edit --> claude --> lint
+  commit --> githook --> lint
+  dev --> e2e
+  e2e -- "runs lint on good and bad files" --> lint
+  e2e -- "health check" --> kroki
+  ruff --> verdict
+  eslint --> verdict
+  nocomment --> verdict
+  classDef accent fill:#DBEAFE,stroke:#2563EB,color:#1F2937
+  classDef store fill:#ECFDF5,stroke:#059669,color:#1F2937
+  class e2e,verdict accent
+  class kroki store

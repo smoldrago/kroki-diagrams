@@ -1,0 +1,30 @@
+title {label: "Order data model", size: "18", font: "Helvetica"}
+entity {bgcolor: "#F8FAFC", border-color: "#334155", font: "Helvetica", size: "12"}
+header {bgcolor: "#DBEAFE", color: "#1F2937", font: "Helvetica", size: "13"}
+relationship {color: "#64748B", font: "Helvetica", size: "10"}
+
+[customer]
+*id
+name
+email
+
+[order]
+*id
++customer_id
+status
+created_at
+
+[line_item]
+*id
++order_id
++product_id
+quantity
+
+[product]
+*id
+name
+price
+
+customer 1--* order {label: "places"}
+order 1--+ line_item {label: "contains"}
+product 1--* line_item {label: "appears in"}

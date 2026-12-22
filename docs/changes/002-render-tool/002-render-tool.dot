@@ -1,0 +1,37 @@
+digraph render_tool {
+  graph [rankdir=LR, bgcolor="white", fontname="Helvetica", fontsize=13, fontcolor="#334155",
+         label="PR 002: the render tool", labelloc=t, nodesep=0.35, ranksep=0.7, pad=0.3];
+  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#334155", penwidth=1.2,
+        fontname="Helvetica", fontsize=12, fontcolor="#1F2937", margin="0.18,0.10"];
+  edge [color="#64748B", fontname="Helvetica", fontsize=10, fontcolor="#334155", arrowsize=0.7];
+
+  source [label="diagram source\n.puml .dot .mmd .erd", fillcolor="#DBEAFE", color="#2563EB"];
+  templates [label="templates/\nshared visual style", fillcolor="#F1F5F9", color="#94A3B8"];
+
+  subgraph cluster_tool {
+    label="skill scripts"; style="rounded"; color="#CBD5E1"; fontcolor="#334155";
+    render [label="render.py\nengine, fetch, write, report"];
+    model [label="model.py\nparse, measure, judge layout"];
+  }
+
+  kroki [label="Kroki server\nKROKI_URL", shape=cylinder, fillcolor="#ECFDF5", color="#059669"];
+
+  subgraph cluster_out {
+    label="next to the source"; style="rounded"; color="#CBD5E1"; fontcolor="#334155";
+    svg [label="name.svg"];
+    png [label="name.png\npreview to look at"];
+    meta [label="name.diagram.json\ntitle, engine, summary, link"];
+  }
+  report [label="stdout report\nkroki.io link\nlayout warnings", fillcolor="#FEF3C7", color="#F59E0B"];
+  failure [label="exit 2 or 3\nKroki error on stderr\nnothing written", fillcolor="#FEF3C7", color="#F59E0B"];
+
+  templates -> source [label="copied by the agent", style=dashed];
+  source -> render;
+  render -> kroki [label="POST svg, png"];
+  render -> model [label="SVG"];
+  render -> svg;
+  render -> png;
+  render -> meta;
+  render -> report;
+  render -> failure [label="on error", style=dashed];
+}

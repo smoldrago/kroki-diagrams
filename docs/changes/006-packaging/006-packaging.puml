@@ -1,0 +1,38 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam roundCorner 10
+skinparam ArrowColor #64748B
+skinparam packageBorderColor #CBD5E1
+skinparam component {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+}
+skinparam artifact {
+  BackgroundColor #DBEAFE
+  BorderColor #2563EB
+}
+left to right direction
+
+component "Claude Code" as claude #F1F5F9
+component "omp" as omp #F1F5F9
+component "Antigravity (agy)" as agy #F1F5F9
+component "pi" as pi #F1F5F9
+
+package "Repository" {
+  artifact ".claude-plugin/\nmarketplace.json" as market
+  artifact "README.md\ninstall commands" as readme
+  package "plugins/kroki-diagrams/" {
+    artifact "plugin.json\n(native agy manifest)" as manifest
+    component "skills/kroki-diagrams/\nthe one copy of the skill" as skill #ECFDF5
+  }
+}
+
+claude --> market : marketplace add,\nplugin install
+omp --> market : same catalog
+market --> skill : source folder
+agy --> manifest : plugin folder link
+manifest --> skill : skills/ by convention
+pi --> skill : skill folder link
+readme ..> market : documents
+@enduml

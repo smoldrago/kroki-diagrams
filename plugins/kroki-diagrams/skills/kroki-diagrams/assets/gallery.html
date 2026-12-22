@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="kroki-diagrams gallery">
+<title>{{title}}</title>
+<style>{{css}}</style>
+</head>
+<body>
+<header class="bar">
+  <h1>{{title}}</h1>
+  <span class="muted" id="count"></span>
+  <span class="spacer"></span>
+  <input type="search" id="search" placeholder="Search diagrams ( / )" aria-label="Search diagrams">
+  <button id="view-grid" title="Grid view">▦ Grid</button>
+  <button id="view-list" title="List view">☰ List</button>
+  <button id="kd-theme" title="Toggle dark and light theme"></button>
+</header>
+<nav id="filters" aria-label="Filter by engine"></nav>
+<main id="cards"></main>
+<section id="empty" hidden></section>
+<div id="kd-toast" role="status"></div>
+<script type="application/json" id="kd-data">{{data}}</script>
+<script>{{js}}</script>
+</body>
+</html>

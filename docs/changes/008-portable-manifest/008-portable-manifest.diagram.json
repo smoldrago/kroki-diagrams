@@ -1,0 +1,13 @@
+{
+  "title": "PR 008: portable plugin manifest",
+  "engine": "plantuml",
+  "summary": "plugin.json declares the Agent Plugins schema and a version, so omp loads the skill through its portable provider and Antigravity lists the plugin; Claude Code still installs from the marketplace entry.",
+  "link": "https://kroki.io/plantuml/svg/eNp1U0tv2zAMvutXCOkOG5DnEnddMRSNnRgbVgwDds2FsxlXi0wZkpyiGPrfR9lq4hbdTSY_8ntIvnUerG9rLdxBUQMWaunuoTQPiiq5B-1w0ClxD632uSH_A2qUX1Ef0asCBhhrWiozYwmtXMwHjbW15iEz2lh5cbn6tLpKB80GigNUmBpboo2gLN0k28UAVJi6MYTk5V8hZcojVWTr8PlVvs6z0BluWS5XiyQRT4M97FjtofjPmk26Xefb12s-JpfLbcprxFnFiE87YtnkJ41uK0VONtYcFY-NJDjJfZa1yJP883BsTV5VFo7KP8r3UD1-6MB8eAucaWhLlJkpsYMV_fczUsTk5CgqmB2sOahJqYApajcbdS5PliNs-scZ2tE7V9xjDXIdPMif0cNiOp_Od0R8xWN5ROuUob445ifgCqsaz6VOTg2k9ui8vNhm-SZPmGsgnjPX-g1JPNi1OM-zsmlvLUY521EN9oC-0VBg1PtCTOQPGCFC1JPJzVnPtYze9uFur3fUGOvht8bntyZC4K9GCLw64qkyPjNq5TyWIqbfjwVmHur1Sk7OA1uK9QDpPAYlprUFshLNL0Oc-F5A-qS-hNBvZr--f7u7m9aluEUqw9_5D4aXPws=",
+  "kind": "description",
+  "width": 629,
+  "height": 408,
+  "source": "008-portable-manifest.puml",
+  "svg": "008-portable-manifest.svg",
+  "png": "008-portable-manifest.png",
+  "viewer": "008-portable-manifest.html"
+}

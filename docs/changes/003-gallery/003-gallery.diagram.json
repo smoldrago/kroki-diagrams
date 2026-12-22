@@ -1,0 +1,12 @@
+{
+  "title": "PR 003: gallery page",
+  "engine": "plantuml",
+  "summary": "How the gallery tool collects metadata and builds one self-contained page, and how the e2e script drives it in a real browser.",
+  "link": "https://kroki.io/plantuml/svg/eNqFVU1v2zAMvftXEOm17ZI4zocHDE3SGMMOQ7Fee1Ft2lYjS4aktMuG_vfR8kftpMECBJDIx0fykYLvjGXaHgrhCUwtWAWaZ7mFhGuMLVfSM3suS6ZZAc8s3mdaHWSyVUJpuIrcr4cwOUvUG5cZpEwY7HkSTNlB2EhJ-5MVCN9RvKLlMfsc88j_IEz8nrPJqyVqWPbsa63VW1PPfLaYLTenzoqvAfj-bBIEnwHqhNOeS6oEDZbgj_tVMLmvjIu-MVZFqSRKC389gM2ZSstoHW0rj9IJ6mEpAL3yJtF05S-8935CmgKTmcAL3PUETri3m_tgNxlyN_n63DR4nrL4Qtm7bXQfBafU42A1n68GNCm_WN0kCqLVKcVqtvY3S6Kw3FLkwy8Yj_0QMiYE6iOULEPP--h7RJmEABNrXlozcpk-FB9plER9Wx5HwAzUtyGiISbIk4wVnanjAi1LmGUuqM18db_ZraPdV8ElhtNg7u82Q6aqNEfDZYWB7ePjNfygf0dVIT7leT_viBmDbUNOw67S3BbiSba32JiPy4tpSnbBXeQzM1gD3emFDjbHAq-p_PJ4Te-aGesiK_-wmoSzjOZoIFWCxKsL6nZjVNKDayANInySkt7wbWOlbEo2JvOauSyVvmZAw2kwv5vODIr0JqbdZKRQ0urvAh3s_wom-IpClQWN5WwjcIrtOtBx6LNKCfPlmR69oaUpKp1yZIlAY2Cba1XwQ1HLVEMuVOLVewY3N9-67QmBpZZsyOK83cPWV-GcJITSlM8MPG5pwlZk47l7Te2m3AV1jmqI59ZauxDeNLdoPGq-BjethBALHu9pGY4lLUYV7LW-frgqURrvjjqoPgv_AAXuDvQ=",
+  "kind": "description",
+  "width": 1099,
+  "height": 498,
+  "source": "003-gallery.puml",
+  "svg": "003-gallery.svg",
+  "png": "003-gallery.png"
+}

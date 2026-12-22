@@ -1,0 +1,13 @@
+{
+  "title": "PR 001: lint tooling and hooks",
+  "engine": "mermaid",
+  "summary": "How file edits and commits reach the single lint entry point, and what the e2e script exercises.",
+  "link": "https://kroki.io/mermaid/svg/eNptU21P2zAQ_p5fcQqqxKSU0tIWqDakvkVMIG1isC8Rmtzkkpgmdma7pV3Ff9_ZCRCx9UN6vuee5-58507nwAU3Ezj4JscS_Qn4K6bRD8BPpTAhK3mxt95rLLZoeMwCmCrOigA0E7qrUfHURjv6T0bQqkDtW0Ur8IP_caL9YbWzYZXiJVP7uSyksv6j8CKchvMWNJMqQfUecHY27I9GrYB73Jl3uB8OLs_OLVxwge_-8fB8eDGz_rjYaINqts7qhO7XBlxCh81ni9Gy77-8vHQ6XlrI5zhnysDtnQegN6tMsSoHo3iWodIQ3TfWI8EAmHBzHE0zFMbZGhikvMDHTw6OZVnagIybxm6ABLfH0QK3WMgKFUgFzGo4FEXSTv3MFRcZRNdSrptDnTsu2CbByD-pjZ5GYwjUJ09ais8r1bv6LrW5l7J40Ag50f2aSNXYEzEbS_cqhd26QEfU-5Juto7_UA75DUSGVHXP2ifVvlZVmzSNfPuFbpdnQpKkkL-ZEyTtqsAdN3u4aKpAbemRX_8TR8guF3agVIlIefYPMYCS7boJViZvNIS0RaOVIXZja4hzjNeOXu0DeNIBxJo-uSntCuettnBAF0gf6sLFK2QFuOYCcPaNkmvuCGtrRcfOAfQEtqgc5ebu283XXw93t59sFHkTHpvDwbdFwyl8oTkhq-fhXANyrQoZrzGhpfO8eomo_6tmos60d-K9LpDzNLNqo7RF7kgN1L3QCWgEQtdjkgIyKRNgIoEVS9xmar-t8MrJqVeT1xdXB7h2vXqsztF05r1O7oPzbRQf_NST1gtMgcWxRamGYnK0mC2n4TLQhrLg5GgwGp8tZ0FsX_Kked5trja0TQ11OQ8X4eiNejq6HI8v_0-17QVNKU3-N2hdz9EKe38BNYSeGw==",
+  "kind": "flowchart-v2",
+  "width": 1304,
+  "height": 606,
+  "source": "001-dev-tooling.mmd",
+  "svg": "001-dev-tooling.svg",
+  "png": "001-dev-tooling.png",
+  "viewer": "001-dev-tooling.html"
+}

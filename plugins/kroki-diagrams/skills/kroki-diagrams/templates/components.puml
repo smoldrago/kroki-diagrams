@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam roundCorner 8
+skinparam ArrowColor #64748B
+skinparam ArrowFontColor #334155
+skinparam ArrowFontSize 12
+skinparam nodesep 40
+skinparam ranksep 60
+skinparam component {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #CBD5E1
+  FontColor #334155
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+}
+skinparam queue {
+  BackgroundColor #FEF3C7
+  BorderColor #F59E0B
+}
+title Order service components
+
+rectangle "Order service" {
+  component "HTTP handlers" as http #DBEAFE;line:2563EB
+  component "Order logic" as logic
+  component "Repository" as repo
+  component "Event publisher" as events
+}
+database "Orders DB" as db
+queue "Event Bus" as bus
+
+http --> logic : validates and calls
+logic --> repo : loads and saves
+logic --> events : emits
+repo --> db : SQL
+events --> bus : OrderPlaced
+@enduml

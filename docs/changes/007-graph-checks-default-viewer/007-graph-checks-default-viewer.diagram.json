@@ -1,0 +1,13 @@
+{
+  "title": "PR 007: graph checks and default viewer",
+  "engine": "plantuml",
+  "summary": "Every render now extracts the graph: limits on nodes, edges per node, hubs and sequence size print layout warnings, and every graph diagram gets an interactive viewer unless --no-viewer is given.",
+  "link": "https://kroki.io/plantuml/svg/eNp1VNFu2kAQfL-vWJGXVoIIGkhSVEUBglWpUlT12VJ1wWtz4rzn7p1xadV_754xxDTqo3d2Z3ZmT370QXOoS6v8zlClWZfgtzpzjaECcm099pAMc13bkDgKz7pE-Ix2j8FsdK-HXU3ZyjEhw2TcAxbMrlk56xiubqd30_tlD6z0ZqcLXDrOkLum1fJptp70mjaurBwhBfitAJYyUnRqbX9ynyySVUT6LDc308lspv70eMSxyfXmPzRPy_UiWf9L82F2e7NeCo06Tw8-kYTwcO33RUo5uxK-sNuZAWgPUlOv6w5Kl6G91qTt4RemRPLpQVMGmBXo24kOhKv1KnlKZkp1kcDgGRswBF-_wXh8N2iXfkNdsK623yt2LxZLf1QYtuxD2NYvUSsljz9qpA2CNaUJR9nTyFn3gnxvsJE7Zrgx3jhKqdWBPMY1hNHoiA9Tkog0gWsIuhH8aXwnEaezV2MXEVp9cHWARjPJg5unZA1JNGI3bBEYK8ehJek6_Nv4t6G0qWABWcpmj90K7VgE-4eoJNFrWVMiKlCeqA6yeal5Jysb8RdVc8M-QLtIyxHb5XVNklnyUSm5rBh_ON9rDrhHPsiuJK9Fncqx5ZztXDKtKXh1rkT4ZElgJxSgj3e5oOiym4MVFQt5ba3qahGO9gRs2AT0Q3CcEmMpbB7ejUbkugO9V62HC8LcMZqCICYSc0ctyZkA2kpU6lHcxL_CX6PVa8Y=",
+  "kind": "description",
+  "width": 523,
+  "height": 573,
+  "source": "007-graph-checks-default-viewer.puml",
+  "svg": "007-graph-checks-default-viewer.svg",
+  "png": "007-graph-checks-default-viewer.png",
+  "viewer": "007-graph-checks-default-viewer.html"
+}

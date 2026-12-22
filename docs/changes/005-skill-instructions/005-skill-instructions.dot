@@ -1,0 +1,35 @@
+digraph skill {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=12, color="#CBD5E1", nodesep=0.35, ranksep=0.5];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, fillcolor="#F8FAFC", color="#334155"];
+  edge [fontname="Helvetica", fontsize=10, color="#64748B", fontcolor="#334155"];
+
+  agent [label="Coding agent", fillcolor="#F1F5F9", color="#94A3B8"];
+
+  subgraph cluster_new {
+    label="New in this PR: skill instructions";
+    skill [label="SKILL.md\n8-step workflow", fillcolor="#DBEAFE", color="#2563EB"];
+    select [label="references/\nartifact-selection.md\nreadability.md", fillcolor="#DBEAFE", color="#2563EB"];
+    engines [label="references/\nplantuml, c4, graphviz,\nmermaid, erd", fillcolor="#DBEAFE", color="#2563EB"];
+  }
+
+  subgraph cluster_old {
+    label="Already in the skill";
+    templates [label="templates/"];
+    render [label="scripts/render.py"];
+    gallery [label="scripts/gallery.py"];
+  }
+
+  e2e [label="e2e.py\n2 new checks", fillcolor="#FEF3C7", color="#F59E0B"];
+  kroki [label="Kroki server", fillcolor="#ECFDF5", color="#059669"];
+
+  agent -> skill [label="loads"];
+  skill -> select [label="links, on demand"];
+  skill -> engines [label="links, on demand"];
+  skill -> templates [label="tells agent to copy"];
+  skill -> render [label="tells agent to run"];
+  skill -> gallery [label="names for rebuilds"];
+  e2e -> skill [label="checks links and flags"];
+  e2e -> engines [label="renders every example"];
+  e2e -> kroki [label="real renders"];
+}

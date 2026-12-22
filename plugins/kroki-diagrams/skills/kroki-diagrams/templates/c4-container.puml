@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_LEFT_RIGHT()
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Helvetica
+title Container view: Web shop
+
+Person(customer, "Customer", "Buys products")
+System_Boundary(shop, "Web shop") {
+  Container(web, "Web App", "React", "Catalog and checkout UI")
+  Container(api, "Order API", "Python, FastAPI", "Order rules and payment flow")
+  ContainerDb(db, "Orders DB", "PostgreSQL", "Orders and line items")
+  ContainerQueue(bus, "Event Bus", "NATS", "Domain events")
+}
+System_Ext(pay, "Payment provider", "Card payments")
+
+Rel(customer, web, "Uses", "HTTPS")
+Rel(web, api, "Calls", "JSON/HTTPS")
+Rel(api, db, "Reads and writes", "SQL")
+Rel(api, bus, "Publishes", "OrderPlaced")
+Rel(api, pay, "Charges", "HTTPS")
+SHOW_LEGEND()
+@enduml

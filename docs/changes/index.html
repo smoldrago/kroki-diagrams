@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="kroki-diagrams gallery">
+<title>Diagram gallery: changes</title>
+<style>[hidden] {
+  display: none !important;
+}
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --ink: #1f2937;
+  --muted: #64748b;
+  --line: #d9e0e8;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --soft: #e8effc;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.06);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0e131a;
+  --panel: #161d27;
+  --ink: #e6eaf0;
+  --muted: #94a3b8;
+  --line: #283341;
+  --accent: #6ea8fe;
+  --accent-ink: #0e131a;
+  --soft: #1c2a40;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.paper {
+  background: #ffffff;
+}
+[data-theme="dark"] .paper {
+  background: #141414;
+}
+[data-theme="dark"] .diagram {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+button,
+input,
+.button {
+  font: inherit;
+  color: inherit;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+button:hover,
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+input[type="search"] {
+  height: 32px;
+  width: 100%;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.bar h1 {
+  min-width: 6ch;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spacer {
+  flex: 1;
+}
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.muted {
+  color: var(--muted);
+}
+#kd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: 90vw;
+  overflow-wrap: anywhere;
+  background: var(--ink);
+  color: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+#kd-toast.show {
+  opacity: 1;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+#search {
+  flex: 1 1 160px;
+  max-width: 280px;
+}
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 16px 0;
+}
+#filters button {
+  height: 28px;
+  border-radius: 999px;
+}
+#filters b {
+  font-weight: 600;
+  opacity: 0.7;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.preview img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.body h2,
+.body p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding: 12px 14px 14px;
+}
+.body h2 {
+  margin: 0;
+  font-size: 15px;
+}
+.body p {
+  margin: 0;
+  flex: 1;
+  color: var(--muted);
+}
+.tags,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag.interactive {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.actions .button,
+.actions button {
+  height: 28px;
+  padding: 0 9px;
+  font-size: 13px;
+}
+#cards.list {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.list .card {
+  flex-direction: row;
+}
+.list .preview {
+  width: 180px;
+  height: auto;
+  min-height: 110px;
+  flex: none;
+  border-bottom: 0;
+  border-right: 1px solid var(--line);
+}
+.list .body {
+  flex-flow: row wrap;
+  align-items: center;
+}
+.list .body h2 {
+  flex: 0 1 auto;
+}
+@media (max-width: 640px) {
+  .list .card {
+    flex-direction: column;
+  }
+  .list .preview {
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+.list .body p {
+  flex: 1 1 240px;
+}
+#empty {
+  max-width: 560px;
+  margin: 12vh auto;
+  padding: 28px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+#empty code {
+  display: block;
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Diagram gallery: changes</h1>
+  <span class="muted" id="count"></span>
+  <span class="spacer"></span>
+  <input type="search" id="search" placeholder="Search diagrams ( / )" aria-label="Search diagrams">
+  <button id="view-grid" title="Grid view">▦ Grid</button>
+  <button id="view-list" title="List view">☰ List</button>
+  <button id="kd-theme" title="Toggle dark and light theme"></button>
+</header>
+<nav id="filters" aria-label="Filter by engine"></nav>
+<main id="cards"></main>
+<section id="empty" hidden></section>
+<div id="kd-toast" role="status"></div>
+<script type="application/json" id="kd-data">{"diagrams": [{"title": "PR 001: lint tooling and hooks", "engine": "mermaid", "summary": "How file edits and commits reach the single lint entry point, and what the e2e script exercises.", "link": "https://kroki.io/mermaid/svg/eNptU21P2zAQ_p5fcQqqxKSU0tIWqDakvkVMIG1isC8Rmtzkkpgmdma7pV3Ff9_ZCRCx9UN6vuee5-58507nwAU3Ezj4JscS_Qn4K6bRD8BPpTAhK3mxt95rLLZoeMwCmCrOigA0E7qrUfHURjv6T0bQqkDtW0Ur8IP_caL9YbWzYZXiJVP7uSyksv6j8CKchvMWNJMqQfUecHY27I9GrYB73Jl3uB8OLs_OLVxwge_-8fB8eDGz_rjYaINqts7qhO7XBlxCh81ni9Gy77-8vHQ6XlrI5zhnysDtnQegN6tMsSoHo3iWodIQ3TfWI8EAmHBzHE0zFMbZGhikvMDHTw6OZVnagIybxm6ABLfH0QK3WMgKFUgFzGo4FEXSTv3MFRcZRNdSrptDnTsu2CbByD-pjZ5GYwjUJ09ais8r1bv6LrW5l7J40Ag50f2aSNXYEzEbS_cqhd26QEfU-5Juto7_UA75DUSGVHXP2ifVvlZVmzSNfPuFbpdnQpKkkL-ZEyTtqsAdN3u4aKpAbemRX_8TR8guF3agVIlIefYPMYCS7boJViZvNIS0RaOVIXZja4hzjNeOXu0DeNIBxJo-uSntCuettnBAF0gf6sLFK2QFuOYCcPaNkmvuCGtrRcfOAfQEtqgc5ebu283XXw93t59sFHkTHpvDwbdFwyl8oTkhq-fhXANyrQoZrzGhpfO8eomo_6tmos60d-K9LpDzNLNqo7RF7kgN1L3QCWgEQtdjkgIyKRNgIoEVS9xmar-t8MrJqVeT1xdXB7h2vXqsztF05r1O7oPzbRQf_NST1gtMgcWxRamGYnK0mC2n4TLQhrLg5GgwGp8tZ0FsX_Kked5trja0TQ11OQ8X4eiNejq6HI8v_0-17QVNKU3-N2hdz9EKe38BNYSeGw==", "svg": "001-dev-tooling/001-dev-tooling.svg", "png": "001-dev-tooling/001-dev-tooling.png", "viewer": "001-dev-tooling/001-dev-tooling.html", "source": "001-dev-tooling/001-dev-tooling.mmd"}, {"title": "PR 002: render tool", "engine": "graphviz", "summary": "How render.py turns a diagram source into SVG, PNG, metadata and a shareable link, and what happens on errors.", "link": "https://kroki.io/graphviz/svg/eNqlVNtu00AQfe9XrMyrMU4c50JkpCaNAbVSqxR4aVC1safJkvWutbtOGlD_nfG1sSmiEnmwvCczs2fOmXHMNoqmW6JAxKDujZSc_DojpETvFBW7mKngammT9SaSXKrAOmyZAcsmD1IYQRMIrE_A92BYRCtUs58Q9LzyUGW98bxBz_ctG6tXP07XwAPrZklct_-emC1UPEjOA2sVAVxGgbGJkDFoSAPX8Xyb5MTK08gmKY1z-PsUS-dh5E5vaQrBWj7aRJsjR4pKZlg5th8Y5xDnPPGlphaOw_NwjmCXK0lBHFhstkHP6T8z_1fn_XbnvbA_8UYYkVC1YSKwXKc3tvHhWgVniDfIuY4eDkaD8ewV-rov60uoUvJQhKA6eAHeoGWmIryjUjxmFA1OKnglnDRLOHFiaYiTJDFxQHUlupgtzsPFiUR9f-gtZmUDBpKUUwO6uaFB3q0EmqEgJnumM8pLP7r690I_nJwUnwzOvdnYqshn63IcI55pczqlzQjpHVYjOlIsNdqadkxHoC48n134ix4CLyg3LSpWE1g3Uh6d9LgSINA8QOZgoq1NDgrXACcRUqlMqQMhCY4fb5KLU5GbUqUxOAGqM4UvP7Lcc06PMqtyn_JWd0ruWJN-WZw0qD2olbhcXl9-vv-6vEKdyvmOjpzl7NpiLubhReifiOn6k-Fw8jcxkUBbSwGPBhewWMdyQP5PUL3fNB3l4-wgUMuVis5_CKBYCvYMDjkJLuWO0Gd5wdB2QjXKzg8txUoYZjiqWzulswRX7ogfEiZ2tcyksqypo02ci1CiK1F44DBZJK1E6RE5UCWY2Oju5C5Cbz46ETv0Jwu3WosHyji63VwEj8yQPpGKeGhnYS7grioiBQqMRqLLQpot3lNMlwHx-utaa_j2Q3flI5kyXML1sfCVbkAYq_44xlRvIS4oV1mYXw7-9KzZCMTa43lzffsld9fObSw7fg5tL8Ltt4_dAExsA1ikUwLNbiOlRW2sKzJqWYj6Z3dPZ78BV_o4Ew==", "svg": "002-render-tool/002-render-tool.svg", "png": "002-render-tool/002-render-tool.png", "viewer": "", "source": "002-render-tool/002-render-tool.dot"}, {"title": "PR 003: gallery page", "engine": "plantuml", "summary": "How the gallery tool collects metadata and builds one self-contained page, and how the e2e script drives it in a real browser.", "link": "https://kroki.io/plantuml/svg/eNqFVU1v2zAMvftXEOm17ZI4zocHDE3SGMMOQ7Fee1Ft2lYjS4aktMuG_vfR8kftpMECBJDIx0fykYLvjGXaHgrhCUwtWAWaZ7mFhGuMLVfSM3suS6ZZAc8s3mdaHWSyVUJpuIrcr4cwOUvUG5cZpEwY7HkSTNlB2EhJ-5MVCN9RvKLlMfsc88j_IEz8nrPJqyVqWPbsa63VW1PPfLaYLTenzoqvAfj-bBIEnwHqhNOeS6oEDZbgj_tVMLmvjIu-MVZFqSRKC389gM2ZSstoHW0rj9IJ6mEpAL3yJtF05S-8935CmgKTmcAL3PUETri3m_tgNxlyN_n63DR4nrL4Qtm7bXQfBafU42A1n68GNCm_WN0kCqLVKcVqtvY3S6Kw3FLkwy8Yj_0QMiYE6iOULEPP--h7RJmEABNrXlozcpk-FB9plER9Wx5HwAzUtyGiISbIk4wVnanjAi1LmGUuqM18db_ZraPdV8ElhtNg7u82Q6aqNEfDZYWB7ePjNfygf0dVIT7leT_viBmDbUNOw67S3BbiSba32JiPy4tpSnbBXeQzM1gD3emFDjbHAq-p_PJ4Te-aGesiK_-wmoSzjOZoIFWCxKsL6nZjVNKDayANInySkt7wbWOlbEo2JvOauSyVvmZAw2kwv5vODIr0JqbdZKRQ0urvAh3s_wom-IpClQWN5WwjcIrtOtBx6LNKCfPlmR69oaUpKp1yZIlAY2Cba1XwQ1HLVEMuVOLVewY3N9-67QmBpZZsyOK83cPWV-GcJITSlM8MPG5pwlZk47l7Te2m3AV1jmqI59ZauxDeNLdoPGq-BjethBALHu9pGY4lLUYV7LW-frgqURrvjjqoPgv_AAXuDvQ=", "svg": "003-gallery/003-gallery.svg", "png": "003-gallery/003-gallery.png", "viewer": "", "source": "003-gallery/003-gallery.puml"}, {"title": "PR 004: interactive viewer", "engine": "graphviz", "summary": "How the viewer is built from the rendered SVG and which parts work in the browser.", "link": "https://kroki.io/graphviz/svg/eNqlVd9v2jAQft9fYWUvnZYiKISWVplUKNm07aFqpb0002Tig3h17MgxMDr1f9_ZTkhA1TapSPzwl7vz3XffHYyvNC1zsuGwBU1-vyHEAw-aykfGdfz1LiSLVaaE0nGwzbmBICRLJY2kBcTBJxAbMDyjNVrxJ4gHQ3-ovd4Oh6NBFAUhRq9fgi5AxMHtHen3R5eESwOaZoZvoE4FwzkbobLYhEQqBhWUcb-HoW1q_nAehaSkzMLfrzC6NSMPVU5LiBfqV0gqsxOYpVZryYCFSy4EMJsq_miySy6S62SG4HG6pAS55czk8aB31ib_r-LPDosfJGeT4TlaFFSvuIyDfm9wEeJHP3A5A1thzo31eHQ-upj-B8X9lykmVGu1dSZID16ANywFXZGHmnINyITulTtyerqnukvHzXR-ncw7dJxF4-F86pOtNseRgJH7bx9TudSqIF-0euTo6juQ7QS3Jofx57PkJok68fvRZDyeBD7Xar3wAszEukJR_Ch3JlfSKXMvm8WaC0YML4Cc3Lrn74Kro14j0Fwwm95E8wECLxB25eJSScXuCfalFagj0avRVDr1ha5T-IVTAShVJVNZ4syAxK6Cp4cQn1oTxxPcc2AqMwFUWrbIe1Qtdp1RQxtHBzR-9oAtSiWXSCGQ2f19SD7ju_V4foks5BkOqbIS6uWmEOSkArE8zZACiiHZKxmrE2sSro9YW1OPzXT_2GdpoVSCgAKkIZxVjW2VaV6aY9Z-Vn-pdM0P6-SSmBzIwoofJf2q2koqnxSque2GDIlFrJBNKgu1rgC34toYJVEQj7BrS8HysraU-mgFlMqcr3KBb2M1ZIMJtW38BK9aL7fGKqA6y1F8gC4LpZ1JY15wyQtatoL155YwDaXSpjOr7miblEoBGxB-p6Lymd9AGRJljjfjPBnOzjujmkSTeb9eBSuKu1Tv2h7X54xqZoXbbvQFxQuOQw-SKJl0Qk9G18PpRdDZWKcf_DQ1e6d79mOGSD2jB5idHgs0U42Qr9-Cbs4Q8YrtIlae3bNXpbvd69OFdtI4BH2TDzHbrEOkbpEF3WzsHfEPy2mV0SoH5ritx6n1esGm4ei4DwUYai-4bP9Jj3yf3_wBIz6Iwg==", "svg": "004-viewer/004-viewer.svg", "png": "004-viewer/004-viewer.png", "viewer": "004-viewer/004-viewer.html", "source": "004-viewer/004-viewer.dot"}, {"title": "PR 005: skill instructions", "engine": "graphviz", "summary": "SKILL.md and its on-demand references tell the agent how to choose, write, render and verify a diagram; the e2e script renders every example.", "link": "https://kroki.io/graphviz/svg/eNqVVNuO2jAQfd-vsNLXsFzDQlepxCVRq0VVtX2EqjLxJFg4dmQ7sGy1_14nDgECEtq32HPmzJk5ExOaSJxtkNpSxtC_B4Qk5ltCpb94fTYnG13GgmuOU_Cd78B2oGmEHRcVt4q-g9_tuSgSTEjf-TKbzr2ga6JcEFCQ-Z3HvueWtPbk_SmIiyhaqg3OwF-LNxcpfWCGX4qcEyBubPQAqYrcKV1gj-XDUTgJZ85JT78_6HqeUxYFksD9Zjqn5OHgaTCaVtFrRkOJE-AaLRleA_OdmSCUJ_bSaQjrhl44PhM2Hkz601FFo_K1HXXEcqVB_uWwL-1AqKL-aS4oR3pDFfr1-rVyjHKlZR5pKrhynku8DRwV_X75sVg8pmTFRy1DnKG9kNuYiX1D3nwaTMLgTF7PG_aDqZ2bIQUG0alPCTFI4BGo9opjqWmMI92yICOlrCcBE7ymjOqDOX-uHPCEclC362UMc52nzCQPXLuhO_rurngKMsWUuAjkp-p93HRAMHLpwIQVLR2sC2DnXM1cQ2pU6TPF9U372JPRT0DWABVJmmnVtteP2eGIS7DZfHm4Alb3NbJUDT2ogebbBFe8h4rliTYQbVVzCYOwP3s6G0PojYNONYatFFtas72UJwVyB7LBEszCeeidsXS88XA4vvgjWt8ai8gEJsoWsoECcblVjJo3wkWCIwIp5qSBbi7FHfgtTxhTlT4tjPrjKOuchkeNBJnzBr7pVfGsKPNYSMO0zik7dlzYdDUR6xAq20BGP4oZTi4Trv-DQp9CsCuqwhs2LcJFxqWJZmFZ1VRJ_PHwH8f-56s=", "svg": "005-skill-instructions/005-skill-instructions.svg", "png": "005-skill-instructions/005-skill-instructions.png", "viewer": "", "source": "005-skill-instructions/005-skill-instructions.dot"}, {"title": "PR 006: packaging", "engine": "plantuml", "summary": "One skill folder reached by four harnesses: a marketplace catalog for Claude Code and omp, a native manifest for Antigravity, a skill-folder link for pi.", "link": "https://kroki.io/plantuml/svg/eNp1VMFu2zAMvesriOTSAkuyLHXX7TA0cWzssh56zoWzZEezLBmSnCIY-u-jJSNT1u5kye_xkY-k_eg8Wj90irlW6h4tduCOyM2L1A3UqJxIEC5qHJQvjfZP2An4LtRJeFlhwrFm0Dw3VgsL648JsLXWvORGGQvz-7vPdw-7BOyxarERO2O5sBMp3-2zYp2QKtP1Rgvt4TcD2FFIM2UL_PKh3Jb5iKQqm83dOsvYa6JDjmWN1X9k9rtiWxb_ynzK7jfFjmSUqD14A1Y2Rw9cWlF5aTRjf6ub5QoHLiA3XMwAHVTxPi_XZVZ-SZl0Cgx6vgdvtZeNxZP0Z7jB5nwbyHR4j9zLgPbyArKprTB7Fr1x0ht7ngXXlxbMlrG4Ra-GRurVQXdoW-F7hZVY_nJGB9H48irwudjufxTLjh-01LRGSo0D6lBzF0KsQN4JCrkUEVO4VWtNKxdcIlnr3CpWlEpHYsh-0DcavTyJ4JrUZS2cv52KircQnTSCJq3UmzQH7Y8CiELU_gymhvEeuEEtnGBe5OW-zEjylYbNpsktFt-mFsBXSBoEyPmHg471wtQGNg7zKsKNH0uFBJqGTW9HQkxJuBksidVG0cKx0WgMj_aIMCWIBFBSt-yCXglF5_DzTCb1iboxriZtxBvSlVYcFSyXSc3cVENHAo49Cs3HP8QfT4BpFg==", "svg": "006-packaging/006-packaging.svg", "png": "006-packaging/006-packaging.png", "viewer": "", "source": "006-packaging/006-packaging.puml"}, {"title": "PR 007: graph checks and default viewer", "engine": "plantuml", "summary": "Every render now extracts the graph: limits on nodes, edges per node, hubs and sequence size print layout warnings, and every graph diagram gets an interactive viewer unless --no-viewer is given.", "link": "https://kroki.io/plantuml/svg/eNp1VNFu2kAQfL-vWJGXVoIIGkhSVEUBglWpUlT12VJ1wWtz4rzn7p1xadV_754xxDTqo3d2Z3ZmT370QXOoS6v8zlClWZfgtzpzjaECcm099pAMc13bkDgKz7pE-Ix2j8FsdK-HXU3ZyjEhw2TcAxbMrlk56xiubqd30_tlD6z0ZqcLXDrOkLum1fJptp70mjaurBwhBfitAJYyUnRqbX9ynyySVUT6LDc308lspv70eMSxyfXmPzRPy_UiWf9L82F2e7NeCo06Tw8-kYTwcO33RUo5uxK-sNuZAWgPUlOv6w5Kl6G91qTt4RemRPLpQVMGmBXo24kOhKv1KnlKZkp1kcDgGRswBF-_wXh8N2iXfkNdsK623yt2LxZLf1QYtuxD2NYvUSsljz9qpA2CNaUJR9nTyFn3gnxvsJE7Zrgx3jhKqdWBPMY1hNHoiA9Tkog0gWsIuhH8aXwnEaezV2MXEVp9cHWARjPJg5unZA1JNGI3bBEYK8ehJek6_Nv4t6G0qWABWcpmj90K7VgE-4eoJNFrWVMiKlCeqA6yeal5Jysb8RdVc8M-QLtIyxHb5XVNklnyUSm5rBh_ON9rDrhHPsiuJK9Fncqx5ZztXDKtKXh1rkT4ZElgJxSgj3e5oOiym4MVFQt5ba3qahGO9gRs2AT0Q3CcEmMpbB7ejUbkugO9V62HC8LcMZqCICYSc0ctyZkA2kpU6lHcxL_CX6PVa8Y=", "svg": "007-graph-checks-default-viewer/007-graph-checks-default-viewer.svg", "png": "007-graph-checks-default-viewer/007-graph-checks-default-viewer.png", "viewer": "007-graph-checks-default-viewer/007-graph-checks-default-viewer.html", "source": "007-graph-checks-default-viewer/007-graph-checks-default-viewer.puml"}, {"title": "PR 008: portable plugin manifest", "engine": "plantuml", "summary": "plugin.json declares the Agent Plugins schema and a version, so omp loads the skill through its portable provider and Antigravity lists the plugin; Claude Code still installs from the marketplace entry.", "link": "https://kroki.io/plantuml/svg/eNp1U0tv2zAMvutXCOkOG5DnEnddMRSNnRgbVgwDds2FsxlXi0wZkpyiGPrfR9lq4hbdTSY_8ntIvnUerG9rLdxBUQMWaunuoTQPiiq5B-1w0ClxD632uSH_A2qUX1Ef0asCBhhrWiozYwmtXMwHjbW15iEz2lh5cbn6tLpKB80GigNUmBpboo2gLN0k28UAVJi6MYTk5V8hZcojVWTr8PlVvs6z0BluWS5XiyQRT4M97FjtofjPmk26Xefb12s-JpfLbcprxFnFiE87YtnkJ41uK0VONtYcFY-NJDjJfZa1yJP883BsTV5VFo7KP8r3UD1-6MB8eAucaWhLlJkpsYMV_fczUsTk5CgqmB2sOahJqYApajcbdS5PliNs-scZ2tE7V9xjDXIdPMif0cNiOp_Od0R8xWN5ROuUob445ifgCqsaz6VOTg2k9ui8vNhm-SZPmGsgnjPX-g1JPNi1OM-zsmlvLUY521EN9oC-0VBg1PtCTOQPGCFC1JPJzVnPtYze9uFur3fUGOvht8bntyZC4K9GCLw64qkyPjNq5TyWIqbfjwVmHur1Sk7OA1uK9QDpPAYlprUFshLNL0Oc-F5A-qS-hNBvZr--f7u7m9aluEUqw9_5D4aXPws=", "svg": "008-portable-manifest/008-portable-manifest.svg", "png": "008-portable-manifest/008-portable-manifest.png", "viewer": "008-portable-manifest/008-portable-manifest.html", "source": "008-portable-manifest/008-portable-manifest.puml"}, {"title": "PR 009: diagram fonts", "engine": "mermaid", "summary": "Even letter spacing in PlantUML text, and no serif fallback in Mermaid diagrams.", "link": "https://kroki.io/mermaid/svg/eNpNUctu4jAU3fMVV0bswnQYCC3RqBKBpiNNK43UxyZicUluiAfHjmyXxyD-fWxDC1lE8jn3nHMfvd6BS24TODBbU0MsAbZEQywCVilpM2y42Hv0F4kNWV5gBFPNUURgUJq-Ic0rXx3k7-iopSDDvKM3eOH_gulg1O58Wat5g3o_U0Jpj3ezu2yaza6oVOmS9KVgOBwN4viq4JV29kIPsh-T4a2nBZd0wcej29Fd6vFCfBhLOl2vToHhuyZCYOBm6Tx-GLDj8djrdSqhtkWN2sJr2gGoCV1Zzp5JN8hLsNS0Ai2Zn0t9c39ZFqAFtwywqgVBGxJsAf3-Pay1WvP8t_8vnF14BsJsVoeX90conAVJe3SkgxwFfwRK-_b85LJ29onkytYnhdVkizpnWJYuw-PT8q8bJrRiWiy4XE1l-Sj2bW3Y4uL42fyW21p9WEDwjQfTLWqZM4F7j_uH80i-ZnOIgVKrtqXyZHjqIUgrLihnEhv65nKCBmUJG05bt9ireOUWo78kDvc51-9CoDFzqsBNRqVHRdJ9mGXzLI5colpT0v0eT8bjSVT4Uyfn-39Kz1eKzt1FwT94df4D3j7v8w==", "svg": "009-diagram-fonts/009-diagram-fonts.svg", "png": "009-diagram-fonts/009-diagram-fonts.png", "viewer": "009-diagram-fonts/009-diagram-fonts.html", "source": "009-diagram-fonts/009-diagram-fonts.mmd"}]}</script>
+<script>const kd = {
+  data: JSON.parse(document.getElementById("kd-data").textContent),
+  read(key, allowed) {
+    try {
+      const value = localStorage.getItem(key);
+      return allowed.includes(value) ? value : allowed[0];
+    } catch {
+      return allowed[0];
+    }
+  },
+  write(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      return;
+    }
+  },
+  el(tag, props, children) {
+    const node = Object.assign(document.createElement(tag), props || {});
+    node.append(...(children || []));
+    return node;
+  },
+  theme(name, keep) {
+    document.documentElement.dataset.theme = name;
+    document.getElementById("kd-theme").textContent = name === "dark" ? "☀ Light" : "☾ Dark";
+    if (keep) {
+      kd.write("kd-theme", name);
+    }
+  },
+  toast(message) {
+    const box = document.getElementById("kd-toast");
+    box.textContent = message;
+    box.classList.add("show");
+    clearTimeout(kd.timer);
+    kd.timer = setTimeout(() => box.classList.remove("show"), 1600);
+  },
+  fallbackCopy(text) {
+    const focused = document.activeElement;
+    const area = kd.el("textarea", { value: text });
+    document.body.append(area);
+    area.select();
+    const done = document.execCommand("copy");
+    area.remove();
+    focused.focus();
+    return done;
+  },
+  copy(text) {
+    const done = () => kd.toast("Kroki link copied");
+    const failed = () => kd.toast(kd.fallbackCopy(text) ? "Kroki link copied" : "Copy failed: " + text);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, failed);
+    } else {
+      failed();
+    }
+  },
+};
+kd.system = matchMedia("(prefers-color-scheme: dark)").matches ? ["dark", "light"] : ["light", "dark"];
+kd.theme(kd.read("kd-theme", kd.system));
+document.getElementById("kd-theme").addEventListener("click", () => {
+  kd.theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+});
+const state = { query: "", engine: "", view: kd.read("kd-view", ["grid", "list"]) };
+const cards = document.getElementById("cards");
+const empty = document.getElementById("empty");
+const search = document.getElementById("search");
+const chips = new Map();
+
+function matches(item) {
+  const text = [item.title, item.summary, item.engine, item.source].join(" ").toLowerCase();
+  return (!state.engine || item.engine === state.engine) && text.includes(state.query);
+}
+
+function button(label, onClick, props) {
+  const node = kd.el("button", { textContent: label, ...props });
+  node.addEventListener("click", onClick);
+  return node;
+}
+
+function card(item) {
+  const link = (label, href) => kd.el("a", { className: "button", href, textContent: label });
+  const tags = [kd.el("span", { className: "tag", textContent: item.engine })];
+  const actions = [link("SVG", item.svg)];
+  if (item.viewer) {
+    tags.push(kd.el("span", { className: "tag interactive", textContent: "interactive" }));
+    actions.unshift(link("▶ Open viewer", item.viewer));
+  }
+  if (item.source) {
+    actions.push(link("Source", item.source));
+  }
+  if (item.link) {
+    actions.push(button("Copy link", () => kd.copy(item.link), { title: "Copy the shareable Kroki link" }));
+  }
+  const image = kd.el("img", { className: "diagram", src: item.svg, alt: item.title, loading: "lazy" });
+  return kd.el("article", { className: "card" }, [
+    kd.el("a", { className: "preview paper", href: item.viewer || item.svg, title: item.title }, [image]),
+    kd.el("div", { className: "body" }, [
+      kd.el("h2", { textContent: item.title }),
+      kd.el("div", { className: "tags" }, tags),
+      kd.el("p", { textContent: item.summary || "No summary." }),
+      kd.el("div", { className: "actions" }, actions),
+    ]),
+  ]);
+}
+
+function reset() {
+  search.value = "";
+  Object.assign(state, { query: "", engine: "" });
+  draw();
+  search.focus();
+}
+
+function showEmpty(total) {
+  const none = [
+    kd.el("h2", { textContent: "No diagrams yet" }),
+    kd.el("p", { textContent: "Render a diagram into a folder next to this page and it appears here:" }),
+    kd.el("code", { textContent: "python3 scripts/render.py <this-folder>/<name>/<name>.puml --summary \"...\"" }),
+    kd.el("p", { className: "muted", textContent: "Each diagram lives in its own folder with its source, SVG and PNG." }),
+  ];
+  const filtered = [kd.el("h2", { textContent: "No diagram matches" }), button("Clear search and filter", reset)];
+  empty.replaceChildren(...(total ? filtered : none));
+}
+
+function addFilters() {
+  const counts = new Map([["", kd.data.diagrams.length]]);
+  kd.data.diagrams.forEach((item) => counts.set(item.engine, (counts.get(item.engine) || 0) + 1));
+  [...counts].sort().forEach(([engine, count]) => {
+    const chip = button("", () => {
+      state.engine = engine;
+      draw();
+    });
+    chip.append(engine || "All", kd.el("b", { textContent: count }));
+    chips.set(engine, chip);
+  });
+  document.getElementById("filters").replaceChildren(...chips.values());
+}
+
+function draw() {
+  const shown = kd.data.diagrams.filter(matches);
+  const total = kd.data.diagrams.length;
+  chips.forEach((chip, engine) => {
+    chip.ariaPressed = String(state.engine === engine);
+  });
+  cards.className = state.view;
+  cards.replaceChildren(...shown.map(card));
+  empty.hidden = shown.length > 0;
+  showEmpty(total);
+  document.getElementById("count").textContent = `${shown.length} of ${total} diagrams`;
+  ["grid", "list"].forEach((view) => {
+    document.getElementById(`view-${view}`).ariaPressed = String(state.view === view);
+  });
+}
+
+["grid", "list"].forEach((view) => {
+  document.getElementById(`view-${view}`).addEventListener("click", () => {
+    state.view = view;
+    kd.write("kd-view", view);
+    draw();
+  });
+});
+search.addEventListener("input", () => {
+  state.query = search.value.trim().toLowerCase();
+  draw();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "/" && document.activeElement !== search) {
+    event.preventDefault();
+    search.focus();
+  }
+});
+addFilters();
+draw();
+</script>
+</body>
+</html>

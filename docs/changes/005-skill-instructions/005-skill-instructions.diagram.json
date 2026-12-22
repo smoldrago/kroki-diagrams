@@ -1,0 +1,13 @@
+{
+  "title": "PR 005: skill instructions",
+  "engine": "graphviz",
+  "summary": "SKILL.md and its on-demand references tell the agent how to choose, write, render and verify a diagram; the e2e script renders every example.",
+  "link": "https://kroki.io/graphviz/svg/eNqVVNuO2jAQfd-vsNLXsFzDQlepxCVRq0VVtX2EqjLxJFg4dmQ7sGy1_14nDgECEtq32HPmzJk5ExOaSJxtkNpSxtC_B4Qk5ltCpb94fTYnG13GgmuOU_Cd78B2oGmEHRcVt4q-g9_tuSgSTEjf-TKbzr2ga6JcEFCQ-Z3HvueWtPbk_SmIiyhaqg3OwF-LNxcpfWCGX4qcEyBubPQAqYrcKV1gj-XDUTgJZ85JT78_6HqeUxYFksD9Zjqn5OHgaTCaVtFrRkOJE-AaLRleA_OdmSCUJ_bSaQjrhl44PhM2Hkz601FFo_K1HXXEcqVB_uWwL-1AqKL-aS4oR3pDFfr1-rVyjHKlZR5pKrhynku8DRwV_X75sVg8pmTFRy1DnKG9kNuYiX1D3nwaTMLgTF7PG_aDqZ2bIQUG0alPCTFI4BGo9opjqWmMI92yICOlrCcBE7ymjOqDOX-uHPCEclC362UMc52nzCQPXLuhO_rurngKMsWUuAjkp-p93HRAMHLpwIQVLR2sC2DnXM1cQ2pU6TPF9U372JPRT0DWABVJmmnVtteP2eGIS7DZfHm4Alb3NbJUDT2ogebbBFe8h4rliTYQbVVzCYOwP3s6G0PojYNONYatFFtas72UJwVyB7LBEszCeeidsXS88XA4vvgjWt8ai8gEJsoWsoECcblVjJo3wkWCIwIp5qSBbi7FHfgtTxhTlT4tjPrjKOuchkeNBJnzBr7pVfGsKPNYSMO0zik7dlzYdDUR6xAq20BGP4oZTi4Trv-DQp9CsCuqwhs2LcJFxqWJZmFZ1VRJ_PHwH8f-56s=",
+  "kind": "diagram",
+  "width": 877,
+  "height": 572,
+  "source": "005-skill-instructions.dot",
+  "svg": "005-skill-instructions.svg",
+  "png": "005-skill-instructions.png",
+  "viewer": null
+}

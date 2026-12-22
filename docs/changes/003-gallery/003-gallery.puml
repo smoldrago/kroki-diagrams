@@ -1,0 +1,59 @@
+@startuml
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 13
+skinparam roundCorner 8
+skinparam ArrowColor #64748B
+skinparam ArrowFontColor #334155
+skinparam ArrowFontSize 12
+skinparam nodesep 30
+skinparam ranksep 70
+skinparam component {
+  BackgroundColor #F8FAFC
+  BorderColor #334155
+  FontColor #1F2937
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #CBD5E1
+  FontColor #334155
+}
+skinparam artifact {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+}
+skinparam file {
+  BackgroundColor #F1F5F9
+  BorderColor #94A3B8
+}
+title PR 003: gallery page
+
+rectangle "skill scripts" {
+  component "render.py" as render
+  component "gallery.py\ncollect metadata" as gallery #DBEAFE;line:2563EB
+  component "page.py\ninline CSS, JS, data" as page #DBEAFE;line:2563EB
+}
+rectangle "skill assets" {
+  file "gallery.html\ngallery.css\ngallery.js" as gassets
+  file "base.css\nbase.js\ntheme, copy, toast" as base
+}
+rectangle "diagrams folder" {
+  artifact "per diagram folder:\nname.diagram.json\nname.svg" as metas
+  artifact "index.html\nself-contained gallery" as index #DBEAFE;line:2563EB
+}
+rectangle "development" {
+  component "e2e.py" as e2e
+  component "tools/browser.mjs\nheadless Chromium" as browser #DBEAFE;line:2563EB
+}
+
+render --> gallery : after each render
+gallery --> metas : reads
+gallery --> page : diagrams
+page --> gassets : reads
+page --> base : reads
+page --> index : writes
+e2e --> browser : click, type, read
+browser --> index : opens
+@enduml

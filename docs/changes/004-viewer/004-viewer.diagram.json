@@ -1,0 +1,13 @@
+{
+  "title": "PR 004: interactive viewer",
+  "engine": "graphviz",
+  "summary": "How the viewer is built from the rendered SVG and which parts work in the browser.",
+  "link": "https://kroki.io/graphviz/svg/eNqlVd9v2jAQft9fYWUvnZYiKISWVplUKNm07aFqpb0002Tig3h17MgxMDr1f9_ZTkhA1TapSPzwl7vz3XffHYyvNC1zsuGwBU1-vyHEAw-aykfGdfz1LiSLVaaE0nGwzbmBICRLJY2kBcTBJxAbMDyjNVrxJ4gHQ3-ovd4Oh6NBFAUhRq9fgi5AxMHtHen3R5eESwOaZoZvoE4FwzkbobLYhEQqBhWUcb-HoW1q_nAehaSkzMLfrzC6NSMPVU5LiBfqV0gqsxOYpVZryYCFSy4EMJsq_miySy6S62SG4HG6pAS55czk8aB31ib_r-LPDosfJGeT4TlaFFSvuIyDfm9wEeJHP3A5A1thzo31eHQ-upj-B8X9lykmVGu1dSZID16ANywFXZGHmnINyITulTtyerqnukvHzXR-ncw7dJxF4-F86pOtNseRgJH7bx9TudSqIF-0euTo6juQ7QS3Jofx57PkJok68fvRZDyeBD7Xar3wAszEukJR_Ch3JlfSKXMvm8WaC0YML4Cc3Lrn74Kro14j0Fwwm95E8wECLxB25eJSScXuCfalFagj0avRVDr1ha5T-IVTAShVJVNZ4syAxK6Cp4cQn1oTxxPcc2AqMwFUWrbIe1Qtdp1RQxtHBzR-9oAtSiWXSCGQ2f19SD7ju_V4foks5BkOqbIS6uWmEOSkArE8zZACiiHZKxmrE2sSro9YW1OPzXT_2GdpoVSCgAKkIZxVjW2VaV6aY9Z-Vn-pdM0P6-SSmBzIwoofJf2q2koqnxSque2GDIlFrJBNKgu1rgC34toYJVEQj7BrS8HysraU-mgFlMqcr3KBb2M1ZIMJtW38BK9aL7fGKqA6y1F8gC4LpZ1JY15wyQtatoL155YwDaXSpjOr7miblEoBGxB-p6Lymd9AGRJljjfjPBnOzjujmkSTeb9eBSuKu1Tv2h7X54xqZoXbbvQFxQuOQw-SKJl0Qk9G18PpRdDZWKcf_DQ1e6d79mOGSD2jB5idHgs0U42Qr9-Cbs4Q8YrtIlae3bNXpbvd69OFdtI4BH2TDzHbrEOkbpEF3WzsHfEPy2mV0SoH5ritx6n1esGm4ei4DwUYai-4bP9Jj3yf3_wBIz6Iwg==",
+  "kind": "diagram",
+  "width": 1569,
+  "height": 565,
+  "source": "004-viewer.dot",
+  "svg": "004-viewer.svg",
+  "png": "004-viewer.png",
+  "viewer": "004-viewer.html"
+}

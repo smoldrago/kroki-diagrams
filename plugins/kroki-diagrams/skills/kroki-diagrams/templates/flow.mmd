@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "fontFamily": "Helvetica, Arial, sans-serif", "themeVariables": {"fontSize": "14px", "primaryColor": "#F8FAFC", "primaryBorderColor": "#334155", "primaryTextColor": "#1F2937", "lineColor": "#64748B", "secondaryColor": "#DBEAFE", "tertiaryColor": "#F1F5F9", "clusterBkg": "#FFFFFF", "clusterBorder": "#CBD5E1"}}}%%
+flowchart TB
+  start([Push to main]) --> build[Build image]
+  build --> tests{Tests pass?}
+  tests -- yes --> staging[Deploy to staging]
+  tests -- no --> notify[Notify author]
+  staging --> approve{Approved?}
+  approve -- yes --> prod[Deploy to production]
+  approve -- no --> notify
+  classDef accent fill:#DBEAFE,stroke:#2563EB,color:#1F2937
+  classDef warn fill:#FEF3C7,stroke:#F59E0B,color:#1F2937
+  class start,prod accent
+  class notify warn

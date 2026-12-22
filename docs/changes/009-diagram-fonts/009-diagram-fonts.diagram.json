@@ -1,0 +1,13 @@
+{
+  "title": "PR 009: diagram fonts",
+  "engine": "mermaid",
+  "summary": "Even letter spacing in PlantUML text, and no serif fallback in Mermaid diagrams.",
+  "link": "https://kroki.io/mermaid/svg/eNpNUctu4jAU3fMVV0bswnQYCC3RqBKBpiNNK43UxyZicUluiAfHjmyXxyD-fWxDC1lE8jn3nHMfvd6BS24TODBbU0MsAbZEQywCVilpM2y42Hv0F4kNWV5gBFPNUURgUJq-Ic0rXx3k7-iopSDDvKM3eOH_gulg1O58Wat5g3o_U0Jpj3ezu2yaza6oVOmS9KVgOBwN4viq4JV29kIPsh-T4a2nBZd0wcej29Fd6vFCfBhLOl2vToHhuyZCYOBm6Tx-GLDj8djrdSqhtkWN2sJr2gGoCV1Zzp5JN8hLsNS0Ai2Zn0t9c39ZFqAFtwywqgVBGxJsAf3-Pay1WvP8t_8vnF14BsJsVoeX90conAVJe3SkgxwFfwRK-_b85LJ29onkytYnhdVkizpnWJYuw-PT8q8bJrRiWiy4XE1l-Sj2bW3Y4uL42fyW21p9WEDwjQfTLWqZM4F7j_uH80i-ZnOIgVKrtqXyZHjqIUgrLihnEhv65nKCBmUJG05bt9ireOUWo78kDvc51-9CoDFzqsBNRqVHRdJ9mGXzLI5colpT0v0eT8bjSVT4Uyfn-39Kz1eKzt1FwT94df4D3j7v8w==",
+  "kind": "flowchart-v2",
+  "width": 413,
+  "height": 693,
+  "source": "009-diagram-fonts.mmd",
+  "svg": "009-diagram-fonts.svg",
+  "png": "009-diagram-fonts.png",
+  "viewer": "009-diagram-fonts.html"
+}

@@ -1,0 +1,48 @@
+digraph viewer {
+  graph [rankdir=LR, bgcolor="white", fontname="Helvetica", fontsize=13, fontcolor="#334155",
+         label="PR 004: interactive viewer", labelloc=t, nodesep=0.3, ranksep=0.75, pad=0.3];
+  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#334155", penwidth=1.2,
+        fontname="Helvetica", fontsize=12, fontcolor="#1F2937", margin="0.18,0.10"];
+  edge [color="#64748B", fontname="Helvetica", fontsize=10, fontcolor="#334155", arrowsize=0.7];
+
+  flag [label="render.py --viewer", fillcolor="#DBEAFE", color="#2563EB"];
+  svg [label="rendered SVG\nfrom Kroki", shape=cylinder, fillcolor="#ECFDF5", color="#059669"];
+
+  subgraph cluster_python {
+    label="build time (Python)"; style="rounded"; color="#CBD5E1"; fontcolor="#334155";
+    analyze [label="model.analyze\nnodes, edges, direction\nper engine"];
+    build [label="viewer.build\nclean SVG + page data"];
+    page [label="page.py\ninline CSS, JS, data"];
+  }
+  subgraph cluster_file {
+    label="name.html (self-contained)"; style="rounded"; color="#CBD5E1"; fontcolor="#334155";
+    inline [label="inline SVG"];
+    data [label="graph data\nelement ids"];
+    script [label="viewer.js"];
+  }
+  subgraph cluster_ui {
+    label="in the browser"; style="rounded"; color="#CBD5E1"; fontcolor="#334155";
+    panzoom [label="pan, zoom, fit\nmouse, buttons, keys"];
+    select [label="select node\nhighlight, dim, flow"];
+    list [label="node search\nneighbor list"];
+    minimap [label="minimap"];
+  }
+  report [label="report line\nlevel, node and edge count", fillcolor="#FEF3C7", color="#F59E0B"];
+  gallery [label="gallery card\ninteractive badge", fillcolor="#F1F5F9", color="#94A3B8"];
+
+  flag -> build;
+  svg -> build;
+  build -> analyze;
+  build -> page;
+  analyze -> report;
+  page -> inline;
+  page -> data;
+  page -> script;
+  script -> panzoom;
+  script -> select;
+  script -> list;
+  script -> minimap;
+  data -> select [style=dashed];
+  inline -> minimap [style=dashed];
+  flag -> gallery [label="metadata: viewer", style=dashed];
+}

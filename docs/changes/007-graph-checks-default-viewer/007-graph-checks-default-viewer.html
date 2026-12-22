@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="kroki-diagrams viewer">
+<title>PR 007: graph checks and default viewer</title>
+<style>[hidden] {
+  display: none !important;
+}
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --ink: #1f2937;
+  --muted: #64748b;
+  --line: #d9e0e8;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --soft: #e8effc;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.06);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0e131a;
+  --panel: #161d27;
+  --ink: #e6eaf0;
+  --muted: #94a3b8;
+  --line: #283341;
+  --accent: #6ea8fe;
+  --accent-ink: #0e131a;
+  --soft: #1c2a40;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.paper {
+  background: #ffffff;
+}
+[data-theme="dark"] .paper {
+  background: #141414;
+}
+[data-theme="dark"] .diagram {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+button,
+input,
+.button {
+  font: inherit;
+  color: inherit;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+button:hover,
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+input[type="search"] {
+  height: 32px;
+  width: 100%;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.bar h1 {
+  min-width: 6ch;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spacer {
+  flex: 1;
+}
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.muted {
+  color: var(--muted);
+}
+#kd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: 90vw;
+  overflow-wrap: anywhere;
+  background: var(--ink);
+  color: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+#kd-toast.show {
+  opacity: 1;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#kd-zoom {
+  min-width: 44px;
+  text-align: center;
+}
+#kd-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+#kd-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 260px;
+  padding: 12px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+#kd-nodes {
+  flex: 1;
+  min-height: 80px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+#kd-nodes button,
+#kd-detail button {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+  white-space: normal;
+}
+#kd-nodes button[aria-pressed="true"],
+#kd-detail button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+#kd-detail {
+  max-height: 45%;
+  padding-top: 10px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+#kd-detail h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+#kd-detail h3 {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#kd-detail .out {
+  color: #ea580c;
+}
+#kd-detail .in {
+  color: #0891b2;
+}
+#kd-detail .link {
+  color: #7c3aed;
+}
+#kd-stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: grab;
+  outline-offset: -2px;
+  touch-action: none;
+  user-select: none;
+}
+#kd-stage.dragging {
+  cursor: grabbing;
+}
+#kd-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+#kd-canvas svg {
+  display: block;
+  max-width: none;
+  line-height: normal;
+}
+#kd-canvas svg * {
+  box-sizing: content-box;
+}
+#kd-canvas foreignObject {
+  overflow: visible;
+}
+#kd-minimap {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: crosshair;
+  z-index: 2;
+}
+[data-theme="dark"] #kd-minimap {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+#kd-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#kd-window {
+  position: absolute;
+  border: 2px solid #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  pointer-events: none;
+}
+#kd-keys {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+[data-kd-node] {
+  cursor: pointer;
+}
+[data-kd-node] * {
+  pointer-events: all;
+}
+.kd-dim {
+  opacity: 0.14;
+}
+.kd-sel {
+  filter: drop-shadow(0 0 2px #2563eb) drop-shadow(0 0 7px #2563eb);
+}
+.kd-out {
+  --kd-edge: #ea580c;
+}
+.kd-in {
+  --kd-edge: #0891b2;
+}
+.kd-link {
+  --kd-edge: #7c3aed;
+}
+path.kd-on,
+.kd-on path,
+.kd-on line,
+.kd-on polyline {
+  stroke: var(--kd-edge) !important;
+  stroke-width: 2.6px !important;
+}
+.kd-on polygon:not([fill="none"]) {
+  stroke: var(--kd-edge) !important;
+  fill: var(--kd-edge) !important;
+}
+.kd-on text {
+  fill: var(--kd-edge) !important;
+  font-weight: bold;
+}
+.kd-flow {
+  stroke-dasharray: 9 6 !important;
+  animation: kd-flow 0.6s linear infinite;
+}
+.kd-rev {
+  animation-direction: reverse;
+}
+@keyframes kd-flow {
+  from {
+    stroke-dashoffset: 15;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kd-flow {
+    animation: none;
+  }
+}
+@media (max-width: 720px) {
+  #kd-layout {
+    flex-direction: column;
+  }
+  #kd-side {
+    width: auto;
+    max-height: 40%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #kd-nodes {
+    min-height: 40px;
+  }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>PR 007: graph checks and default viewer</h1>
+  <span class="tag" id="kd-engine"></span>
+  <span class="muted" id="kd-level"></span>
+  <span class="spacer"></span>
+  <button id="kd-out" title="Zoom out ( - )">−</button>
+  <span class="muted" id="kd-zoom"></span>
+  <button id="kd-in" title="Zoom in ( + )">+</button>
+  <button id="kd-fit" title="Fit to view ( 0 )">Fit</button>
+  <button id="kd-actual" title="Actual size ( 1 )">100%</button>
+  <button id="kd-copy" title="Copy the shareable Kroki link">Copy link</button>
+  <button id="kd-theme" title="Toggle dark and light theme"></button>
+</header>
+<div id="kd-toast" role="status"></div>
+<script type="application/json" id="kd-data">{"title": "PR 007: graph checks and default viewer", "engine": "plantuml", "link": "https://kroki.io/plantuml/svg/eNp1VNFu2kAQfL-vWJGXVoIIGkhSVEUBglWpUlT12VJ1wWtz4rzn7p1xadV_754xxDTqo3d2Z3ZmT370QXOoS6v8zlClWZfgtzpzjaECcm099pAMc13bkDgKz7pE-Ix2j8FsdK-HXU3ZyjEhw2TcAxbMrlk56xiubqd30_tlD6z0ZqcLXDrOkLum1fJptp70mjaurBwhBfitAJYyUnRqbX9ynyySVUT6LDc308lspv70eMSxyfXmPzRPy_UiWf9L82F2e7NeCo06Tw8-kYTwcO33RUo5uxK-sNuZAWgPUlOv6w5Kl6G91qTt4RemRPLpQVMGmBXo24kOhKv1KnlKZkp1kcDgGRswBF-_wXh8N2iXfkNdsK623yt2LxZLf1QYtuxD2NYvUSsljz9qpA2CNaUJR9nTyFn3gnxvsJE7Zrgx3jhKqdWBPMY1hNHoiA9Tkog0gWsIuhH8aXwnEaezV2MXEVp9cHWARjPJg5unZA1JNGI3bBEYK8ehJek6_Nv4t6G0qWABWcpmj90K7VgE-4eoJNFrWVMiKlCeqA6yeal5Jysb8RdVc8M-QLtIyxHb5XVNklnyUSm5rBh_ON9rDrhHPsiuJK9Fncqx5ZztXDKtKXh1rkT4ZElgJxSgj3e5oOiym4MVFQt5ba3qahGO9gRs2AT0Q3CcEmMpbB7ejUbkugO9V62HC8LcMZqCICYSc0ctyZkA2kpU6lHcxL_CX6PVa8Y=", "width": 523, "height": 573, "level": "full", "nodes": [{"label": "model.graph_problems", "els": ["ent0004"]}, {"label": "viewer decision", "els": ["ent0005"]}, {"label": "\u003cname>.svg", "els": ["ent0001"]}, {"label": "model.analyze", "els": ["ent0002"]}, {"label": "layout warning:", "els": ["ent0006"]}, {"label": "\u003cname>.html", "els": ["ent0007"]}, {"label": "page.owns", "els": ["ent0008"]}], "edges": [{"el": "lnk9", "from": 2, "to": 3, "directed": true}, {"el": "lnk10", "from": 3, "to": 0, "directed": true}, {"el": "lnk11", "from": 0, "to": 4, "directed": true}, {"el": "lnk12", "from": 3, "to": 1, "directed": true}, {"el": "lnk13", "from": 1, "to": 5, "directed": true}, {"el": "lnk14", "from": 6, "to": 1, "directed": true}]}</script>
+<div id="kd-layout">
+  <aside id="kd-side">
+    <input type="search" id="kd-search" placeholder="Search nodes ( / )" aria-label="Search nodes">
+    <ul id="kd-nodes"></ul>
+    <section id="kd-detail"></section>
+  </aside>
+  <main id="kd-stage" tabindex="0" aria-label="Diagram. Drag to pan, scroll to zoom, click a node to select it.">
+    <div id="kd-minimap" title="Minimap: click or drag to move"><img id="kd-map" alt=""><div id="kd-window"></div></div>
+    <div id="kd-keys" class="muted">drag: pan · wheel: zoom · + − 0 1 · arrows · click node · Esc: reset</div>
+    <div id="kd-canvas" class="diagram"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" data-diagram-type="DESCRIPTION" style="width:523px;height:573px;background:#FFFFFF;" width="523px" height="573px" viewBox="0 0 523 573" zoomAndPan="magnify" preserveAspectRatio="none" contentStyleType="text/css"><defs/><g font-family="sans-serif" lengthAdjust="spacing"><g class="cluster" data-qualified-name="New in PR 007" id="ent0003" data-source-line="18"><path d="M11,296.49 L120.798,296.49 A7.5,7.5 0 0 1 125.798,301.49 L132.798,318.787 L476,318.787 A5,5 0 0 1 481,323.787 L481,421.38 A5,5 0 0 1 476,426.38 L11,426.38 A5,5 0 0 1 6,421.38 L6,301.49 A5,5 0 0 1 11,296.49" style="stroke:#CBD5E1;stroke-width:1.5;" fill="none"/><line x1="6" y1="318.787" x2="132.798" y2="318.787" style="stroke:#CBD5E1;stroke-width:1.5;"/><text x="10" y="311.485" fill="#000" font-size="14" textLength="113.798" font-weight="700" font-family="Helvetica">New in PR 007</text></g><g class="entity" data-qualified-name="New in PR 007.problems" id="ent0004" data-source-line="19"><rect x="22.22" y="331.49" width="201.554" height="78.891" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;" rx="5" ry="5"/><rect x="203.774" y="336.49" width="15" height="10" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;"/><rect x="201.774" y="338.49" width="4" height="2" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;"/><rect x="201.774" y="342.49" width="4" height="2" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;"/><text x="37.22" y="364.485" fill="#000" font-size="14" textLength="161.554" font-family="Helvetica">model.graph_problems</text><text x="37.22" y="380.782" fill="#000" font-size="14" textLength="145.161" font-family="Helvetica">node, edge, hub and</text><text x="37.22" y="397.079" fill="#000" font-size="14" textLength="110.004" font-family="Helvetica">sequence limits</text></g><g class="entity" data-qualified-name="New in PR 007.decide" id="ent0005" data-source-line="20"><rect x="259.03" y="331.49" width="205.936" height="78.891" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;" rx="5" ry="5"/><rect x="444.966" y="336.49" width="15" height="10" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;"/><rect x="442.966" y="338.49" width="4" height="2" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;"/><rect x="442.966" y="342.49" width="4" height="2" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;"/><text x="274.03" y="364.485" fill="#000" font-size="14" textLength="108.767" font-family="Helvetica">viewer decision</text><text x="274.03" y="380.782" fill="#000" font-size="14" textLength="155.62" font-family="Helvetica">graph found, --viewer,</text><text x="274.03" y="397.079" fill="#000" font-size="14" textLength="165.936" font-family="Helvetica">or an own viewer exists</text></g><g class="entity" data-qualified-name="svg" id="ent0001" data-source-line="15"><rect x="86.96" y="7" width="122.08" height="55.594" fill="#DBEAFE" style="stroke:#2563EB;stroke-width:0.5;" rx="5" ry="5"/><polygon points="192.04,12,192.04,26,204.04,26,204.04,18,198.04,12,192.04,12" fill="#DBEAFE" style="stroke:#2563EB;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="198.04" y1="12" x2="198.04" y2="18" style="stroke:#2563EB;stroke-width:0.5;"/><line x1="204.04" y1="18" x2="198.04" y2="18" style="stroke:#2563EB;stroke-width:0.5;"/><text x="96.96" y="32.995" fill="#000" font-size="14" textLength="92.08" font-family="Helvetica">&lt;name>.svg</text><text x="96.96" y="49.292" fill="#000" font-size="14" textLength="72.837" font-family="Helvetica">from Kroki</text></g><g class="entity" data-qualified-name="analyze" id="ent0002" data-source-line="16"><rect x="68.12" y="147.74" width="159.766" height="62.594" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;" rx="5" ry="5"/><rect x="207.886" y="152.74" width="15" height="10" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;"/><rect x="205.886" y="154.74" width="4" height="2" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;"/><rect x="205.886" y="158.74" width="4" height="2" fill="#ECFDF5" style="stroke:#334155;stroke-width:0.5;"/><text x="83.12" y="180.735" fill="#000" font-size="14" textLength="102.211" font-family="Helvetica">model.analyze</text><text x="83.12" y="197.032" fill="#000" font-size="14" textLength="119.766" font-family="Helvetica">nodes and edges</text></g><g class="entity" data-qualified-name="warnings" id="ent0006" data-source-line="23"><rect x="45.64" y="504.38" width="154.715" height="55.594" fill="#DBEAFE" style="stroke:#2563EB;stroke-width:0.5;" rx="5" ry="5"/><polygon points="183.355,509.38,183.355,523.38,195.355,523.38,195.355,515.38,189.355,509.38,183.355,509.38" fill="#DBEAFE" style="stroke:#2563EB;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="189.355" y1="509.38" x2="189.355" y2="515.38" style="stroke:#2563EB;stroke-width:0.5;"/><line x1="195.355" y1="515.38" x2="189.355" y2="515.38" style="stroke:#2563EB;stroke-width:0.5;"/><text x="55.64" y="530.375" fill="#000" font-size="14" textLength="109.156" font-family="Helvetica">layout warning:</text><text x="55.64" y="546.672" fill="#000" font-size="14" textLength="124.715" font-family="Helvetica">lines in the report</text></g><g class="entity" data-qualified-name="html" id="ent0007" data-source-line="24"><rect x="283.88" y="504.38" width="156.232" height="55.594" fill="#DBEAFE" style="stroke:#2563EB;stroke-width:0.5;" rx="5" ry="5"/><polygon points="423.112,509.38,423.112,523.38,435.112,523.38,435.112,515.38,429.112,509.38,423.112,509.38" fill="#DBEAFE" style="stroke:#2563EB;stroke-width:0.5;stroke-linejoin:miter;stroke-miterlimit:10;"/><line x1="429.112" y1="509.38" x2="429.112" y2="515.38" style="stroke:#2563EB;stroke-width:0.5;"/><line x1="435.112" y1="515.38" x2="429.112" y2="515.38" style="stroke:#2563EB;stroke-width:0.5;"/><text x="293.88" y="530.375" fill="#000" font-size="14" textLength="99.504" font-family="Helvetica">&lt;name>.html</text><text x="293.88" y="546.672" fill="#000" font-size="14" textLength="126.232" font-family="Helvetica">interactive viewer</text></g><g class="entity" data-qualified-name="owns" id="ent0008" data-source-line="25"><rect x="271.38" y="139.6" width="181.244" height="78.891" fill="#F1F5F9" style="stroke:#334155;stroke-width:0.5;" rx="5" ry="5"/><rect x="432.624" y="144.6" width="15" height="10" fill="#F1F5F9" style="stroke:#334155;stroke-width:0.5;"/><rect x="430.624" y="146.6" width="4" height="2" fill="#F1F5F9" style="stroke:#334155;stroke-width:0.5;"/><rect x="430.624" y="150.6" width="4" height="2" fill="#F1F5F9" style="stroke:#334155;stroke-width:0.5;"/><text x="286.38" y="172.595" fill="#000" font-size="14" textLength="75.599" font-family="Helvetica">page.owns</text><text x="286.38" y="188.892" fill="#000" font-size="14" textLength="141.244" font-family="Helvetica">generator marker in</text><text x="286.38" y="205.189" fill="#000" font-size="14" textLength="91.793" font-family="Helvetica">the first lines</text></g><g class="link" data-entity-1="ent0001" data-entity-2="ent0002" id="lnk9" data-source-line="27" data-link-type="dependency"><path d="M148,62.89 C148,86.99 148,117.21 148,142.35" style="stroke:#64748B;stroke-width:1;" fill="none" id="svg-to-analyze"/><polygon points="148,147.35,152,138.35,148,142.35,144,138.35,148,147.35" fill="#64748B" style="stroke:#64748B;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="149" y="105.667" fill="#000" font-size="13" textLength="84.037" font-family="Helvetica">every render</text></g><g class="link" data-entity-1="ent0002" data-entity-2="ent0004" id="lnk10" data-source-line="28" data-link-type="dependency"><path d="M143.98,210.55 C139.66,243.36 133.432,290.663 128.742,326.333" style="stroke:#64748B;stroke-width:1;" fill="none" id="analyze-to-problems"/><polygon points="128.09,331.29,133.229,322.888,128.742,326.333,125.297,321.845,128.09,331.29" fill="#64748B" style="stroke:#64748B;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="139.47" y="269.057" fill="#000" font-size="13" textLength="43.45" font-family="Helvetica">counts</text></g><g class="link" data-entity-1="ent0004" data-entity-2="ent0006" id="lnk11" data-source-line="29" data-link-type="dependency"><path d="M123,410.48 C123,439.38 123,473.23 123,498.95" style="stroke:#64748B;stroke-width:1;" fill="none" id="problems-to-warnings"/><polygon points="123,503.95,127,494.95,123,498.95,119,494.95,123,503.95" fill="#64748B" style="stroke:#64748B;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="124" y="462.947" fill="#000" font-size="13" textLength="73.817" font-family="Helvetica">over a limit</text></g><g class="link" data-entity-1="ent0002" data-entity-2="ent0005" id="lnk12" data-source-line="30" data-link-type="dependency"><path d="M182.38,210.55 C219.36,243.36 274.52,292.301 314.71,327.971" style="stroke:#64748B;stroke-width:1;" fill="none" id="analyze-to-decide"/><polygon points="318.45,331.29,314.374,322.324,314.71,327.971,309.064,328.307,318.45,331.29" fill="#64748B" style="stroke:#64748B;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="256" y="269.057" fill="#000" font-size="13" textLength="55.085" font-family="Helvetica">level full</text></g><g class="link" data-entity-1="ent0005" data-entity-2="ent0007" id="lnk13" data-source-line="31" data-link-type="dependency"><path d="M362,410.48 C362,439.38 362,473.23 362,498.95" style="stroke:#64748B;stroke-width:1;" fill="none" id="decide-to-html"/><polygon points="362,503.95,366,494.95,362,498.95,358,494.95,362,503.95" fill="#64748B" style="stroke:#64748B;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="404.612" y="455.447" fill="#000" font-size="13" textLength="61.02" font-family="Helvetica">writes, or</text><text x="363" y="470.58" fill="#000" font-size="13" textLength="144.244" font-family="Helvetica">removes (--no-viewer)</text></g><g class="link" data-entity-1="ent0008" data-entity-2="ent0005" id="lnk14" data-source-line="32" data-link-type="dependency"><path d="M362,218.93 C362,251.69 362,293.34 362,326.1" style="stroke:#64748B;stroke-width:1;" fill="none" id="owns-to-decide"/><polygon points="362,331.1,366,322.1,362,326.1,358,322.1,362,331.1" fill="#64748B" style="stroke:#64748B;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text x="363.527" y="261.557" fill="#000" font-size="13" textLength="86.957" font-family="Helvetica">foreign page:</text><text x="363" y="276.69" fill="#000" font-size="13" textLength="88.01" font-family="Helvetica">leave it alone</text></g></g></svg></div>
+  </main>
+</div>
+<script>const kd = {
+  data: JSON.parse(document.getElementById("kd-data").textContent),
+  read(key, allowed) {
+    try {
+      const value = localStorage.getItem(key);
+      return allowed.includes(value) ? value : allowed[0];
+    } catch {
+      return allowed[0];
+    }
+  },
+  write(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      return;
+    }
+  },
+  el(tag, props, children) {
+    const node = Object.assign(document.createElement(tag), props || {});
+    node.append(...(children || []));
+    return node;
+  },
+  theme(name, keep) {
+    document.documentElement.dataset.theme = name;
+    document.getElementById("kd-theme").textContent = name === "dark" ? "☀ Light" : "☾ Dark";
+    if (keep) {
+      kd.write("kd-theme", name);
+    }
+  },
+  toast(message) {
+    const box = document.getElementById("kd-toast");
+    box.textContent = message;
+    box.classList.add("show");
+    clearTimeout(kd.timer);
+    kd.timer = setTimeout(() => box.classList.remove("show"), 1600);
+  },
+  fallbackCopy(text) {
+    const focused = document.activeElement;
+    const area = kd.el("textarea", { value: text });
+    document.body.append(area);
+    area.select();
+    const done = document.execCommand("copy");
+    area.remove();
+    focused.focus();
+    return done;
+  },
+  copy(text) {
+    const done = () => kd.toast("Kroki link copied");
+    const failed = () => kd.toast(kd.fallbackCopy(text) ? "Kroki link copied" : "Copy failed: " + text);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, failed);
+    } else {
+      failed();
+    }
+  },
+};
+kd.system = matchMedia("(prefers-color-scheme: dark)").matches ? ["dark", "light"] : ["light", "dark"];
+kd.theme(kd.read("kd-theme", kd.system));
+document.getElementById("kd-theme").addEventListener("click", () => {
+  kd.theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+});
+const $ = (id) => document.getElementById(id);
+const stage = $("kd-stage");
+const canvas = $("kd-canvas");
+const svg = canvas.querySelector("svg");
+const view = { x: 0, y: 0, k: 1 };
+const size = { w: kd.data.width || 800, h: kd.data.height || 600 };
+const mapFit = Math.min(180 / size.w, 130 / size.h);
+const mapSize = { w: Math.max(24, Math.round(size.w * mapFit)), h: Math.max(24, Math.round(size.h * mapFit)) };
+const mapScale = { x: mapSize.w / size.w, y: mapSize.h / size.h };
+const byId = new Map([...svg.querySelectorAll("[id]")].reverse().map((el) => [el.id, el]));
+const find = (id) => byId.get(id);
+const nodes = kd.data.nodes.map((node) => ({ ...node, els: node.els.map(find).filter(Boolean) }));
+const edges = kd.data.edges.map((edge) => ({ ...edge, el: find(edge.el) })).filter((edge) => edge.el);
+const marks = ["kd-dim", "kd-sel", "kd-on", "kd-out", "kd-in", "kd-link", "kd-flow", "kd-rev"];
+let selected = -1;
+
+function apply() {
+  canvas.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`;
+  $("kd-zoom").textContent = `${Math.round(view.k * 100)}%`;
+  const box = stage.getBoundingClientRect();
+  const frame = $("kd-window").style;
+  const left = Math.max(0, -view.x / view.k);
+  const top = Math.max(0, -view.y / view.k);
+  frame.left = `${left * mapScale.x}px`;
+  frame.top = `${top * mapScale.y}px`;
+  frame.width = `${Math.max(4, (Math.min(size.w, (box.width - view.x) / view.k) - left) * mapScale.x)}px`;
+  frame.height = `${Math.max(4, (Math.min(size.h, (box.height - view.y) / view.k) - top) * mapScale.y)}px`;
+}
+
+function fitScale() {
+  return Math.min((stage.clientWidth - 48) / size.w, (stage.clientHeight - 48) / size.h, 3);
+}
+
+function zoomAt(factor, x, y) {
+  const k = Math.min(8, Math.max(Math.min(0.05, fitScale()), view.k * factor));
+  view.x = x - (x - view.x) * (k / view.k);
+  view.y = y - (y - view.y) * (k / view.k);
+  view.k = k;
+  apply();
+}
+
+function zoomCenter(factor) {
+  zoomAt(factor, stage.clientWidth / 2, stage.clientHeight / 2);
+}
+
+function centerOn(x, y, k) {
+  view.k = k;
+  view.x = stage.clientWidth / 2 - x * k;
+  view.y = stage.clientHeight / 2 - y * k;
+  apply();
+}
+
+function fit() {
+  centerOn(size.w / 2, size.h / 2, Math.max(0.001, fitScale()));
+}
+
+function pan(dx, dy) {
+  view.x += dx;
+  view.y += dy;
+  apply();
+}
+
+function middle(element) {
+  const box = element.getBoundingClientRect();
+  return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+}
+
+function mainLine(edge) {
+  const lines = edge.el.matches("path, line") ? [edge.el] : [...edge.el.querySelectorAll("path, line")];
+  const drawn = lines.filter((line) => line.getTotalLength);
+  return drawn.sort((a, b) => b.getTotalLength() - a.getTotalLength())[0];
+}
+
+function startsAtTarget(edge, line) {
+  if (!nodes[edge.from].els[0] || !nodes[edge.to].els[0]) {
+    return false;
+  }
+  const ends = [0, line.getTotalLength()].map((at) => line.getPointAtLength(at).matrixTransform(line.getScreenCTM()));
+  const gap = (end, index) => {
+    const point = middle(nodes[index].els[0]);
+    return Math.hypot(point.x - end.x, point.y - end.y);
+  };
+  return gap(ends[0], edge.to) + gap(ends[1], edge.from) < gap(ends[0], edge.from) + gap(ends[1], edge.to);
+}
+
+function animate(edge) {
+  const line = mainLine(edge);
+  if (line) {
+    line.classList.add("kd-flow");
+    line.classList.toggle("kd-rev", startsAtTarget(edge, line));
+  }
+}
+
+function edgeMarks(edge, index) {
+  if (edge.from !== index && edge.to !== index) {
+    return ["kd-dim"];
+  }
+  if (!edge.directed) {
+    return ["kd-on", "kd-link"];
+  }
+  animate(edge);
+  return ["kd-on", edge.from === index ? "kd-out" : "kd-in"];
+}
+
+function neighbors(index) {
+  const groups = { out: new Set(), in: new Set(), link: new Set() };
+  edges.forEach((edge) => {
+    if (edge.from !== index && edge.to !== index) {
+      return;
+    }
+    const other = edge.from === index ? edge.to : edge.from;
+    groups[edge.directed ? (edge.from === index ? "out" : "in") : "link"].add(other);
+  });
+  return groups;
+}
+
+function detail(index) {
+  const box = $("kd-detail");
+  if (index < 0) {
+    box.replaceChildren(kd.el("p", { className: "muted", textContent: "Click a node to see what it connects to." }));
+    return;
+  }
+  const titles = { out: "→ sends to", in: "← receives from", link: "— linked with" };
+  const groups = neighbors(index);
+  const parts = [kd.el("h2", { textContent: nodes[index].label })];
+  Object.keys(titles).forEach((kind) => {
+    if (groups[kind].size) {
+      parts.push(kd.el("h3", { className: kind, textContent: `${titles[kind]} (${groups[kind].size})` }));
+      groups[kind].forEach((other) => parts.push(nodeButton(other)));
+    }
+  });
+  box.replaceChildren(...parts);
+}
+
+function select(index, reveal) {
+  selected = index;
+  const related = new Set([index]);
+  svg.querySelectorAll(marks.map((mark) => `.${mark}`).join(",")).forEach((el) => el.classList.remove(...marks));
+  edges.forEach((edge) => {
+    if (index >= 0) {
+      edge.el.classList.add(...edgeMarks(edge, index));
+    }
+    if (edge.from === index || edge.to === index) {
+      related.add(edge.from).add(edge.to);
+    }
+  });
+  nodes.forEach((node, other) => {
+    const mark = other === index ? "kd-sel" : related.has(other) ? "" : "kd-dim";
+    node.els.forEach((el) => mark && index >= 0 && el.classList.add(mark));
+  });
+  if (reveal && index >= 0 && nodes[index].els[0]) {
+    bringIntoView(nodes[index].els[0]);
+  }
+  detail(index);
+  list();
+}
+
+function bringIntoView(element) {
+  const point = middle(element);
+  const box = stage.getBoundingClientRect();
+  const inside = point.x > box.left && point.x < box.right && point.y > box.top && point.y < box.bottom;
+  if (!inside) {
+    pan(box.left + box.width / 2 - point.x, box.top + box.height / 2 - point.y);
+  }
+}
+
+function nodeButton(index) {
+  const button = kd.el("button", { textContent: nodes[index].label, ariaPressed: String(index === selected) });
+  button.addEventListener("click", () => {
+    select(index, true);
+    $("kd-nodes").querySelector("[aria-pressed=true]")?.focus();
+  });
+  return button;
+}
+
+function list() {
+  const query = $("kd-search").value.trim().toLowerCase();
+  const items = nodes
+    .map((node, index) => ({ index, label: node.label }))
+    .filter((item) => item.label.toLowerCase().includes(query))
+    .sort((a, b) => a.label.localeCompare(b.label))
+    .map((item) => kd.el("li", {}, [nodeButton(item.index)]));
+  const none = kd.el("li", { className: "muted", textContent: nodes.length ? "No node matches." : "No selectable nodes found." });
+  $("kd-nodes").replaceChildren(...(items.length ? items : [none]));
+}
+
+function drag(target, onMove, onClick) {
+  target.addEventListener("pointerdown", (down) => {
+    let last = down;
+    let moved = 0;
+    target.setPointerCapture(down.pointerId);
+    target.classList.add("dragging");
+    const move = (event) => {
+      moved += Math.abs(event.clientX - last.clientX) + Math.abs(event.clientY - last.clientY);
+      onMove(event, last);
+      last = event;
+    };
+    const stop = (event) => {
+      ["pointermove", "pointerup", "pointercancel"].forEach((name, at) => target.removeEventListener(name, at ? stop : move));
+      target.classList.remove("dragging");
+      if (moved < 4 && event.type === "pointerup") {
+        onClick(event, down);
+      }
+    };
+    target.addEventListener("pointermove", move);
+    target.addEventListener("pointerup", stop);
+    target.addEventListener("pointercancel", stop);
+  });
+}
+
+function mapMove(event) {
+  const box = $("kd-minimap").getBoundingClientRect();
+  centerOn((event.clientX - box.left) / mapScale.x, (event.clientY - box.top) / mapScale.y, view.k);
+}
+
+function setup() {
+  svg.setAttribute("width", size.w);
+  svg.setAttribute("height", size.h);
+  svg.style.width = `${size.w}px`;
+  svg.style.height = `${size.h}px`;
+  svg.style.maxWidth = "none";
+  nodes.forEach((node, index) => node.els.forEach((el) => el.setAttribute("data-kd-node", index)));
+  const map = $("kd-map");
+  map.width = mapSize.w;
+  map.height = mapSize.h;
+  $("kd-minimap").style.width = `${mapSize.w}px`;
+  $("kd-minimap").style.height = `${mapSize.h}px`;
+  map.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+  $("kd-engine").textContent = kd.data.engine;
+  $("kd-level").textContent = `${kd.data.level} · ${nodes.length} nodes · ${edges.length} edges`;
+  $("kd-side").hidden = nodes.length === 0;
+}
+
+function fromHash() {
+  let wanted = window.location.hash.slice(1);
+  try {
+    wanted = decodeURIComponent(wanted);
+  } catch {
+    wanted = "";
+  }
+  wanted = wanted.toLowerCase();
+  select(wanted ? nodes.findIndex((node) => node.label.toLowerCase() === wanted) : -1, true);
+}
+
+const keys = {
+  "+": () => zoomCenter(1.25),
+  "=": () => zoomCenter(1.25),
+  "-": () => zoomCenter(0.8),
+  0: fit,
+  1: () => centerOn(size.w / 2, size.h / 2, 1),
+  ArrowLeft: () => pan(60, 0),
+  ArrowRight: () => pan(-60, 0),
+  ArrowUp: () => pan(0, 60),
+  ArrowDown: () => pan(0, -60),
+  Escape: () => select(-1),
+  "/": () => $("kd-search").focus(),
+};
+
+setup();
+drag(stage, (event, last) => pan(event.clientX - last.clientX, event.clientY - last.clientY), (event, down) => {
+  const hit = down.target.closest("[data-kd-node]");
+  select(hit ? Number(hit.getAttribute("data-kd-node")) : -1);
+});
+drag($("kd-minimap"), mapMove, mapMove);
+$("kd-minimap").addEventListener("pointerdown", (event) => event.stopPropagation());
+stage.addEventListener("wheel", (event) => {
+  event.preventDefault();
+  const box = stage.getBoundingClientRect();
+  zoomAt(Math.exp(-event.deltaY * 0.0015), event.clientX - box.left, event.clientY - box.top);
+}, { passive: false });
+document.addEventListener("keydown", (event) => {
+  const typing = event.target.matches("input") && event.key !== "Escape";
+  if (keys[event.key] && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    keys[event.key]();
+  }
+});
+$("kd-in").addEventListener("click", () => zoomCenter(1.25));
+$("kd-out").addEventListener("click", () => zoomCenter(0.8));
+$("kd-fit").addEventListener("click", fit);
+$("kd-actual").addEventListener("click", keys[1]);
+$("kd-copy").addEventListener("click", () => kd.copy(kd.data.link));
+$("kd-search").addEventListener("input", list);
+window.addEventListener("resize", apply);
+window.addEventListener("hashchange", fromHash);
+fromHash();
+fit();
+</script>
+</body>
+</html>

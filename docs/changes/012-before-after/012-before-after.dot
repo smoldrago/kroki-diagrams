@@ -1,0 +1,21 @@
+digraph before_after {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", fontsize=13, fontcolor="#334155",
+         label="PR 012: before/after diagrams", labelloc=t, nodesep=0.45, ranksep=0.6, pad=0.3];
+  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#94A3B8", penwidth=1.2,
+        fontname="Helvetica", fontsize=12, fontcolor="#1F2937", margin="0.18,0.10"];
+  edge [color="#94A3B8", fontname="Helvetica", fontsize=10, fontcolor="#334155", arrowsize=0.7];
+
+  request [label="What does this\nmigration change?"];
+  skill [label="SKILL.md\nchanged: new artifact row", fillcolor="#FEF3C7", color="#B45309", penwidth=2];
+  template [label="templates/change.dot\nadded", fillcolor="#ECFDF5", color="#059669", penwidth=2];
+  rules [label="references/graphviz.md\nchanged: rules for states", fillcolor="#FEF3C7", color="#B45309", penwidth=2];
+  render [label="render.py"];
+  output [label="One graph and\na change list"];
+
+  request -> skill;
+  skill -> template [label="added: start from", color="#059669", penwidth=2];
+  skill -> rules [label="reads"];
+  template -> render;
+  rules -> render;
+  render -> output;
+}

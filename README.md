@@ -132,6 +132,7 @@ Ask the agent for a diagram:
 - "Diagram how a checkout request flows through the services."
 - "Give me a C4 container view of this repository."
 - "Show the dependency graph between the packages, as something I can explore."
+- "Show what the move from direct calls to a queue adds and removes."
 - "Draw the data model of the billing tables."
 - "Make a Gantt chart of the migration plan in docs/migration.md."
 - "Is the diagram in docs/diagrams/checkout-request-flow still correct? Check it against the code."

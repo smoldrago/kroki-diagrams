@@ -1,0 +1,21 @@
+digraph change {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", fontsize=13, fontcolor="#334155",
+         label="Order dispatch: direct call replaced by a queue", labelloc=t, nodesep=0.45, ranksep=0.6, pad=0.3];
+  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#94A3B8", penwidth=1.2,
+        fontname="Helvetica", fontsize=12, fontcolor="#1F2937", margin="0.18,0.10"];
+  edge [color="#94A3B8", fontname="Helvetica", fontsize=10, fontcolor="#334155", arrowsize=0.7];
+
+  storefront [label="Storefront"];
+  api [label="Order API\nchanged: v1 to v2", fillcolor="#FEF3C7", color="#B45309", penwidth=2];
+  queue [label="Order queue\nadded", fillcolor="#ECFDF5", color="#059669", penwidth=2];
+  dispatcher [label="Dispatcher\nremoved", fillcolor="#FEF2F2", color="#DC2626", style="rounded,filled,dashed"];
+  worker [label="Fulfilment worker"];
+  db [label="Orders DB", shape=cylinder, style=filled];
+
+  storefront -> api [label="places order"];
+  api -> queue [label="added: publishes", color="#059669", penwidth=2];
+  queue -> worker [label="added: delivers", color="#059669", penwidth=2];
+  api -> dispatcher [label="removed: calls", color="#DC2626", style=dashed];
+  dispatcher -> worker [label="removed: calls", color="#DC2626", style=dashed];
+  worker -> db [label="writes"];
+}

@@ -61,6 +61,23 @@ digraph layers {
 }
 ```
 
+## Before/after graphs
+
+Use when the question is what a change adds, removes, or alters in the structure. Start from `templates/change.dot`. Draw **one** graph that holds both states, not two graphs side by side: the engine places the nodes of two graphs differently, and the reader then has to search for the difference.
+
+| State | Node | Edge | Text |
+|---|---|---|---|
+| Unchanged | `color="#94A3B8"` | `color="#94A3B8"` | the name only |
+| Added | `fillcolor="#ECFDF5", color="#059669", penwidth=2` | `color="#059669", penwidth=2` | second line `added`; edge label `added: verb` |
+| Removed | `fillcolor="#FEF2F2", color="#DC2626", style="rounded,filled,dashed"` | `color="#DC2626", style=dashed` | second line `removed`; edge label `removed: verb` |
+| Changed | `fillcolor="#FEF3C7", color="#B45309", penwidth=2` | an edge with a new target is one removed and one added edge | second line `changed: what` |
+
+- Here color means state, not role, and the limit of one or two accented nodes does not apply. Always write the state in the label too: some readers cannot tell the colors apart.
+- Show the changed parts and the unchanged neighbors they touch. Leave out the rest of the system.
+- Read both states: the two revisions of the code, or the code and the plan. For a planned change, write "planned" in the title.
+- Below the diagram, or in the report, list the changes with one line each: the state, the name, and the actual difference.
+- When only attributes change (versions, sizes, settings) and no node or edge does, use a table. When the question is when each step happens, use a Gantt chart.
+
 ## Syntax reminders
 
 - Quote every name that is not a plain identifier: `"http client"`, `"orders-api"`, `"v2"`.

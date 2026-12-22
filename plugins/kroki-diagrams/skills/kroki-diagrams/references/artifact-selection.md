@@ -11,6 +11,7 @@ Start from the question the reader has, not from the engine you know best. A dia
 | "what are the services / apps / databases", "architecture overview", "deployment units" | runnable units inside one system and how they talk | C4 container view | `c4plantuml` |
 | "what is inside service X", "how is this module organized" | parts of one unit and their wiring | Component diagram | `plantuml` (or C4 component view when the repository already uses C4) |
 | "what depends on what", "import graph", "why is the build slow", "which services call which" | a directed graph of dependencies | Dependency graph | `graphviz` |
+| "what does this PR change", "before and after", "what does the migration replace" | which parts and connections are added, removed, or changed | Before/after graph ([graphviz.md](graphviz.md)) | `graphviz` |
 | "what are the steps", "what is the decision logic", "CI pipeline", "onboarding process" | steps and branches of a process | Flowchart | `mermaid` |
 | "what states can an order be in", "lifecycle of a job" | states and transitions | State diagram | `plantuml` |
 | "what tables do we have", "data model", "how are entities related" | entities, keys, cardinalities | ER diagram | `erd` (or `mermaid` `erDiagram`) |

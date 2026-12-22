@@ -134,6 +134,7 @@ Ask the agent for a diagram:
 - "Show the dependency graph between the packages, as something I can explore."
 - "Draw the data model of the billing tables."
 - "Make a Gantt chart of the migration plan in docs/migration.md."
+- "Is the diagram in docs/diagrams/checkout-request-flow still correct? Check it against the code."
 
 The agent writes each diagram into its own folder, by default under `docs/diagrams/`:
 

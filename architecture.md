@@ -30,7 +30,7 @@ One copy of the skill lives in `plugins/kroki-diagrams/skills/kroki-diagrams/`. 
 | Path (inside the skill) | Role |
 |---|---|
 | `SKILL.md` | The skill instructions an agent loads: scope, the eight-step workflow (read, choose artifact then engine, choose location, write, render, look and fix, viewer, report). Frontmatter has only `name` and `description`, the two fields every supported harness reads. It names the skill folder `SKILL_DIR` and never assumes an install path. |
-| `references/*.md` | Loaded on demand from links in `SKILL.md`: artifact selection, readability rules and the fix for each layout warning, and one file per engine (`plantuml`, `c4`, `graphviz`, `mermaid`, `erd`) with the shared style block, layout levers and common Kroki errors. |
+| `references/*.md` | Loaded on demand from links in `SKILL.md`: artifact selection, evidence (what proves an edge in a diagram of code, the evidence list in the report, the audit of an existing diagram), readability rules and the fix for each layout warning, and one file per engine (`plantuml`, `c4`, `graphviz`, `mermaid`, `erd`) with the shared style block, layout levers and common Kroki errors. |
 | `scripts/render.py` | The render tool (CLI). Reads a source file, renders SVG and PNG through Kroki, writes the outputs and the metadata next to the source, prints the report. |
 | `scripts/model.py` | What the tools know about a rendered SVG: parse it, measure it (pixel size and diagram kind), judge the layout, and extract the graph (nodes, edges, direction) per engine. |
 | `scripts/viewer.py` | Builds the interactive viewer page from the extracted graph: a cleaned inline SVG and the page data. |

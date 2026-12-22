@@ -1,6 +1,6 @@
 ---
 name: kroki-diagrams
-description: Creates and updates software diagrams as source text in the repository and renders them through Kroki - sequence and request-flow diagrams, C4 context/container/component views, architecture and dependency graphs, ER and data-model diagrams, state machines, flowcharts, Gantt charts and timelines, and plain text trees. Use when the user asks to diagram, draw, visualize, map or sketch code, a system, an architecture, a flow, a data model, dependencies or a plan, or mentions PlantUML, C4, Graphviz/DOT, Mermaid, ERD or Kroki. Not for UI mockups, freeform graphics, image editing, screenshots, slides, or charts of numerical data.
+description: Creates, updates and audits software diagrams as source text in the repository and renders them through Kroki - sequence and request-flow diagrams, C4 context/container/component views, architecture and dependency graphs, ER and data-model diagrams, state machines, flowcharts, Gantt charts and timelines, and plain text trees. Use when the user asks to diagram, draw, visualize, map or sketch code, a system, an architecture, a flow, a data model, dependencies or a plan, asks whether an existing diagram still matches the code, or mentions PlantUML, C4, Graphviz/DOT, Mermaid, ERD or Kroki. Not for UI mockups, freeform graphics, image editing, screenshots, slides, or charts of numerical data.
 ---
 
 # Kroki diagrams
@@ -22,7 +22,7 @@ Read the code, documentation, or request that the diagram must describe. Write d
 - **Must appear:** every component, actor, constraint, and grouping the user named, in their words.
 - **Sources:** the files and documents you actually read. You report them at the end.
 
-Draw only what the sources support. If you add something you inferred, mark it in the report.
+Draw only what the sources support, and mark everything you inferred in the report. **No evidence, no edge:** when the diagram describes code you can read, every edge needs a line of code or configuration that makes it true. Folder names and the order of steps in a README are hints, not evidence. Read [references/evidence.md](references/evidence.md) before you draw code; it says what proves each kind of edge and how to list the proof in the report. Note the file and line while you read, so you do not have to search again.
 
 ### 2. Choose the artifact from the intent, then the engine
 
@@ -45,7 +45,7 @@ Rules:
 
 - **One concern per diagram.** If the request mixes structure ("the services"), runtime behavior ("how a request flows"), and data ("the tables"), make one diagram for each. Never merge them into one overloaded picture.
 - **Engines.** Primary: `plantuml`, `c4plantuml`, `graphviz`, `mermaid`. Secondary: `erd`. Use any other Kroki engine only when the user names it; then pass it with `--engine`.
-- **Some answers are text.** A directory layout, a short list, or a two-column mapping is clearer as a text tree or a table in Markdown. Then write that and render nothing.
+- **Some answers are text.** Ask whether the reader learns more from a picture than from a short paragraph. A directory layout, a short list, or a two-column mapping is clearer as a text tree or a table in Markdown. Then write that and render nothing.
 - When the choice is not obvious, read [references/artifact-selection.md](references/artifact-selection.md).
 
 ### 3. Choose the location
@@ -65,6 +65,7 @@ Copy the matching file from `SKILL_DIR/templates/` and replace its content. The 
 - **Collapse repeated infrastructure.** Logging, metrics, auth middleware, config, and "everything talks to the database" edges become one node with a note, or are left out.
 - **Label edges with verbs** ("publishes", "reads"). Keep labels under about four words; move detail into a note or the text around the diagram.
 - **Name things as the code names them**, so a reader can search for them.
+- **Accent one or two nodes at most:** the subject or the entry point. When everything is accented, nothing is.
 
 Engine-specific syntax, layout levers, and the style blocks are in [references/plantuml.md](references/plantuml.md), [references/c4.md](references/c4.md), [references/graphviz.md](references/graphviz.md), [references/mermaid.md](references/mermaid.md), and [references/erd.md](references/erd.md). The reasoning behind the limits and the fixes for each layout warning are in [references/readability.md](references/readability.md).
 
@@ -88,7 +89,7 @@ python3 SKILL_DIR/scripts/render.py docs/diagrams/checkout-request-flow/checkout
 A render that succeeded is not yet a good diagram. Do all of this before you report:
 
 1. **Open the PNG** (`<name>.png`) with your image-reading tool and look at it. Do not judge the layout from the source.
-2. **Check the picture:** Can every label be read? Do edges cross where a different order or direction would avoid it? Are edge labels sitting on top of each other? Is there one clear reading direction? Is something huge next to something tiny? Is the diagram mostly empty space?
+2. **Look for these defects in the picture:** a label that is cut off, too small, or on top of something; edges that cross where another order or direction would avoid it; an edge that runs through a node it does not belong to; an edge label far from its edge; no clear reading direction; something huge next to something tiny; a crowded corner next to an empty half. Name the worst defect you see and fix it. If you see none, say for each item what in the picture rules it out; "looks fine" is not a check.
 3. **Act on every `layout warning` line** from the tool. [references/readability.md](references/readability.md) lists the fix for each one.
 4. **Re-read the request** and your "must appear" list from step 1. Confirm that every named component, constraint, and grouping is in the diagram with the name the user used. Add what is missing; if you left something out on purpose, you must say so in the report.
 5. Fix the source and render again. Repeat until the picture is clean. Two or three rounds are normal.
@@ -108,13 +109,15 @@ End with a short report in this shape:
 - **Artifact:** the type you chose and, in one sentence, why it answers the request. One entry per diagram if you made several.
 - **Files:** the source, SVG, PNG, the viewer if any, and the gallery page (the path on the `gallery:` line), as repository paths.
 - **Link:** the `link:` line the tool printed (a `https://kroki.io/...` URL that opens in any browser).
-- **Sources:** the files and documents that informed the diagram, and anything you inferred instead of read.
-- **Left out:** anything the user named that is not in the diagram, and why. Write "nothing" if nothing.
+- **Sources:** the files and documents that informed the diagram, and anything you inferred instead of read. For a diagram of code, add the edge evidence: the commit and one `file:line` per edge, in the form shown in [references/evidence.md](references/evidence.md).
+- **Left out:** anything the user named that is not in the diagram, and why; in an overview of a repository also the top-level source folders it does not show. Write "nothing" if nothing.
 - **Source:** the diagram source in a fenced code block.
 
 ## Updating an existing diagram
 
 Edit the existing source file in place and render it again with the same command. Title and summary are kept when you do not pass them. Do not create a second folder for a new version of the same diagram.
+
+When the user asks whether a diagram is still correct, or before you extend an old diagram, audit it first: give each edge the verdict confirmed, wrong, or unconfirmed, as described in [references/evidence.md](references/evidence.md). If the user asked only for a check, report the verdicts and change nothing.
 
 ## Gallery
 

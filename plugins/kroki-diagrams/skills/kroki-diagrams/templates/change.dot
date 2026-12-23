@@ -12,10 +12,10 @@ digraph change {
   worker [label="Fulfilment worker"];
   db [label="Orders DB", shape=cylinder, style=filled];
 
-  storefront -> api [label="places order"];
-  api -> queue [label="added: publishes", color="#059669", penwidth=2];
-  queue -> worker [label="added: delivers", color="#059669", penwidth=2];
-  api -> dispatcher [label="removed: calls", color="#DC2626", style=dashed];
-  dispatcher -> worker [label="removed: calls", color="#DC2626", style=dashed];
-  worker -> db [label="writes"];
+  storefront -> api [label="  places order"];
+  api -> queue [label="  added: publishes", color="#059669", penwidth=2];
+  queue -> worker [label="  added: delivers", color="#059669", penwidth=2];
+  api -> dispatcher [label="  removed: calls", color="#DC2626", style=dashed];
+  dispatcher -> worker [label="  removed: calls", color="#DC2626", style=dashed];
+  worker -> db [label="  writes"];
 }

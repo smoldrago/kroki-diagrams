@@ -19,5 +19,10 @@ Rel(web, api, "Calls", "JSON/HTTPS")
 Rel(api, db, "Reads and writes", "SQL")
 Rel(api, bus, "Publishes", "OrderPlaced")
 Rel(api, pay, "Charges", "HTTPS")
-SHOW_LEGEND()
+HIDE_STEREOTYPE()
+legend right
+  |<#08427B> <color:#FFFFFF>person</color> |
+  |<#438DD5> <color:#FFFFFF>container</color> |
+  |<#999999> <color:#FFFFFF>external system</color> |
+endlegend
 @enduml

@@ -1,0 +1,13 @@
+{
+  "title": "PR 013: edge crossings",
+  "engine": "mermaid",
+  "summary": "The render tool warns when many edges cross although the diagram is not too large.",
+  "link": "https://kroki.io/mermaid/svg/eNpVkc9v2jAUx-_8FU9G3IJWBqEQTZ2a0GyXXVbUHVAPL8lLsDA2sp2uGeV_n-3QQnNy3vfH-8gejY5ccpvAkdkt7YklwAo0xCJgtZI2xz0XnZ_-JPFClpcYwb3mKCIwKM3YkOa1d4f4EzqpEGSYb_QFj_xfKJ3MDq_edtB8j7rLlFDaz4f5Ir_PsyspVboifTFMp7NJHF8Z1vRqL_Ik_7qc3npZcEmX-Xx2O1ukfl6K1ljS6a7pF4bvWggLg5alq_hhwk6n02g0qIX6W25RW1inAwDz0mzYb5LOSxU8Pv34Vugvdygr4NZAo_GwZc8wHt9BqVppj2ytFOxRdiBVRSYKdqoadwSlAWHbFt_ZyTUHv0--dWTeoMTW0Ib9QS0BC9XakHT32yvs-VNEKpfQypgNy8IwrDhH0PZan_GnAOipjuyX0gTOI2HRcwTYDwxNjVbtoQdJ3n9DscM3B8FtqP1IeRK12zCBnYNO3LlfK9CYFdWAVeUuruZCJMOHLF_lcWSsVjtKhjfxcj5fRqV_veT8pO_Rnjvya6IzRF81-A-XXOAt",
+  "kind": "flowchart-v2",
+  "width": 456,
+  "height": 859,
+  "source": "013-edge-crossings.mmd",
+  "svg": "013-edge-crossings.svg",
+  "png": "013-edge-crossings.png",
+  "viewer": "013-edge-crossings.html"
+}

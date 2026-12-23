@@ -1,0 +1,10 @@
+%%{init: {"theme": "base", "fontFamily": "Helvetica, Arial, sans-serif", "themeVariables": {"fontSize": "14px", "primaryColor": "#F8FAFC", "primaryBorderColor": "#334155", "primaryTextColor": "#1F2937", "lineColor": "#64748B", "clusterBkg": "#FFFFFF", "clusterBorder": "#CBD5E1"}}}%%
+flowchart TB
+  svg["Rendered SVG<br/>and its graph"] --> count{"Too many nodes,<br/>edges, or a hub?"}
+  count -->|yes| cause["Warn about<br/>the cause"]
+  count -->|no| cross["Count edges<br/>that cross"]
+  cross --> many{"More than 8?"}
+  many -->|yes| regroup["Warn: regroup<br/>or split"]
+  many -->|no| ok["layout: ok"]
+  classDef added fill:#ECFDF5,stroke:#059669,color:#1F2937
+  class cross,many,regroup added

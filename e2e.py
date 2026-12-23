@@ -37,6 +37,12 @@ CROWD = ("@startuml\n" + "".join(f"participant P{n}\n" for n in range(10))
 STEREO = ("@startuml\ncomponent \"Hub\" <<svc>> as H\n"
           + "".join(f"component C{n}\nH --> C{n}\n" for n in range(8)) + "@enduml\n")
 TABLES = "".join(f"[E{n}]\n*id\n" for n in range(13)) + "".join(f"E{n} 1--* E{n + 1}\n" for n in range(12))
+FLOW = [(n, n + 1) for n in range(14)] + [(n, n + 4) for n in range(0, 11, 3)]
+STRIPES = [range(group, 15, 3) for group in range(3)]
+FLAT_DOT = " ".join(f"n{a} -> n{b};" for a, b in FLOW)
+STRIPED_DOT = " ".join(f"subgraph cluster_{group[0]} {{ {' '.join(f'n{n};' for n in group)} }}" for group in STRIPES)
+STRIPED_PUML = "".join(f"package G{group[0]} {{\n" + "".join(f"component n{n}\n" for n in group) + "}\n"
+                       for group in STRIPES) + "".join(f"n{a} --> n{b}\n" for a, b in FLOW)
 DENSITY = {
     "hub.dot": (HUB, ["'hub' has 9 edges (limit 7)"], ["edges between", "nodes (limit"]),
     "web.dot": (WEB, ["16 edges between 8 nodes (2.0 per node, limit 1.5)"], ["has", "nodes (limit"]),
@@ -45,6 +51,9 @@ DENSITY = {
     "long.puml": (LONG_SEQUENCE, ["90 messages (limit 30)"], ["participants (limit", "nodes (limit", "px tall"]),
     "stereo.puml": (STEREO, ["'Hub' has 8 edges (limit 7)"], ["«"]),
     "tables.erd": (TABLES, ["13 nodes (limit 12)"], ["has", "edges between"]),
+    "tangle.dot": (f"digraph {{ {STRIPED_DOT} {FLAT_DOT} }}", ["edge crossings (limit 8)"], ["has", "nodes (limit"]),
+    "stripes.puml": (f"@startuml\n{STRIPED_PUML}@enduml\n", ["edge crossings (limit 8)"], ["has", "nodes (limit"]),
+    "flat.dot": (f"digraph {{ {FLAT_DOT} }}", [], ["edge crossings", "has", "nodes (limit"]),
 }
 COUNTS = {
     "noted.puml": ("@startuml\ncomponent X\ncomponent Y\nX --> Y\n"

@@ -835,7 +835,9 @@ HARNESSES = {
     "### Claude Code": ["claude plugin marketplace add", f"claude plugin install {INSTALL}"],
     "### omp": ["omp plugin marketplace add", f"omp plugin install {INSTALL}"],
     "### pi": ["~/.pi/agent/skills/kroki-diagrams", "pi --skill"],
-    "### Antigravity CLI (`agy`)": ["agy plugin validate", "~/.agents/plugins/kroki-diagrams"],
+    "### Antigravity CLI (`agy`)": [
+        "agy plugin validate", "agy plugin install", "~/.gemini/config/plugins/kroki-diagrams",
+    ],
 }
 
 

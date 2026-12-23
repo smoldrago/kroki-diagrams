@@ -65,16 +65,15 @@ Pull updates anytime with `git -C ~/.local/share/kroki-diagrams pull`. Want to t
 
 ### Antigravity CLI (`agy`)
 
-Clone the repo, validate the plugin manifest, and link it into `~/.agents/plugins/`:
+Clone the repo, validate the plugin manifest, and install it:
 
 ```bash
 git clone https://github.com/smoldrago/kroki-diagrams.git ~/.local/share/kroki-diagrams
 agy plugin validate ~/.local/share/kroki-diagrams/plugins/kroki-diagrams
-mkdir -p ~/.agents/plugins
-ln -s ~/.local/share/kroki-diagrams/plugins/kroki-diagrams ~/.agents/plugins/kroki-diagrams
+agy plugin install ~/.local/share/kroki-diagrams/plugins/kroki-diagrams
 ```
 
-For a single project, link or copy into `<project>/.agents/plugins/kroki-diagrams` instead (copy with `cp -R` if your version of `agy` doesn't follow symlinks). Toggle it anytime with `agy plugin enable kroki-diagrams` and `agy plugin disable kroki-diagrams`.
+This installs the plugin globally into `~/.gemini/config/plugins/kroki-diagrams` (you can also symlink `plugins/kroki-diagrams` there directly if you want `git pull` to update it in place). For a single project, link or copy into `<project>/.agents/plugins/kroki-diagrams` instead. Verify with `agy plugin list`, and toggle it anytime with `agy plugin enable kroki-diagrams` and `agy plugin disable kroki-diagrams`.
 
 ### Shared install (pi, omp, and Antigravity)
 
@@ -141,17 +140,17 @@ Node highlighting has full support on PlantUML (including sequence diagrams), C4
 
 ### Re-rendering manually (optional)
 
-Your agent runs the bundled scripts for you, so you rarely need to touch them. If you edit a source file by hand and want to re-render without spinning up an agent, run:
+Your agent runs the bundled scripts for you, so you rarely need to touch them. If you edit a source file by hand and want to re-render without spinning up an agent, call `render.py` from wherever the skill is installed (for example `~/.agents/skills/kroki-diagrams` or your clone's `plugins/kroki-diagrams/skills/kroki-diagrams`):
 
 ```bash
-python3 plugins/kroki-diagrams/skills/kroki-diagrams/scripts/render.py docs/diagrams/checkout-request-flow/checkout-request-flow.puml
+python3 <skill-dir>/scripts/render.py docs/diagrams/checkout-request-flow/checkout-request-flow.puml
 ```
 
-Useful flags if you need them: `--title`, `--summary`, `--engine` (inferred from the file extension by default), `--viewer` (force a viewer on non-graph diagrams like Gantt charts), `--no-viewer`, and `--no-gallery`. Run with `--help` for all options, or run `plugins/kroki-diagrams/skills/kroki-diagrams/scripts/gallery.py docs/diagrams` to rebuild a gallery after deleting or moving diagram folders.
+Useful flags if you need them: `--title`, `--summary`, `--engine` (inferred from the file extension by default), `--viewer` (force a viewer on non-graph diagrams like Gantt charts), `--no-viewer`, and `--no-gallery`. Run with `--help` for all options, or run `python3 <skill-dir>/scripts/gallery.py docs/diagrams` to rebuild a gallery after deleting or moving diagram folders.
 
 ## Local Kroki server
 
-By default, diagram source text is sent to `https://kroki.io` for rendering. If you're working on private code, or generating lots of diagrams and want faster turnaround, run Kroki locally with Docker (~6 GB disk space):
+By default, diagram source text is sent to `https://kroki.io` for rendering. If you're working on private code, or generating lots of diagrams and want faster turnaround, run Kroki locally with Docker (~6 GB disk space). From a clone of this repository (where `compose.yaml` lives):
 
 ```bash
 docker compose up -d

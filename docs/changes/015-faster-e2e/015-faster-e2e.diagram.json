@@ -1,0 +1,13 @@
+{
+  "title": "PR 015: faster e2e script",
+  "engine": "mermaid",
+  "summary": "The e2e script runs four checks at a time and stops at once when a tool is missing.",
+  "link": "https://kroki.io/mermaid/svg/eNpdUl1v2jAUfedXXBkhbVLYlkJoiaZOBRpN2sOktdpL1Afj3DQWxo5sU8iA_z5fQwVbXhyfe865Xx4M9lJLn8Oe-QbXyHJgS-6QJcBqo33B11J1hH5H9YZeCp7Ag5VcJeC4dkOHVtbEjvLfPISWCh0jRzJ4kn-iaTpud0RrrVxz282NMpbwfnFXPBTzq9DM2ArthTAajdMsuyI8485fwmlxMx3dUlhJjRd8Mr4d380IF2rjPNrZ6vWUMH7XgZgwxuazRfaYsuPxOBj0amW2ouHWw_OsB-B8-P1Qtp1vjB4B3uCntnv5CMPhPXhjlNszbSoEritYWrMNk_m6tJ_va7PR1Td2DBaRRoKDNodgaNqS_dQIa3SOv2IS-biTHlL28g-_Q3eANlxLVpiNBdGgWLnI5x44eBl2RxLixJJqo0JXwX-robVGhBRUWpQ4YbkXzZkDyEUTxec7yVfWrGTJftABoZW3MKH_KBbdRvmS_YqnA6khPIKYIE4UTE0A1FKdahOKO7fAGnhVYUW4yvuP82JRZInzIRPm_S_ZdDKZJoL2mJ-X-y49zSOhuSXUZ3IuJtr1_gKaGeVo",
+  "kind": "flowchart-v2",
+  "width": 456,
+  "height": 693,
+  "source": "015-faster-e2e.mmd",
+  "svg": "015-faster-e2e.svg",
+  "png": "015-faster-e2e.png",
+  "viewer": "015-faster-e2e.html"
+}

@@ -194,7 +194,7 @@ docker compose up -d
 KROKI_URL=http://localhost:8010 python3 e2e.py
 ```
 
-The e2e script takes about one minute with the local server and about six minutes against `https://kroki.io`.
+The e2e script runs four checks at a time and takes about half a minute with the local server. Against `https://kroki.io` it takes several minutes.
 
 `tools/lint.py` needs `ruff` and `eslint` on the `PATH`. `e2e.py` needs a reachable Kroki server (`KROKI_URL`, default `https://kroki.io`), `node` 22 or newer and `chromium` (or another Chromium-based browser in `CHROME_BIN`) to drive the generated pages, and the `claude` CLI to validate and install the plugin (in a throwaway configuration directory).
 

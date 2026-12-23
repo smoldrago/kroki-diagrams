@@ -580,6 +580,17 @@ SHAPES = {
     "heads.dot": ("digraph { a -> b [label=x, arrowhead=odot]; b -> c [dir=both]; c -> d [dir=back]; "
                   "d -> a [arrowhead=none]; kd [id=\"kd-data\"]; stage [id=\"kd-stage\"] }",
                   "full support: 6 nodes, 4 edges", "#a", "a → sends to (1) b — linked with (1) d"),
+    "lines.dot": ("digraph { a [label=\"reader.py,\\nwriter.py\"]; b [label=\"server.py\\nMCP tools\"]; a -> b }",
+                  "full support: 2 nodes, 1 edges", "#server.py", "server.py ← receives from (1) reader.py, writer.py"),
+    "wrapped.puml": ("@startuml\n!include <C4/C4_Container>\nContainer(a, \"Customer notification orchestration "
+                     "service\", \"Go\", \"Sends mail\")\nContainerDb(b, \"Outbox\", \"PostgreSQL\", \"Mail queue\")\n"
+                     "Rel(a, b, \"Reads\")\n@enduml\n", "full support: 2 nodes, 1 edges", "#Outbox",
+                     "Outbox ← receives from (1) Customer notification orchestration service"),
+    "members.puml": ("@startuml\nskinparam classFontStyle bold\nskinparam classAttributeFontStyle bold\n"
+                     "class Order {\nid: int\ntotal: int\n}\nclass Cart\nCart --> Order\n@enduml\n",
+                     "full support: 2 nodes, 1 edges", "#Cart", "Cart → sends to (1) Order"),
+    "record.dot": ("digraph { r [shape=record, label=\"{Name,|field a|field b}\"]; r -> x }",
+                   "full support: 2 nodes, 1 edges", "#x", "x ← receives from (1) Name,"),
 }
 
 

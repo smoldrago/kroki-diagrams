@@ -1,0 +1,19 @@
+digraph legend_and_names {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", fontsize=13, fontcolor="#334155",
+         label="PR 014: C4 legend and node names", labelloc=t, nodesep=0.45, ranksep=0.6, pad=0.3];
+  node [shape=box, style="rounded,filled", fillcolor="#F8FAFC", color="#94A3B8", penwidth=1.2,
+        fontname="Helvetica", fontsize=12, fontcolor="#1F2937", margin="0.18,0.10"];
+  edge [color="#94A3B8", fontname="Helvetica", fontsize=10, fontcolor="#334155", arrowsize=0.7];
+
+  template [label="c4-container.puml\nchanged: own legend rows", fillcolor="#FEF3C7", color="#B45309", penwidth=2];
+  macro [label="SHOW_LEGEND()\nremoved", fillcolor="#FEF2F2", color="#DC2626", style="rounded,filled,dashed"];
+  picture [label="C4 picture"];
+  names [label="model.label\nchanged: reads wrapped names", fillcolor="#FEF3C7", color="#B45309", penwidth=2];
+  viewer [label="Node list in the viewer"];
+
+  template -> macro [label="  removed: calls", color="#DC2626", style=dashed];
+  macro -> picture [label="  removed: empty squares", color="#DC2626", style=dashed];
+  template -> picture [label="  added: only the types in use", color="#059669", penwidth=2];
+  picture -> names [label="  read by"];
+  names -> viewer [label="  whole name"];
+}

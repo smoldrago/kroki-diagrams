@@ -1,0 +1,13 @@
+{
+  "title": "PR 014: C4 legend and node names",
+  "engine": "graphviz",
+  "summary": "The C4 legend loses its empty squares, and the viewer lists wrapped node names in full.",
+  "link": "https://kroki.io/graphviz/svg/eNqdVNtu00AQfe9XjMwLSK7lW67ISG0a04eqIEDioUXVxju1V6zXZr2JCYh_Z3xJ6iatioiUyDsze86ZM-NwkWpWZiAxRcXvGH0Vy7GC3ycAXepGM_WdCx19ObdhlSaFLHRk1ZkwaNlwXyjT3IisS5QbNCJhfbQSvzDygu7Q33oVBKE3Glk2ofcfyVYoI-vjJ3C9cA6LsNcCpAVUwRFaQQTaVsoiiYzdJiosI9cJRzY0CrvT2IaScXoIvr0ljvb-TZWxEqNV8dOGymwladXFWnHk9r2QEnkjmB52GuNpfBYvKLgLzMKz4HxKgRJVLbjJIs_xH1p4yQL_sQVe7M-CCVXkTKdCRZbreFObflyr1Yw8Jc1H3C-xuE8bDUzrom5LXGdCBMRgMC8lM8TSm5-EpwndZUKhdsp1Lm9VkjGVIp9DUavdRBqgQ6-WcbCYDLw6D0eBOxt65bdd5SzRxZ7w8-WHr3dXy_fL64vXb26VxrzYHM9hGfuxP8C-WPhjf2w9M0WbsyojkJauFIlZ64cOaa36UJfvlnyXzWlNpNMeBp1rZLyCml6CEvl-C_-r-43AGvWe77pZSykqA0KBybDPWwfjOX13YBtA79QcEiZl9bw3nRcD5wnr0JMBGjGaLVQ_1kzjv6EORR4DM87b3VFy2_ZntiXZTc2uKxzAu6PZePyEXTtAwn48KGiHAqvtcIpUdeAvQJ0VsvvnaCr_nPwF8sqOIA==",
+  "kind": "diagram",
+  "width": 513,
+  "height": 660,
+  "source": "014-legend-and-node-names.dot",
+  "svg": "014-legend-and-node-names.svg",
+  "png": "014-legend-and-node-names.png",
+  "viewer": "014-legend-and-node-names.html"
+}

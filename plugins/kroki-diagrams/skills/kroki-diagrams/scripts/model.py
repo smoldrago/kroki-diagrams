@@ -3,7 +3,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from collections import Counter
-from itertools import combinations
+from itertools import combinations, groupby
 
 TALL_KINDS = {"sequence"}
 WIDE_KINDS = {"gantt", "timeline", "timing", "chronology", "journey", "gitgraph"}
@@ -17,6 +17,7 @@ MAX_PARTICIPANTS, MAX_MESSAGES = 8, 30
 MAX_CROSSINGS, CURVE_STEPS = 9, 12
 CURVE = re.compile(r"M[^A-Za-z]+(?:C[^A-Za-z]+)+")
 NODE_LIMITS = {"er": 12}
+BOLD, LINE_SPACING = {"bold", "700"}, 1.3
 NOTE = re.compile(r"GMN\d+")
 
 
@@ -149,9 +150,27 @@ def numbers(text):
 def label(element, fallback):
     texts = [node for node in element.iter() if local(node) == "text" and not words(node).startswith("«")]
     chosen = [node for node in element.iter() if "nodeLabel" in classes(node)][:1]
-    chosen = chosen or [node for node in texts if node.get("y") == texts[0].get("y")]
+    chosen = chosen or name_lines(texts)
     chosen = chosen or [node for node in element if local(node) != "title"]
     return " ".join(" ".join(text for node in chosen for text in node.itertext()).split()) or fallback
+
+
+def name_lines(texts):
+    lines = [list(line) for _, line in groupby(texts, key=lambda node: node.get("y"))]
+    name = lines[0] if lines else []
+    for line in lines[1:]:
+        if not continues(name[-1], line[0]):
+            break
+        name += line
+    return name
+
+
+def continues(last, following):
+    gap = sum(numbers(following.get("y"))) - sum(numbers(last.get("y")))
+    size = last.get("font-size")
+    near = size == following.get("font-size") and 0 < gap <= LINE_SPACING * sum(numbers(size))
+    bold = {last.get("font-weight"), following.get("font-weight")} <= BOLD
+    return near and (bold or words(last).endswith(","))
 
 
 def words(element):

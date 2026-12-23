@@ -9,8 +9,8 @@ skinparam ArrowFontColor #334155
 skinparam ArrowFontSize 12
 skinparam sequence {
   LifeLineBorderColor #94A3B8
-  ParticipantBackgroundColor #DBEAFE
-  ParticipantBorderColor #2563EB
+  ParticipantBackgroundColor #F8FAFC
+  ParticipantBorderColor #334155
   ParticipantFontColor #1F2937
   ActorBackgroundColor #F8FAFC
   ActorBorderColor #334155
@@ -36,7 +36,7 @@ title Checkout request flow
 
 actor Customer as customer
 participant "Web App" as web
-participant "Order API" as api
+participant "Order API" as api #DBEAFE
 database "Orders DB" as db
 queue "Event Bus" as bus
 

@@ -75,7 +75,7 @@ All templates use one palette, so diagrams from different engines look related:
 | Role | Fill | Border / line | Use for |
 |---|---|---|---|
 | Default node | `#F8FAFC` | `#334155` | ordinary components |
-| Accent | `#DBEAFE` | `#2563EB` | the entry point or the subject of the diagram |
+| Accent | `#DBEAFE` | `#2563EB` | the entry point or the subject of the diagram; one or two nodes at most |
 | Data store | `#ECFDF5` | `#059669` | databases, buckets, caches |
 | Async / attention | `#FEF3C7` | `#F59E0B` | queues, topics, notes, warnings |
 | External / muted | `#F1F5F9` | `#94A3B8` | things outside the system |

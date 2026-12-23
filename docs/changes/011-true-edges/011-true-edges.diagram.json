@@ -1,0 +1,13 @@
+{
+  "title": "PR 011: true edges",
+  "engine": "mermaid",
+  "summary": "Every edge in a diagram of code needs a line that proves it, for new diagrams and for audits.",
+  "link": "https://kroki.io/mermaid/svg/eNpNUktvGjEQvvMrRkZIrbSopTwSVlWiAFm1Uk9t1AvKwaxniYXX3o5NEgL89469INiDV_7me4zH7vX22uqQw16EF6xR5CBW0qPIQFTOhkLW2uwi-gPNKwZdygweSEuTgZfW9z2SriI7yf9KLq0MehEdo8Ef_ZFMB6PmPdIa0rWk3dwZRxHvFrfFQzG_Ks0cKaQLYTgcDcbjK8ITvodLeVB8mw5vYtloixd8MroZ3c4iXpqtD0izzboNTN91IQWm2ny2GD8OxPF47PU6lXFv5YukAE-zDgDhvy368Gm50HJNsgZXQekUPn-Gfv-Oy1ItxW9eoSJXA8_j-4q-3DXk1LYM2llAG2gHjdM2iGd2lFul2e-nZ7L2oFrfpPJBG8P2RFiG-1OE0T4sxS9eQQcPqNboE_scCN5tqcRkHvtJKm7AVXuWWTy3fG7sFX2SRad7cWRVjLioGEj_iBx26A-wQWyWYkHyDRyxl6001dxNirxwrTuAIhepDqwLvGGFDllKtrJG3oC2KZ2wcdQ6RPvTNCMW5xn_OSfVNSukVe2BtcE83jc0SKn9JI-RV3JGSiO9X2AFUinkm-Gp5t3HebEoxpkP5DaYd7-Op5PJNCvj08lP7-ksbc-UtX6tSec_ogsIPg==",
+  "kind": "flowchart-v2",
+  "width": 404,
+  "height": 756,
+  "source": "011-true-edges.mmd",
+  "svg": "011-true-edges.svg",
+  "png": "011-true-edges.png",
+  "viewer": "011-true-edges.html"
+}

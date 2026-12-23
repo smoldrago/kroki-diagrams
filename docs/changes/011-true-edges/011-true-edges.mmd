@@ -1,0 +1,12 @@
+%%{init: {"theme": "base", "fontFamily": "Helvetica, Arial, sans-serif", "themeVariables": {"fontSize": "14px", "primaryColor": "#F8FAFC", "primaryBorderColor": "#334155", "primaryTextColor": "#1F2937", "lineColor": "#64748B", "clusterBkg": "#FFFFFF", "clusterBorder": "#CBD5E1"}}}%%
+flowchart TB
+  request([Diagram of code]) --> read["Read from the<br/>production entry point"]
+  audit([Is this diagram<br/>still correct?]) --> list["List its edges<br/>from the source"]
+  read --> proof{"Line of code<br/>proves the edge?"}
+  list --> proof
+  proof -->|yes| keep["Draw or confirm it"]
+  proof -->|no| drop["Do not draw it,<br/>name it in the report"]
+  keep --> report["Report: commit and<br/>file:line per edge"]
+  drop --> report
+  classDef added fill:#ECFDF5,stroke:#059669,color:#1F2937
+  class proof,report added

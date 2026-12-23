@@ -1,0 +1,8 @@
+%%{init: {"theme": "base", "fontFamily": "Helvetica, Arial, sans-serif", "themeVariables": {"fontSize": "14px", "primaryColor": "#F8FAFC", "primaryBorderColor": "#334155", "primaryTextColor": "#1F2937", "lineColor": "#64748B", "clusterBkg": "#FFFFFF", "clusterBorder": "#CBD5E1"}}}%%
+flowchart TB
+  check["Check every edge<br/>against the code"] --> asked{"What did the<br/>user ask for?"}
+  asked -->|a diagram| notes["Evidence stays in<br/>the agent's notes"]
+  asked -->|is it still correct?| table["Table: edge,<br/>verdict, evidence"]
+  notes --> report["Short report: links,<br/>inferred, left out"]
+  classDef changed fill:#ECFDF5,stroke:#059669,color:#1F2937
+  class notes,report changed

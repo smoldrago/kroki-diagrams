@@ -1,0 +1,10 @@
+%%{init: {"theme": "base", "fontFamily": "Helvetica, Arial, sans-serif", "themeVariables": {"fontSize": "14px", "primaryColor": "#F8FAFC", "primaryBorderColor": "#334155", "primaryTextColor": "#1F2937", "lineColor": "#64748B", "clusterBkg": "#FFFFFF", "clusterBorder": "#CBD5E1"}}}%%
+flowchart TB
+  start([python3 e2e.py]) --> tools{"node and browser<br/>found?"}
+  tools -->|no| stop["One message,<br/>exit 1"]
+  tools -->|yes| pool["Four checks<br/>at a time"]
+  pool --> folder["Own process and<br/>scratch folder each"]
+  folder --> kroki["Kroki server"]
+  folder --> result["Results in the<br/>order of the file"]
+  classDef added fill:#ECFDF5,stroke:#059669,color:#1F2937
+  class tools,stop,pool,folder added

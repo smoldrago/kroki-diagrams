@@ -27,7 +27,7 @@ Accent a node with `fillcolor="#DBEAFE", color="#2563EB"`; mark an external one 
 3. **Declaration order**: nodes declared first are placed first on their rank. Declare in reading order.
 4. **`{ rank=same; a; b; }`**: forces nodes onto one rank. Use for a row of peers.
 5. **`constraint=false`** on an edge: draws the edge without letting it influence ranks. Use for the few back-edges and cross-links that distort the layout.
-6. **`ranksep` / `nodesep`**: more space between ranks when edge labels collide, less when the graph is sparse.
+6. **`ranksep` / `nodesep`**: more space between ranks when edge labels collide, less when the graph is sparse. When labels touch their vertical edges in a `TB` graph, start each edge label with two spaces.
 7. **`concentrate=true`** in `graph [...]`: merges parallel edges that share an end. Helps fan-in on shared modules.
 8. **`weight=N`** on an edge: higher weight makes the edge shorter and straighter. Use on the main path.
 9. **`splines=ortho`**: right-angled edges for layered architecture pictures. Edge labels are placed poorly with it; use `xlabel` or no labels.
@@ -60,6 +60,25 @@ digraph layers {
   billing -> orders [color="#DC2626", constraint=false, label="cycle", fontcolor="#DC2626", fontsize=10];
 }
 ```
+
+## Before/after graphs
+
+Use when the question is what a change adds, removes, or alters in the structure. Start from `templates/change.dot`. Draw **one** graph that holds both states, not two graphs side by side: the engine places the nodes of two graphs differently, and the reader then has to search for the difference.
+
+| State | Node | Edge | Text |
+|---|---|---|---|
+| Unchanged | `color="#94A3B8"` | `color="#94A3B8"` | the name only |
+| Added | `fillcolor="#ECFDF5", color="#059669", penwidth=2` | `color="#059669", penwidth=2` | second line `added`; edge label `added: verb` |
+| Removed | `fillcolor="#FEF2F2", color="#DC2626", style="rounded,filled,dashed"` | `color="#DC2626", style=dashed` | second line `removed`; edge label `removed: verb` |
+| Changed | `fillcolor="#FEF3C7", color="#B45309", penwidth=2` | an edge with a new target is one removed and one added edge | second line `changed: what` |
+
+- Here color means state, not role, and the limit of one or two accented nodes does not apply. Always write the state in the label too: some readers cannot tell the colors apart.
+- Show the changed parts and the unchanged neighbors they touch. Leave out the rest of the system.
+- Read both states: the two revisions of the code, or the code and the plan. For a planned change, write "planned" in the title. [evidence.md](evidence.md) says how to prove each state.
+- A node is **changed** when its role or its connections change. A file that was only rewritten inside is unchanged here. When two nodes were connected before and get a second kind of connection, draw the new one as an added edge next to the old one.
+- The limit of 7 edges per node counts removed and added edges together. When neither state alone is over the limit, merge unchanged neighbors to get below it; never drop a changed edge.
+- List the changes in the report under "Artifact" with one line each: the state, the name, and the actual difference.
+- When only attributes change (versions, sizes, settings) and no node or edge does, use a table. When the question is when each step happens, use a Gantt chart.
 
 ## Syntax reminders
 

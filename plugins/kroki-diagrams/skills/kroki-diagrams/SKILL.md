@@ -34,6 +34,7 @@ Decide what question the reader wants answered. The question picks the artifact;
 | What are the systems and containers, and who uses them? | C4 context or container view | `c4plantuml` | `templates/c4-container.puml` |
 | What parts does this service have and how are they wired? | Component diagram | `plantuml` | `templates/components.puml` |
 | What depends on what? (modules, packages, services, build targets) | Dependency graph | `graphviz` | `templates/dependency-graph.dot` |
+| What does a change, migration, or refactoring add, remove, or alter? | Before/after graph | `graphviz` | `templates/change.dot` |
 | What are the steps and decisions of a process? | Flowchart | `mermaid` | `templates/flow.mmd` |
 | What states exist and what moves between them? | State diagram | `plantuml` | [references/plantuml.md](references/plantuml.md) |
 | What tables or entities exist and how do they relate? | ER diagram | `erd`, or `mermaid` `erDiagram` when crow's-foot detail matters | `templates/data-model.erd` |

@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="kroki-diagrams viewer">
+<title>PR 012: before/after diagrams</title>
+<style>[hidden] {
+  display: none !important;
+}
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --ink: #1f2937;
+  --muted: #64748b;
+  --line: #d9e0e8;
+  --accent: #2563eb;
+  --accent-ink: #ffffff;
+  --soft: #e8effc;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.06);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0e131a;
+  --panel: #161d27;
+  --ink: #e6eaf0;
+  --muted: #94a3b8;
+  --line: #283341;
+  --accent: #6ea8fe;
+  --accent-ink: #0e131a;
+  --soft: #1c2a40;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.paper {
+  background: #ffffff;
+}
+[data-theme="dark"] .paper {
+  background: #141414;
+}
+[data-theme="dark"] .diagram {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+button,
+input,
+.button {
+  font: inherit;
+  color: inherit;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+button:hover,
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+input[type="search"] {
+  height: 32px;
+  width: 100%;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.bar h1 {
+  min-width: 6ch;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.spacer {
+  flex: 1;
+}
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.muted {
+  color: var(--muted);
+}
+#kd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 8px;
+  max-width: 90vw;
+  overflow-wrap: anywhere;
+  background: var(--ink);
+  color: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+#kd-toast.show {
+  opacity: 1;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#kd-zoom {
+  min-width: 44px;
+  text-align: center;
+}
+#kd-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+#kd-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 260px;
+  padding: 12px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+#kd-nodes {
+  flex: 1;
+  min-height: 80px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+#kd-nodes button,
+#kd-detail button {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+  white-space: normal;
+}
+#kd-nodes button[aria-pressed="true"],
+#kd-detail button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+#kd-detail {
+  max-height: 45%;
+  padding-top: 10px;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+#kd-detail h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+#kd-detail h3 {
+  margin: 8px 0 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#kd-detail .out {
+  color: #ea580c;
+}
+#kd-detail .in {
+  color: #0891b2;
+}
+#kd-detail .link {
+  color: #7c3aed;
+}
+#kd-stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: grab;
+  outline-offset: -2px;
+  touch-action: none;
+  user-select: none;
+}
+#kd-stage.dragging {
+  cursor: grabbing;
+}
+#kd-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+#kd-canvas svg {
+  display: block;
+  max-width: none;
+  line-height: normal;
+}
+#kd-canvas svg * {
+  box-sizing: content-box;
+}
+#kd-canvas foreignObject {
+  overflow: visible;
+}
+#kd-minimap {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: crosshair;
+  z-index: 2;
+}
+[data-theme="dark"] #kd-minimap {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+#kd-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#kd-window {
+  position: absolute;
+  border: 2px solid #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  pointer-events: none;
+}
+#kd-keys {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 2;
+}
+[data-kd-node] {
+  cursor: pointer;
+}
+[data-kd-node] * {
+  pointer-events: all;
+}
+.kd-dim {
+  opacity: 0.14;
+}
+.kd-sel {
+  filter: drop-shadow(0 0 2px #2563eb) drop-shadow(0 0 7px #2563eb);
+}
+.kd-out {
+  --kd-edge: #ea580c;
+}
+.kd-in {
+  --kd-edge: #0891b2;
+}
+.kd-link {
+  --kd-edge: #7c3aed;
+}
+path.kd-on,
+.kd-on path,
+.kd-on line,
+.kd-on polyline {
+  stroke: var(--kd-edge) !important;
+  stroke-width: 2.6px !important;
+}
+.kd-on polygon:not([fill="none"]) {
+  stroke: var(--kd-edge) !important;
+  fill: var(--kd-edge) !important;
+}
+.kd-on text {
+  fill: var(--kd-edge) !important;
+  font-weight: bold;
+}
+.kd-flow {
+  stroke-dasharray: 9 6 !important;
+  animation: kd-flow 0.6s linear infinite;
+}
+.kd-rev {
+  animation-direction: reverse;
+}
+@keyframes kd-flow {
+  from {
+    stroke-dashoffset: 15;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kd-flow {
+    animation: none;
+  }
+}
+@media (max-width: 720px) {
+  #kd-layout {
+    flex-direction: column;
+  }
+  #kd-side {
+    width: auto;
+    max-height: 40%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #kd-nodes {
+    min-height: 40px;
+  }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>PR 012: before/after diagrams</h1>
+  <span class="tag" id="kd-engine"></span>
+  <span class="muted" id="kd-level"></span>
+  <span class="spacer"></span>
+  <button id="kd-out" title="Zoom out ( - )">−</button>
+  <span class="muted" id="kd-zoom"></span>
+  <button id="kd-in" title="Zoom in ( + )">+</button>
+  <button id="kd-fit" title="Fit to view ( 0 )">Fit</button>
+  <button id="kd-actual" title="Actual size ( 1 )">100%</button>
+  <button id="kd-copy" title="Copy the shareable Kroki link">Copy link</button>
+  <button id="kd-theme" title="Toggle dark and light theme"></button>
+</header>
+<div id="kd-toast" role="status"></div>
+<script type="application/json" id="kd-data">{"title": "PR 012: before/after diagrams", "engine": "graphviz", "link": "https://kroki.io/graphviz/svg/eNqdU1tv0zAUfu-vsMJryJKm6W0KaC2LQJsEAiQeWoTc-KSx5tjBdlc2xH_nJE5v66Qh8mDZn479Xc4J42tN65KsoFAaftDCgia_e4Q4eKGpvGNcp19nPlmtcyWUTr1tyS14PimUtJJWkHrvQdyD5TntUMMfIY1id-huvYrjQZQkno-vd5-gKxCp9-kzCaP-tBNx4UQwTlFDZfDFtkyoPLU-kYqBgToNg0Hik0aeOw19UlOGm_j7JRI0ZWRhSlpDulK_fGLsg0ChWm0kA-YXXAhgjVrc7ARm4-wqmyO4AyaDq3g2RqAGueXMlmkU9A_6X_LfP_UfZf1JPMKKiuo1l6kXBtHYxyX0Ws3A1qj5jPsllvD5lAnVWm3bkjAYIQEyaPi5AWPJogv-W0ktYQoMsSU3S1k102C5kiQvqVzDWyfM3GFI-0tfbj7c3gYVW0pXxKZEwhbpLC9obgmyPs31Oovno6NcZ4MkDifHufZbIgtVLaiFPdcOMBeOK2DKLiVl7Kx31_PsXZYccYTJZDh8hkNvBPrdEWgoQIPMkaGd-Hv-eGrNleNc4gQ1Qv7XGpIwnOoDb3MM6geXsNrYenPoy0cJ3Q9IJYqhXTuI4MZ6p618_ca159AnRM5ybBObNha0JYVW1T8EtX_taWKUGe-0XU1Ra-gQ8CnkzCPmjF72_vT-ApxybiE=", "width": 543, "height": 623, "level": "full", "nodes": [{"label": "What does this", "els": ["node1"]}, {"label": "SKILL.md", "els": ["node2"]}, {"label": "templates/change.dot", "els": ["node3"]}, {"label": "references/graphviz.md", "els": ["node4"]}, {"label": "render.py", "els": ["node5"]}, {"label": "One graph and", "els": ["node6"]}], "edges": [{"el": "edge1", "from": 0, "to": 1, "directed": true}, {"el": "edge2", "from": 1, "to": 2, "directed": true}, {"el": "edge3", "from": 1, "to": 3, "directed": true}, {"el": "edge4", "from": 2, "to": 4, "directed": true}, {"el": "edge5", "from": 3, "to": 4, "directed": true}, {"el": "edge6", "from": 4, "to": 5, "directed": true}]}</script>
+<div id="kd-layout">
+  <aside id="kd-side">
+    <input type="search" id="kd-search" placeholder="Search nodes ( / )" aria-label="Search nodes">
+    <ul id="kd-nodes"></ul>
+    <section id="kd-detail"></section>
+  </aside>
+  <main id="kd-stage" tabindex="0" aria-label="Diagram. Drag to pan, scroll to zoom, click a node to select it.">
+    <div id="kd-minimap" title="Minimap: click or drag to move"><img id="kd-map" alt=""><div id="kd-window"></div></div>
+    <div id="kd-keys" class="muted">drag: pan · wheel: zoom · + − 0 1 · arrows · click node · Esc: reset</div>
+    <div id="kd-canvas" class="diagram"><svg width="407pt" height="467pt"
+ viewBox="0.00 0.00 407.00 467.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 445.45)">
+<title>before_after</title>
+<polygon fill="white" stroke="none" points="-21.6,21.6 -21.6,-445.45 385.77,-445.45 385.77,21.6 -21.6,21.6"/>
+<text xml:space="preserve" text-anchor="middle" x="182.08" y="-407.5" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#334155">PR 012: before/after diagrams</text>
+
+<g id="node1" class="node">
+<title>request</title>
+<path fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" d="M234.42,-399.35C234.42,-399.35 120.75,-399.35 120.75,-399.35 114.75,-399.35 108.75,-393.35 108.75,-387.35 108.75,-387.35 108.75,-368.45 108.75,-368.45 108.75,-362.45 114.75,-356.45 120.75,-356.45 120.75,-356.45 234.42,-356.45 234.42,-356.45 240.42,-356.45 246.42,-362.45 246.42,-368.45 246.42,-368.45 246.42,-387.35 246.42,-387.35 246.42,-393.35 240.42,-399.35 234.42,-399.35"/>
+<text xml:space="preserve" text-anchor="middle" x="177.58" y="-380.75" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">What does this</text>
+<text xml:space="preserve" text-anchor="middle" x="177.58" y="-366.5" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">migration change?</text>
+</g>
+
+<g id="node2" class="node">
+<title>skill</title>
+<path fill="#fef3c7" stroke="#b45309" stroke-width="2" d="M256.92,-311.45C256.92,-311.45 98.25,-311.45 98.25,-311.45 92.25,-311.45 86.25,-305.45 86.25,-299.45 86.25,-299.45 86.25,-280.55 86.25,-280.55 86.25,-274.55 92.25,-268.55 98.25,-268.55 98.25,-268.55 256.92,-268.55 256.92,-268.55 262.92,-268.55 268.92,-274.55 268.92,-280.55 268.92,-280.55 268.92,-299.45 268.92,-299.45 268.92,-305.45 262.92,-311.45 256.92,-311.45"/>
+<text xml:space="preserve" text-anchor="middle" x="177.58" y="-292.85" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">SKILL.md</text>
+<text xml:space="preserve" text-anchor="middle" x="177.58" y="-278.6" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">changed: new artifact row</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>request&#45;&gt;skill</title>
+<path fill="none" stroke="#94a3b8" d="M177.58,-356.11C177.58,-345.4 177.58,-332.16 177.58,-320.42"/>
+<polygon fill="#94a3b8" stroke="#94a3b8" points="180.04,-320.71 177.59,-313.71 175.14,-320.71 180.04,-320.71"/>
+</g>
+
+<g id="node3" class="node">
+<title>template</title>
+<path fill="#ecfdf5" stroke="#059669" stroke-width="2" d="M145.17,-211.8C145.17,-211.8 12,-211.8 12,-211.8 6,-211.8 0,-205.8 0,-199.8 0,-199.8 0,-180.9 0,-180.9 0,-174.9 6,-168.9 12,-168.9 12,-168.9 145.17,-168.9 145.17,-168.9 151.17,-168.9 157.17,-174.9 157.17,-180.9 157.17,-180.9 157.17,-199.8 157.17,-199.8 157.17,-205.8 151.17,-211.8 145.17,-211.8"/>
+<text xml:space="preserve" text-anchor="middle" x="78.58" y="-193.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">templates/change.dot</text>
+<text xml:space="preserve" text-anchor="middle" x="78.58" y="-178.95" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">added</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>skill&#45;&gt;template</title>
+<path fill="none" stroke="#059669" stroke-width="2" d="M154.67,-267.56C147.62,-260.88 139.86,-253.45 132.83,-246.55 124.07,-237.94 114.65,-228.44 106.16,-219.79"/>
+<polygon fill="#059669" stroke="#059669" stroke-width="2" points="108.04,-218.21 101.4,-214.92 104.54,-221.64 108.04,-218.21"/>
+<text xml:space="preserve" text-anchor="middle" x="175.21" y="-237.05" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#334155">added: start from</text>
+</g>
+
+<g id="node4" class="node">
+<title>rules</title>
+<path fill="#fef3c7" stroke="#b45309" stroke-width="2" d="M352.17,-211.8C352.17,-211.8 201,-211.8 201,-211.8 195,-211.8 189,-205.8 189,-199.8 189,-199.8 189,-180.9 189,-180.9 189,-174.9 195,-168.9 201,-168.9 201,-168.9 352.17,-168.9 352.17,-168.9 358.17,-168.9 364.17,-174.9 364.17,-180.9 364.17,-180.9 364.17,-199.8 364.17,-199.8 364.17,-205.8 358.17,-211.8 352.17,-211.8"/>
+<text xml:space="preserve" text-anchor="middle" x="276.58" y="-193.2" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">references/graphviz.md</text>
+<text xml:space="preserve" text-anchor="middle" x="276.58" y="-178.95" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">changed: rules for states</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>skill&#45;&gt;rules</title>
+<path fill="none" stroke="#94a3b8" d="M199.6,-267.92C206.65,-261.13 214.47,-253.55 221.58,-246.55 230.75,-237.53 240.69,-227.6 249.57,-218.67"/>
+<polygon fill="#94a3b8" stroke="#94a3b8" points="251.26,-220.45 254.46,-213.75 247.79,-216.99 251.26,-220.45"/>
+<text xml:space="preserve" text-anchor="middle" x="247.22" y="-237.05" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#334155">reads</text>
+</g>
+
+<g id="node5" class="node">
+<title>render</title>
+<path fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" d="M205.67,-123.9C205.67,-123.9 147.5,-123.9 147.5,-123.9 141.5,-123.9 135.5,-117.9 135.5,-111.9 135.5,-111.9 135.5,-99.9 135.5,-99.9 135.5,-93.9 141.5,-87.9 147.5,-87.9 147.5,-87.9 205.67,-87.9 205.67,-87.9 211.67,-87.9 217.67,-93.9 217.67,-99.9 217.67,-99.9 217.67,-111.9 217.67,-111.9 217.67,-117.9 211.67,-123.9 205.67,-123.9"/>
+<text xml:space="preserve" text-anchor="middle" x="176.58" y="-101.62" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">render.py</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>template&#45;&gt;render</title>
+<path fill="none" stroke="#94a3b8" d="M104.08,-167.9C118.04,-156.15 135.35,-141.59 149.55,-129.64"/>
+<polygon fill="#94a3b8" stroke="#94a3b8" points="150.9,-131.71 154.68,-125.33 147.75,-127.96 150.9,-131.71"/>
+</g>
+
+<g id="edge5" class="edge">
+<title>rules&#45;&gt;render</title>
+<path fill="none" stroke="#94a3b8" d="M250.57,-167.9C236.32,-156.15 218.66,-141.59 204.17,-129.64"/>
+<polygon fill="#94a3b8" stroke="#94a3b8" points="205.88,-127.88 198.92,-125.32 202.77,-131.66 205.88,-127.88"/>
+</g>
+
+<g id="node6" class="node">
+<title>output</title>
+<path fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" d="M222.54,-42.9C222.54,-42.9 130.62,-42.9 130.62,-42.9 124.62,-42.9 118.62,-36.9 118.62,-30.9 118.62,-30.9 118.62,-12 118.62,-12 118.62,-6 124.62,0 130.62,0 130.62,0 222.54,0 222.54,0 228.54,0 234.54,-6 234.54,-12 234.54,-12 234.54,-30.9 234.54,-30.9 234.54,-36.9 228.54,-42.9 222.54,-42.9"/>
+<text xml:space="preserve" text-anchor="middle" x="176.58" y="-24.3" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">One graph and</text>
+<text xml:space="preserve" text-anchor="middle" x="176.58" y="-10.05" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#1f2937">a change list</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>render&#45;&gt;output</title>
+<path fill="none" stroke="#94a3b8" d="M176.58,-87.41C176.58,-77.07 176.58,-63.7 176.58,-51.77"/>
+<polygon fill="#94a3b8" stroke="#94a3b8" points="179.04,-51.93 176.59,-44.93 174.14,-51.93 179.04,-51.93"/>
+</g>
+</g>
+</svg></div>
+  </main>
+</div>
+<script>const kd = {
+  data: JSON.parse(document.getElementById("kd-data").textContent),
+  read(key, allowed) {
+    try {
+      const value = localStorage.getItem(key);
+      return allowed.includes(value) ? value : allowed[0];
+    } catch {
+      return allowed[0];
+    }
+  },
+  write(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      return;
+    }
+  },
+  el(tag, props, children) {
+    const node = Object.assign(document.createElement(tag), props || {});
+    node.append(...(children || []));
+    return node;
+  },
+  theme(name, keep) {
+    document.documentElement.dataset.theme = name;
+    document.getElementById("kd-theme").textContent = name === "dark" ? "☀ Light" : "☾ Dark";
+    if (keep) {
+      kd.write("kd-theme", name);
+    }
+  },
+  toast(message) {
+    const box = document.getElementById("kd-toast");
+    box.textContent = message;
+    box.classList.add("show");
+    clearTimeout(kd.timer);
+    kd.timer = setTimeout(() => box.classList.remove("show"), 1600);
+  },
+  fallbackCopy(text) {
+    const focused = document.activeElement;
+    const area = kd.el("textarea", { value: text });
+    document.body.append(area);
+    area.select();
+    const done = document.execCommand("copy");
+    area.remove();
+    focused.focus();
+    return done;
+  },
+  copy(text) {
+    const done = () => kd.toast("Kroki link copied");
+    const failed = () => kd.toast(kd.fallbackCopy(text) ? "Kroki link copied" : "Copy failed: " + text);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, failed);
+    } else {
+      failed();
+    }
+  },
+};
+kd.system = matchMedia("(prefers-color-scheme: dark)").matches ? ["dark", "light"] : ["light", "dark"];
+kd.theme(kd.read("kd-theme", kd.system));
+document.getElementById("kd-theme").addEventListener("click", () => {
+  kd.theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+});
+const $ = (id) => document.getElementById(id);
+const stage = $("kd-stage");
+const canvas = $("kd-canvas");
+const svg = canvas.querySelector("svg");
+const view = { x: 0, y: 0, k: 1 };
+const size = { w: kd.data.width || 800, h: kd.data.height || 600 };
+const mapFit = Math.min(180 / size.w, 130 / size.h);
+const mapSize = { w: Math.max(24, Math.round(size.w * mapFit)), h: Math.max(24, Math.round(size.h * mapFit)) };
+const mapScale = { x: mapSize.w / size.w, y: mapSize.h / size.h };
+const byId = new Map([...svg.querySelectorAll("[id]")].reverse().map((el) => [el.id, el]));
+const find = (id) => byId.get(id);
+const nodes = kd.data.nodes.map((node) => ({ ...node, els: node.els.map(find).filter(Boolean) }));
+const edges = kd.data.edges.map((edge) => ({ ...edge, el: find(edge.el) })).filter((edge) => edge.el);
+const marks = ["kd-dim", "kd-sel", "kd-on", "kd-out", "kd-in", "kd-link", "kd-flow", "kd-rev"];
+let selected = -1;
+
+function apply() {
+  canvas.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`;
+  $("kd-zoom").textContent = `${Math.round(view.k * 100)}%`;
+  const box = stage.getBoundingClientRect();
+  const frame = $("kd-window").style;
+  const left = Math.max(0, -view.x / view.k);
+  const top = Math.max(0, -view.y / view.k);
+  frame.left = `${left * mapScale.x}px`;
+  frame.top = `${top * mapScale.y}px`;
+  frame.width = `${Math.max(4, (Math.min(size.w, (box.width - view.x) / view.k) - left) * mapScale.x)}px`;
+  frame.height = `${Math.max(4, (Math.min(size.h, (box.height - view.y) / view.k) - top) * mapScale.y)}px`;
+}
+
+function fitScale() {
+  return Math.min((stage.clientWidth - 48) / size.w, (stage.clientHeight - 48) / size.h, 3);
+}
+
+function zoomAt(factor, x, y) {
+  const k = Math.min(8, Math.max(Math.min(0.05, fitScale()), view.k * factor));
+  view.x = x - (x - view.x) * (k / view.k);
+  view.y = y - (y - view.y) * (k / view.k);
+  view.k = k;
+  apply();
+}
+
+function zoomCenter(factor) {
+  zoomAt(factor, stage.clientWidth / 2, stage.clientHeight / 2);
+}
+
+function centerOn(x, y, k) {
+  view.k = k;
+  view.x = stage.clientWidth / 2 - x * k;
+  view.y = stage.clientHeight / 2 - y * k;
+  apply();
+}
+
+function fit() {
+  centerOn(size.w / 2, size.h / 2, Math.max(0.001, fitScale()));
+}
+
+function pan(dx, dy) {
+  view.x += dx;
+  view.y += dy;
+  apply();
+}
+
+function middle(element) {
+  const box = element.getBoundingClientRect();
+  return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
+}
+
+function mainLine(edge) {
+  const lines = edge.el.matches("path, line") ? [edge.el] : [...edge.el.querySelectorAll("path, line")];
+  const drawn = lines.filter((line) => line.getTotalLength);
+  return drawn.sort((a, b) => b.getTotalLength() - a.getTotalLength())[0];
+}
+
+function startsAtTarget(edge, line) {
+  if (!nodes[edge.from].els[0] || !nodes[edge.to].els[0]) {
+    return false;
+  }
+  const ends = [0, line.getTotalLength()].map((at) => line.getPointAtLength(at).matrixTransform(line.getScreenCTM()));
+  const gap = (end, index) => {
+    const point = middle(nodes[index].els[0]);
+    return Math.hypot(point.x - end.x, point.y - end.y);
+  };
+  return gap(ends[0], edge.to) + gap(ends[1], edge.from) < gap(ends[0], edge.from) + gap(ends[1], edge.to);
+}
+
+function animate(edge) {
+  const line = mainLine(edge);
+  if (line) {
+    line.classList.add("kd-flow");
+    line.classList.toggle("kd-rev", startsAtTarget(edge, line));
+  }
+}
+
+function edgeMarks(edge, index) {
+  if (edge.from !== index && edge.to !== index) {
+    return ["kd-dim"];
+  }
+  if (!edge.directed) {
+    return ["kd-on", "kd-link"];
+  }
+  animate(edge);
+  return ["kd-on", edge.from === index ? "kd-out" : "kd-in"];
+}
+
+function neighbors(index) {
+  const groups = { out: new Set(), in: new Set(), link: new Set() };
+  edges.forEach((edge) => {
+    if (edge.from !== index && edge.to !== index) {
+      return;
+    }
+    const other = edge.from === index ? edge.to : edge.from;
+    groups[edge.directed ? (edge.from === index ? "out" : "in") : "link"].add(other);
+  });
+  return groups;
+}
+
+function detail(index) {
+  const box = $("kd-detail");
+  if (index < 0) {
+    box.replaceChildren(kd.el("p", { className: "muted", textContent: "Click a node to see what it connects to." }));
+    return;
+  }
+  const titles = { out: "→ sends to", in: "← receives from", link: "— linked with" };
+  const groups = neighbors(index);
+  const parts = [kd.el("h2", { textContent: nodes[index].label })];
+  Object.keys(titles).forEach((kind) => {
+    if (groups[kind].size) {
+      parts.push(kd.el("h3", { className: kind, textContent: `${titles[kind]} (${groups[kind].size})` }));
+      groups[kind].forEach((other) => parts.push(nodeButton(other)));
+    }
+  });
+  box.replaceChildren(...parts);
+}
+
+function select(index, reveal) {
+  selected = index;
+  const related = new Set([index]);
+  svg.querySelectorAll(marks.map((mark) => `.${mark}`).join(",")).forEach((el) => el.classList.remove(...marks));
+  edges.forEach((edge) => {
+    if (index >= 0) {
+      edge.el.classList.add(...edgeMarks(edge, index));
+    }
+    if (edge.from === index || edge.to === index) {
+      related.add(edge.from).add(edge.to);
+    }
+  });
+  nodes.forEach((node, other) => {
+    const mark = other === index ? "kd-sel" : related.has(other) ? "" : "kd-dim";
+    node.els.forEach((el) => mark && index >= 0 && el.classList.add(mark));
+  });
+  if (reveal && index >= 0 && nodes[index].els[0]) {
+    bringIntoView(nodes[index].els[0]);
+  }
+  detail(index);
+  list();
+}
+
+function bringIntoView(element) {
+  const point = middle(element);
+  const box = stage.getBoundingClientRect();
+  const inside = point.x > box.left && point.x < box.right && point.y > box.top && point.y < box.bottom;
+  if (!inside) {
+    pan(box.left + box.width / 2 - point.x, box.top + box.height / 2 - point.y);
+  }
+}
+
+function nodeButton(index) {
+  const button = kd.el("button", { textContent: nodes[index].label, ariaPressed: String(index === selected) });
+  button.addEventListener("click", () => {
+    select(index, true);
+    $("kd-nodes").querySelector("[aria-pressed=true]")?.focus();
+  });
+  return button;
+}
+
+function list() {
+  const query = $("kd-search").value.trim().toLowerCase();
+  const items = nodes
+    .map((node, index) => ({ index, label: node.label }))
+    .filter((item) => item.label.toLowerCase().includes(query))
+    .sort((a, b) => a.label.localeCompare(b.label))
+    .map((item) => kd.el("li", {}, [nodeButton(item.index)]));
+  const none = kd.el("li", { className: "muted", textContent: nodes.length ? "No node matches." : "No selectable nodes found." });
+  $("kd-nodes").replaceChildren(...(items.length ? items : [none]));
+}
+
+function drag(target, onMove, onClick) {
+  target.addEventListener("pointerdown", (down) => {
+    let last = down;
+    let moved = 0;
+    target.setPointerCapture(down.pointerId);
+    target.classList.add("dragging");
+    const move = (event) => {
+      moved += Math.abs(event.clientX - last.clientX) + Math.abs(event.clientY - last.clientY);
+      onMove(event, last);
+      last = event;
+    };
+    const stop = (event) => {
+      ["pointermove", "pointerup", "pointercancel"].forEach((name, at) => target.removeEventListener(name, at ? stop : move));
+      target.classList.remove("dragging");
+      if (moved < 4 && event.type === "pointerup") {
+        onClick(event, down);
+      }
+    };
+    target.addEventListener("pointermove", move);
+    target.addEventListener("pointerup", stop);
+    target.addEventListener("pointercancel", stop);
+  });
+}
+
+function mapMove(event) {
+  const box = $("kd-minimap").getBoundingClientRect();
+  centerOn((event.clientX - box.left) / mapScale.x, (event.clientY - box.top) / mapScale.y, view.k);
+}
+
+function setup() {
+  svg.setAttribute("width", size.w);
+  svg.setAttribute("height", size.h);
+  svg.style.width = `${size.w}px`;
+  svg.style.height = `${size.h}px`;
+  svg.style.maxWidth = "none";
+  nodes.forEach((node, index) => node.els.forEach((el) => el.setAttribute("data-kd-node", index)));
+  const map = $("kd-map");
+  map.width = mapSize.w;
+  map.height = mapSize.h;
+  $("kd-minimap").style.width = `${mapSize.w}px`;
+  $("kd-minimap").style.height = `${mapSize.h}px`;
+  map.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+  $("kd-engine").textContent = kd.data.engine;
+  $("kd-level").textContent = `${kd.data.level} · ${nodes.length} nodes · ${edges.length} edges`;
+  $("kd-side").hidden = nodes.length === 0;
+}
+
+function fromHash() {
+  let wanted = window.location.hash.slice(1);
+  try {
+    wanted = decodeURIComponent(wanted);
+  } catch {
+    wanted = "";
+  }
+  wanted = wanted.toLowerCase();
+  select(wanted ? nodes.findIndex((node) => node.label.toLowerCase() === wanted) : -1, true);
+}
+
+const keys = {
+  "+": () => zoomCenter(1.25),
+  "=": () => zoomCenter(1.25),
+  "-": () => zoomCenter(0.8),
+  0: fit,
+  1: () => centerOn(size.w / 2, size.h / 2, 1),
+  ArrowLeft: () => pan(60, 0),
+  ArrowRight: () => pan(-60, 0),
+  ArrowUp: () => pan(0, 60),
+  ArrowDown: () => pan(0, -60),
+  Escape: () => select(-1),
+  "/": () => $("kd-search").focus(),
+};
+
+setup();
+drag(stage, (event, last) => pan(event.clientX - last.clientX, event.clientY - last.clientY), (event, down) => {
+  const hit = down.target.closest("[data-kd-node]");
+  select(hit ? Number(hit.getAttribute("data-kd-node")) : -1);
+});
+drag($("kd-minimap"), mapMove, mapMove);
+$("kd-minimap").addEventListener("pointerdown", (event) => event.stopPropagation());
+stage.addEventListener("wheel", (event) => {
+  event.preventDefault();
+  const box = stage.getBoundingClientRect();
+  zoomAt(Math.exp(-event.deltaY * 0.0015), event.clientX - box.left, event.clientY - box.top);
+}, { passive: false });
+document.addEventListener("keydown", (event) => {
+  const typing = event.target.matches("input") && event.key !== "Escape";
+  if (keys[event.key] && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    keys[event.key]();
+  }
+});
+$("kd-in").addEventListener("click", () => zoomCenter(1.25));
+$("kd-out").addEventListener("click", () => zoomCenter(0.8));
+$("kd-fit").addEventListener("click", fit);
+$("kd-actual").addEventListener("click", keys[1]);
+$("kd-copy").addEventListener("click", () => kd.copy(kd.data.link));
+$("kd-search").addEventListener("input", list);
+window.addEventListener("pageshow", (event) => event.persisted || list());
+window.addEventListener("resize", apply);
+window.addEventListener("hashchange", fromHash);
+fromHash();
+fit();
+</script>
+</body>
+</html>

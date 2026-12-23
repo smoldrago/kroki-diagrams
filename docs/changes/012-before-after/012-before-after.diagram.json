@@ -1,0 +1,13 @@
+{
+  "title": "PR 012: before/after diagrams",
+  "engine": "graphviz",
+  "summary": "The skill can show what a change adds, removes and alters in one graph.",
+  "link": "https://kroki.io/graphviz/svg/eNqdU1tv0zAUfu-vsMJryJKm6W0KaC2LQJsEAiQeWoTc-KSx5tjBdlc2xH_nJE5v66Qh8mDZn479Xc4J42tN65KsoFAaftDCgia_e4Q4eKGpvGNcp19nPlmtcyWUTr1tyS14PimUtJJWkHrvQdyD5TntUMMfIY1id-huvYrjQZQkno-vd5-gKxCp9-kzCaP-tBNx4UQwTlFDZfDFtkyoPLU-kYqBgToNg0Hik0aeOw19UlOGm_j7JRI0ZWRhSlpDulK_fGLsg0ChWm0kA-YXXAhgjVrc7ARm4-wqmyO4AyaDq3g2RqAGueXMlmkU9A_6X_LfP_UfZf1JPMKKiuo1l6kXBtHYxyX0Ws3A1qj5jPsllvD5lAnVWm3bkjAYIQEyaPi5AWPJogv-W0ktYQoMsSU3S1k102C5kiQvqVzDWyfM3GFI-0tfbj7c3gYVW0pXxKZEwhbpLC9obgmyPs31Oovno6NcZ4MkDifHufZbIgtVLaiFPdcOMBeOK2DKLiVl7Kx31_PsXZYccYTJZDh8hkNvBPrdEWgoQIPMkaGd-Hv-eGrNleNc4gQ1Qv7XGpIwnOoDb3MM6geXsNrYenPoy0cJ3Q9IJYqhXTuI4MZ6p618_ca159AnRM5ybBObNha0JYVW1T8EtX_taWKUGe-0XU1Ra-gQ8CnkzCPmjF72_vT-ApxybiE=",
+  "kind": "diagram",
+  "width": 543,
+  "height": 623,
+  "source": "012-before-after.dot",
+  "svg": "012-before-after.svg",
+  "png": "012-before-after.png",
+  "viewer": "012-before-after.html"
+}

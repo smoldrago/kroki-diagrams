@@ -26,8 +26,8 @@ GALLERY = [sys.executable, str(SKILL / "scripts" / "gallery.py")]
 BROWSER = ["node", str(ROOT / "tools" / "browser.mjs")]
 MARKER = '<meta name="generator" content="kroki-diagrams gallery">'
 TEMPLATES = {"sequence.puml": "plantuml", "components.puml": "plantuml", "c4-container.puml": "c4plantuml",
-             "dependency-graph.dot": "graphviz", "flow.mmd": "mermaid", "timeline.mmd": "mermaid",
-             "data-model.erd": "erd"}
+             "dependency-graph.dot": "graphviz", "change.dot": "graphviz", "flow.mmd": "mermaid",
+             "timeline.mmd": "mermaid", "data-model.erd": "erd"}
 CHAIN = "digraph { rankdir=LR; " + " -> ".join(f"step{n}" for n in range(40)) + " }"
 LONG_SEQUENCE = "@startuml\n" + "".join(f"A -> B : call {n}\nB --> A : reply {n}\n" for n in range(45)) + "@enduml\n"
 HUB = "digraph { " + " ".join(f"hub -> n{n};" for n in range(9)) + " }"

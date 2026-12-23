@@ -51,6 +51,15 @@ Not drawn: nightly export (named in the README, no job found)
 
 When one kind of evidence covers many edges, such as an import graph made by a command, give the command once instead of a row per edge. When a description is the source, say so and give no table.
 
+## Before/after graphs: two revisions
+
+A before/after graph ([graphviz.md](graphviz.md)) shows two states, so each state needs its own proof, and rules 3 and 7 above apply to each state separately:
+
+- Read each revision itself, with `git show <revision>:<path>` or `git grep <pattern> <revision>`. The files in the working tree may belong to neither.
+- Prove a removed node or edge in the old revision, an added one in the new revision, and an unchanged one in both. For a planned change, the plan is the proof of the new state.
+- In the report, name both commits and give the table two columns, one per revision. Write "not there" where the edge does not exist.
+- In an audit, a removed edge is **confirmed** when the old revision has it and the new one does not.
+
 ## Auditing an existing diagram
 
 Use this when the user asks whether a diagram is still correct, or before you extend an old diagram of code.

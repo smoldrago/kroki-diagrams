@@ -83,4 +83,4 @@ All templates use one palette, so diagrams from different engines look related:
 | Edge | | `#64748B` | all relations |
 | Text | `#1F2937` | | labels |
 
-Rules: white background, Helvetica or Arial, rounded boxes, no shadows, no gradients. Color carries meaning (the roles above), never decoration; a diagram that uses only the default node color is fine. C4 diagrams keep the standard C4 colors, because readers know them.
+Rules: white background, Helvetica or Arial, rounded boxes, no shadows, no gradients. Color carries meaning (the roles above), never decoration; a diagram that uses only the default node color is fine. C4 diagrams keep the standard C4 colors, because readers know them. In a before/after graph the colors mean added, removed, and changed instead (see [graphviz.md](graphviz.md)).

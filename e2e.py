@@ -4,6 +4,7 @@ import functools
 import hashlib
 import http.server
 import json
+import multiprocessing
 import os
 import re
 import shutil
@@ -146,18 +147,24 @@ def check_lint_accepts_clean_files():
         expect(result.returncode == 0, f"lint rejected {name}:\n{result.stdout}{result.stderr}")
 
 
+def scratch_clone():
+    clone = TMP / "clone"
+    run(["git", "clone", "-q", str(ROOT), str(clone)], check=True)
+    for name in ("tools/lint.py", "eslint.config.mjs", "ruff.toml"):
+        shutil.copy2(ROOT / name, clone / name)
+    return clone
+
+
 def check_claude_hook_runs_lint():
     settings = json.loads((ROOT / ".claude" / "settings.json").read_text())
     entry = settings["hooks"]["PostToolUse"][0]
     expect({"Edit", "Write"} <= set(entry["matcher"].split("|")), "PostToolUse hook does not match Edit and Write")
     command = entry["hooks"][0]["command"]
-    environment = {**os.environ, "CLAUDE_PROJECT_DIR": str(ROOT)}
+    clone = scratch_clone()
+    environment = {**os.environ, "CLAUDE_PROJECT_DIR": str(clone)}
     expect(run(command, shell=True, env=environment).returncode == 0, "PostToolUse command fails on the clean repo")
-    probe = write(ROOT / "e2e_hook_probe.py", REJECTED["comment.py"][0])
-    try:
-        result = run(command, shell=True, env=environment)
-    finally:
-        probe.unlink()
+    write(clone / "e2e_hook_probe.py", REJECTED["comment.py"][0])
+    result = run(command, shell=True, env=environment)
     expect(result.returncode == 2 and "e2e_hook_probe.py" in result.stderr, "PostToolUse command missed a comment")
 
 
@@ -175,10 +182,7 @@ def check_git_hook_blocks_staged_violations():
     hooks = ROOT / run(["git", "config", "core.hooksPath"]).stdout.strip()
     expect(hooks.resolve() == (ROOT / ".githooks").resolve(),
            "this checkout does not use its own hook; run: git config core.hooksPath .githooks")
-    clone = TMP / "clone"
-    run(["git", "clone", "-q", str(ROOT), str(clone)], check=True)
-    for name in ("tools/lint.py", "eslint.config.mjs", "ruff.toml"):
-        shutil.copy2(ROOT / name, clone / name)
+    clone = scratch_clone()
     for setting in ("core.hooksPath=.githooks", "user.name=e2e", "user.email=e2e@example.invalid"):
         run(["git", "config", *setting.split("=")], clone, check=True)
     run(["git", "commit", "-qanm", "lint under test"], clone)
@@ -349,7 +353,8 @@ def check_render_survives_hostile_input():
 
 def browse(page, *steps, fragment=""):
     result = run(BROWSER + [page.resolve().as_uri() + fragment, json.dumps(steps)], timeout=120)
-    expect(result.returncode == 0, f"browser run on {page.name} failed:\n{result.stderr}")
+    expect(result.returncode == 0 and result.stdout.strip(),
+           f"browser run on {page.name} failed (exit {result.returncode}, output {result.stdout!r}):\n{result.stderr}")
     return json.loads(result.stdout)
 
 
@@ -899,12 +904,19 @@ def check_skill_runs_from_a_linked_install_in_another_project():
     self_contained(project / "docs" / "diagrams" / "index.html")
 
 
+def follow_parent():
+    parent = multiprocessing.parent_process()
+    threading.Thread(target=lambda: (parent.join(), os._exit(1)), daemon=True).start()
+
+
 def perform(name):
     global TMP
     TMP = SCRATCH / name
     TMP.mkdir(parents=True)
     try:
         globals()[name]()
+    except KeyboardInterrupt:
+        os._exit(130)
     except Exception as error:
         return f"FAIL {name}: {str(error) or type(error).__name__}"
     return f"PASS {name}"
@@ -919,7 +931,7 @@ def main():
     checks = [name for name in globals() if name.startswith("check_")]
     shutil.rmtree(SCRATCH, ignore_errors=True)
     failed = 0
-    with ProcessPoolExecutor(WORKERS) as pool:
+    with ProcessPoolExecutor(WORKERS, initializer=follow_parent) as pool:
         for line in pool.map(perform, checks):
             failed += line.startswith("FAIL")
             print(line, flush=True)

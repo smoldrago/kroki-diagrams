@@ -13,7 +13,7 @@ Turn code, documentation, or a description into a small, readable diagram that l
 
 ## Workflow
 
-Follow the steps in order. Do not skip step 6.
+Follow the steps in order. Do not skip step 6. One exception: when the user only asks whether an existing diagram is still correct, follow "Auditing an existing diagram" in [references/evidence.md](references/evidence.md) instead; you need nothing else from this file.
 
 ### 1. Read before you draw
 
@@ -65,7 +65,7 @@ Copy the matching file from `SKILL_DIR/templates/` and replace its content. The 
 - **Collapse repeated infrastructure.** Logging, metrics, auth middleware, config, and "everything talks to the database" edges become one node with a note, or are left out.
 - **Label edges with verbs** ("publishes", "reads"). Keep labels under about four words; move detail into a note or the text around the diagram.
 - **Name things as the code names them**, so a reader can search for them.
-- **Accent one or two nodes at most:** the subject or the entry point. When everything is accented, nothing is.
+- **Accent one or two nodes at most:** the subject or the entry point. When everything is accented, nothing is. The header color of ER tables and the bar color of Gantt charts belong to the shared style and do not count.
 
 Engine-specific syntax, layout levers, and the style blocks are in [references/plantuml.md](references/plantuml.md), [references/c4.md](references/c4.md), [references/graphviz.md](references/graphviz.md), [references/mermaid.md](references/mermaid.md), and [references/erd.md](references/erd.md). The reasoning behind the limits and the fixes for each layout warning are in [references/readability.md](references/readability.md).
 
@@ -109,7 +109,7 @@ End with a short report in this shape:
 - **Artifact:** the type you chose and, in one sentence, why it answers the request. One entry per diagram if you made several.
 - **Files:** the source, SVG, PNG, the viewer if any, and the gallery page (the path on the `gallery:` line), as repository paths.
 - **Link:** the `link:` line the tool printed (a `https://kroki.io/...` URL that opens in any browser).
-- **Sources:** the files and documents that informed the diagram, and anything you inferred instead of read. For a diagram of code, add the edge evidence: the commit and one `file:line` per edge, in the form shown in [references/evidence.md](references/evidence.md).
+- **Sources:** the files and documents that informed the diagram, and anything you inferred instead of read. For a diagram of code, add the edge evidence: the commit and one row per edge with its `file:line`, in the form shown in [references/evidence.md](references/evidence.md).
 - **Left out:** anything the user named that is not in the diagram, and why; in an overview of a repository also the top-level source folders it does not show. Write "nothing" if nothing.
 - **Source:** the diagram source in a fenced code block.
 
@@ -117,7 +117,7 @@ End with a short report in this shape:
 
 Edit the existing source file in place and render it again with the same command. Title and summary are kept when you do not pass them. Do not create a second folder for a new version of the same diagram.
 
-When the user asks whether a diagram is still correct, or before you extend an old diagram, audit it first: give each edge the verdict confirmed, wrong, or unconfirmed, as described in [references/evidence.md](references/evidence.md). If the user asked only for a check, report the verdicts and change nothing.
+Before you extend an old diagram of code, audit it as described in [references/evidence.md](references/evidence.md): new edges on top of false ones make it worse.
 
 ## Gallery
 

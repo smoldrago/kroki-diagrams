@@ -32,7 +32,7 @@ Add one `skinparam <element> { BackgroundColor … BorderColor … }` block per 
 Start from `templates/sequence.puml`.
 
 - Declare participants explicitly, in the order of first use from left to right: the actor first, stores and queues last. Use the right shape: `actor`, `participant`, `database`, `queue`.
-- Give long names an alias: `participant "Order API" as api`.
+- Give long names an alias: `participant "Order API" as api`. Accent the subject with a color after the alias: `participant "Order API" as api #DBEAFE`.
 - `->` is a call, `-->` is a return, `->>` is an asynchronous message. Do not draw a return for every call; draw the returns that carry information.
 - Use `activate` / `deactivate` only on the one or two participants whose work matters.
 - Group with `alt` / `else`, `opt`, `loop`, `par`, and `group Label`. Keep nesting to two levels.

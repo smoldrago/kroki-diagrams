@@ -17,7 +17,7 @@ MAX_PARTICIPANTS, MAX_MESSAGES = 8, 30
 MAX_CROSSINGS, CURVE_STEPS = 9, 12
 CURVE = re.compile(r"M[^A-Za-z]+(?:C[^A-Za-z]+)+")
 NODE_LIMITS = {"er": 12}
-BOLD = {"bold", "700"}
+BOLD, LINE_SPACING = {"bold", "700"}, 1.3
 NOTE = re.compile(r"GMN\d+")
 
 
@@ -159,15 +159,18 @@ def name_lines(texts):
     lines = [list(line) for _, line in groupby(texts, key=lambda node: node.get("y"))]
     name = lines[0] if lines else []
     for line in lines[1:]:
-        wrapped = heading(line[0]) and heading(line[0]) == heading(name[0])
-        if not wrapped and not words(name[-1]).endswith(","):
+        if not continues(name[-1], line[0]):
             break
         name += line
     return name
 
 
-def heading(node):
-    return node.get("font-weight") in BOLD and node.get("font-size")
+def continues(last, following):
+    gap = sum(numbers(following.get("y"))) - sum(numbers(last.get("y")))
+    size = last.get("font-size")
+    near = size == following.get("font-size") and 0 < gap <= LINE_SPACING * sum(numbers(size))
+    bold = {last.get("font-weight"), following.get("font-weight")} <= BOLD
+    return near and (bold or words(last).endswith(","))
 
 
 def words(element):

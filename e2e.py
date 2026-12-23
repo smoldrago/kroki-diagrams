@@ -586,6 +586,11 @@ SHAPES = {
                      "service\", \"Go\", \"Sends mail\")\nContainerDb(b, \"Outbox\", \"PostgreSQL\", \"Mail queue\")\n"
                      "Rel(a, b, \"Reads\")\n@enduml\n", "full support: 2 nodes, 1 edges", "#Outbox",
                      "Outbox ← receives from (1) Customer notification orchestration service"),
+    "members.puml": ("@startuml\nskinparam classFontStyle bold\nskinparam classAttributeFontStyle bold\n"
+                     "class Order {\nid: int\ntotal: int\n}\nclass Cart\nCart --> Order\n@enduml\n",
+                     "full support: 2 nodes, 1 edges", "#Cart", "Cart → sends to (1) Order"),
+    "record.dot": ("digraph { r [shape=record, label=\"{Name,|field a|field b}\"]; r -> x }",
+                   "full support: 2 nodes, 1 edges", "#x", "x ← receives from (1) Name,"),
 }
 
 

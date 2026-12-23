@@ -51,9 +51,10 @@ DENSITY = {
     "long.puml": (LONG_SEQUENCE, ["90 messages (limit 30)"], ["participants (limit", "nodes (limit", "px tall"]),
     "stereo.puml": (STEREO, ["'Hub' has 8 edges (limit 7)"], ["«"]),
     "tables.erd": (TABLES, ["13 nodes (limit 12)"], ["has", "edges between"]),
-    "tangle.dot": (f"digraph {{ {STRIPED_DOT} {FLAT_DOT} }}", ["edge crossings (limit 8)"], ["has", "nodes (limit"]),
-    "stripes.puml": (f"@startuml\n{STRIPED_PUML}@enduml\n", ["edge crossings (limit 8)"], ["has", "nodes (limit"]),
+    "tangle.dot": (f"digraph {{ {STRIPED_DOT} {FLAT_DOT} }}", ["edge crossings (limit 9)"], ["has", "nodes (limit"]),
+    "stripes.puml": (f"@startuml\n{STRIPED_PUML}@enduml\n", ["edge crossings (limit 9)"], ["has", "nodes (limit"]),
     "flat.dot": (f"digraph {{ {FLAT_DOT} }}", [], ["edge crossings", "has", "nodes (limit"]),
+    "layers.dot": ("digraph { {a; b; c} -> {x; y; z} }", [], ["edge crossings"]),
 }
 COUNTS = {
     "noted.puml": ("@startuml\ncomponent X\ncomponent Y\nX --> Y\n"

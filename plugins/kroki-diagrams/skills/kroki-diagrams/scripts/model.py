@@ -14,7 +14,7 @@ UNDIRECTED_LINKS = {"composition", "aggregation"}
 MAX_WIDTH, MAX_HEIGHT, MAX_RATIO, RATIO_FLOOR = 1600, 2000, 3, 1000
 MAX_NODES, MAX_EDGES_PER_NODE, MAX_DENSITY, DENSITY_FLOOR, SHOWN_HUBS = 25, 7, 1.5, 15, 3
 MAX_PARTICIPANTS, MAX_MESSAGES = 8, 30
-MAX_CROSSINGS, CURVE_STEPS = 8, 12
+MAX_CROSSINGS, CURVE_STEPS = 9, 12
 CURVE = re.compile(r"M[^A-Za-z]+(?:C[^A-Za-z]+)+")
 NODE_LIMITS = {"er": 12}
 NOTE = re.compile(r"GMN\d+")
@@ -93,11 +93,11 @@ def curve(group):
 
 def bezier(points, t):
     weights = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t ** 2 * (1 - t), t ** 3)
-    return tuple(sum(weight * point[axis] for weight, point in zip(weights, points)) for axis in (0, 1))
+    return tuple(round(sum(weight * point[axis] for weight, point in zip(weights, points)), 3) for axis in (0, 1))
 
 
 def cross(line, other):
-    return any(side(a, b, c) * side(a, b, d) < 0 and side(c, d, a) * side(c, d, b) < 0
+    return any((side(a, b, c) > 0) != (side(a, b, d) > 0) and (side(c, d, a) > 0) != (side(c, d, b) > 0)
                for a, b in zip(line, line[1:]) for c, d in zip(other, other[1:]))
 
 

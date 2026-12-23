@@ -56,7 +56,7 @@ The skill instructions (the `SKILL.md` and any reference files it loads on deman
 - **Readability.** Clarity is more important than completeness. Keep overview diagrams small. Force a dominant layout direction. Group related nodes. Collapse repeated infrastructure. Split diagrams instead of letting them grow past a readable size. Use a consistent visual style across engines.
 - **Verification.** After rendering, the agent must look at the rendered result (not only the source) and fix layout problems before it reports back. It must also re-read the request and confirm that every component, constraint, and grouping the user named is in the diagram.
 - **Interactive viewer for every graph diagram.** Every diagram with nodes and edges gets an interactive viewer by default. The user can turn it off, and can ask for one on a diagram without a graph.
-- **Report.** At the end, the agent gives a short report: what artifact type it chose, links to the files, which sources informed the diagram, and what it inferred or left out. It does not print the diagram source, the evidence per edge, or the long shareable Kroki link unless the user asks; the viewer and the gallery have a button that copies the link. When the user asks whether an existing diagram is correct, the evidence per edge is the answer and is shown.
+- **Report.** At the end, the agent tells the user what artifact type it chose, where the files are, the shareable Kroki link, and which sources informed the diagram, and shows the diagram source.
 - **Scope of use.** The skill is for diagrams and structured text artifacts. It is not for UI mockups, freeform graphics, image editing, screenshots, slides, or charts of numerical data.
 
 ### R2. Render tool

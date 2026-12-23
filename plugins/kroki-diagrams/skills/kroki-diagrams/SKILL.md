@@ -90,10 +90,11 @@ python3 SKILL_DIR/scripts/render.py docs/diagrams/checkout-request-flow/checkout
 A render that succeeded is not yet a good diagram. Do all of this before you report:
 
 1. **Open the PNG** (`<name>.png`) with your image-reading tool and look at it. Do not judge the layout from the source.
-2. **Look for these defects in the picture:** a label that is cut off, too small, or on top of something; edges that cross where another order or direction would avoid it; an edge that runs through a node it does not belong to; an edge label far from its edge; no clear reading direction; something huge next to something tiny; a crowded corner next to an empty half. Name the worst defect you see and fix it. If you see none, say for each item what in the picture rules it out; "looks fine" is not a check.
+2. **Look for these defects in the picture:** a label that is cut off, too small, or on top of something; edges that cross where another order or direction would avoid it; an edge that runs through a node it does not belong to; an edge label far from its edge; no clear reading direction; something huge next to something tiny; a crowded corner next to an empty half. Name the worst defect you see and fix it. If you see none, note for each item what in the picture rules it out (not in the report); "looks fine" is not a check.
 3. **Act on every `layout warning` line** from the tool. [references/readability.md](references/readability.md) lists the fix for each one.
 4. **Re-read the request** and your "must appear" list from step 1. Confirm that every named component, constraint, and grouping is in the diagram with the name the user used. Add what is missing; if you left something out on purpose, you must say so in the report.
-5. Fix the source and render again. Repeat until the picture is clean. Two or three rounds are normal.
+5. **Check every edge** of a diagram of code in the final source against the code, as "Check every edge before you report" in [references/evidence.md](references/evidence.md) describes. Remove an edge without evidence.
+6. Fix the source and render again. Repeat until the picture is clean. Two or three rounds are normal.
 
 ### 7. Check the interactive viewer
 
@@ -108,12 +109,12 @@ A viewer does not make a tangled diagram readable. Fix every warning about nodes
 End with a short report. The reader opens the files, so give the links and what the picture cannot show:
 
 - **Artifact:** the type you chose and, in one sentence, why it answers the request. One entry per diagram if you made several.
-- **Links:** for each diagram the viewer (the PNG when there is no viewer) and the source file, and once the gallery page (the path on the `gallery:` line). Write them as links or paths that open from the conversation.
+- **Links:** for each diagram the source file and the page or picture to open: the viewer, without a viewer the PNG, without a PNG the SVG. Then once the gallery page, when the tool printed a `gallery:` line. Write them as links or paths that open from the conversation.
 - **Sources:** one line with the main files or folders you read. For a diagram of code, add the commit, and that every edge was checked against it.
 - **Inferred:** what you inferred instead of read, and each edge with a side you could not check. Leave this line out when there is nothing.
 - **Left out:** anything the user named that is not in the diagram, and why; in an overview of a repository also the top-level source folders it does not show. Write "nothing" if nothing.
 
-Do not print the diagram source, the list of evidence per edge, or the long `https://kroki.io/...` URL from the `link:` line. Give one of them only when the user asks for it. For a link to share outside the repository, name the "Copy link" button in the viewer and the gallery.
+Do not print the diagram source, the list of evidence per edge, or the long `https://kroki.io/...` URL from the `link:` line. Give one of them only when the user asks for it. The "Copy link" button in the viewer and on the gallery card copies that URL; when the user wants to share a diagram that has neither, give the URL.
 
 ## Updating an existing diagram
 

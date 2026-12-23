@@ -76,4 +76,4 @@ Use this when the user asks whether a diagram is still correct, or before you ex
    - one sentence that answers the question: correct, or how many edges are wrong and missing,
    - the commit you read, and a table with one row per edge: edge, verdict, evidence,
    - what is missing from the diagram, and the edits you propose.
-5. If the user asked for an update, edit the source: fix what is wrong, add what is missing, and mark or remove an unconfirmed edge only after you name it in the report. Then continue with the render step of the skill. In the report of step 8, add one line for each edge that was wrong, missing, or unconfirmed, and do not list the confirmed ones.
+5. If the user asked for an update, edit the source: fix what is wrong, add what is missing, and mark or remove an unconfirmed edge. Then continue with the render step of the skill. In the report of step 8, add one line for each edge that was wrong, missing, or unconfirmed, and what you did with it; do not list the confirmed ones. When the user also asked whether the diagram is correct, print the sentence and the table of point 4 too.

@@ -1,0 +1,13 @@
+{
+  "title": "PR 016: short report",
+  "engine": "mermaid",
+  "summary": "The edge check stays in the agent's notes; the report gives links and what was inferred or left out.",
+  "link": "https://kroki.io/mermaid/svg/eNpVkU2P2jAQhu_8ipER6iWopRB2iapdbQJR74vaA9qDcSaJFWMje6BLgf9e29kVNJdR5n3nmQ-PRmepJWVwZtTiDlkGbMsdsgRYbTSVfCfVKWR_ojoiScETeLGSqwQc127s0Mo6uGP5L-6lrULHAjEAXuXfCJ3M9u_Btrdyx-2pMMrYkB-Wj-VLWdxJubEV2pthOp1N0vTOsMZ3usmT8vti-hBkJTXe8vPZw-wxD3mhDo7Q5l3TN4zfvRAbRq3Il-lqwq7X62g0qJX5I1puCdb5AEC0KLoNK0IAPKI9AVYN_tjar0-84VI7An8EEKZC9gbj8RNw12F1Zr9bTlDJKsjRfvBXCyLUxj6zq4dHZ6i5cO_kjeW7C2hD6DZsdZQVaoHgiJ8cSB0ZoRVvUNMX1xvZ238c6Z3kS6RSfiRrUdDzBSi8zoatQ8ji_Emk-XUqKSjxi_XNIi1y4yYW98bShr22Pnz8ZeAv3rkeIHWNvkmVgMKawBwoEoTizi2x9tfjuvGj1X6ebLgqymWZJo6s6TAbfksX8_kiEeHxso8X_Szuh0j6lp-YwT8ZBOCp",
+  "kind": "flowchart-v2",
+  "width": 360,
+  "height": 587,
+  "source": "016-short-report.mmd",
+  "svg": "016-short-report.svg",
+  "png": "016-short-report.png",
+  "viewer": "016-short-report.html"
+}

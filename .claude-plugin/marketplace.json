@@ -11,7 +11,7 @@
       "name": "kroki-diagrams",
       "source": "./plugins/kroki-diagrams",
       "description": "Agent skill that turns code, docs or a description into readable diagrams (PlantUML, C4, Graphviz, Mermaid, ERD) rendered through Kroki, with an interactive viewer and a gallery.",
-      "version": "2.1.1",
+      "version": "2.1.2",
       "license": "MIT",
       "keywords": ["diagrams", "kroki", "plantuml", "c4", "graphviz", "mermaid"]
     }

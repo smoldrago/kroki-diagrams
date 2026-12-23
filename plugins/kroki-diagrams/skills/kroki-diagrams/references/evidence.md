@@ -34,9 +34,11 @@ Folder names, file names, comments, and the order of steps in a README tell you 
 6. **Account for every top-level source folder** in an overview: it is a node, it is part of a node, or it is under "Left out" in the report.
 7. **Check every name in the picture.** A path, table, topic, or class in a label must exist with exactly that spelling.
 
-## Edge evidence in the report
+## Check every edge before you report
 
-List one row per edge, with every line the table above asks for: the line that makes the edge true, not the first line of the file. State the short hash of the commit you read, and say so when the working tree had uncommitted changes.
+Do this check for every diagram of code, but keep it in your working notes: do not print the list in the report and do not write it to a file in the repository. Remove every edge that has no line. The report gives only the commit, that the edges were checked, and what you inferred, could not check, or left out. Show the list when the user asks for the evidence.
+
+Note one row per edge, with every line the table above asks for: the line that makes the edge true, not the first line of the file. Note the short hash of the commit you read, and say so in the report when the working tree had uncommitted changes.
 
 ```text
 Read at 1a2b3c4 (working tree clean)
@@ -49,7 +51,7 @@ Order API -> Payment provider services/orders/pay.py:88 (their side not checked)
 Not drawn: nightly export (named in the README, no job found)
 ```
 
-When one kind of evidence covers many edges, such as an import graph made by a command, give the command once instead of a row per edge. When a description is the source, say so and give no table.
+When one kind of evidence covers many edges, such as an import graph made by a command, note the command once instead of a row per edge. When a description is the source, there is no list; name the description in the report.
 
 ## Before/after graphs: two revisions
 
@@ -57,7 +59,7 @@ A before/after graph ([graphviz.md](graphviz.md)) shows two states, so each stat
 
 - Read each revision itself, with `git show <revision>:<path>` or `git grep <pattern> <revision>`. The files in the working tree may belong to neither.
 - Prove a removed node or edge in the old revision, an added one in the new revision, and an unchanged one in both. For a planned change, the plan is the proof of the new state.
-- In the report, name both commits and give the table two columns, one per revision. Write "not there" where the edge does not exist.
+- Give the list in your notes two columns, one per revision, with "not there" where the edge does not exist. In the report, name both commits.
 - In an audit, a removed edge is **confirmed** when the old revision has it and the new one does not.
 
 ## Auditing an existing diagram
@@ -70,8 +72,8 @@ Use this when the user asks whether a diagram is still correct, or before you ex
    - **wrong:** the code does something else (another direction, another target), or you read all the code of the source node and the connection is not there. Say what you read.
    - **unconfirmed:** you could not read enough to decide, for example because one side is in another repository.
 3. Go the other way: from the entry point, list the connections that the code has and the diagram does not show. Report those between nodes that are already in the diagram, and new nodes of the same level. Leave out detail below the level of the diagram.
-4. If the user asked only for a check, report and stop. Change and render nothing. This report replaces the one in step 8 of the skill:
+4. If the user asked only for a check, report and stop. Change and render nothing. Here the evidence is the answer, so print it. This report replaces the one in step 8 of the skill:
    - one sentence that answers the question: correct, or how many edges are wrong and missing,
    - the commit you read, and a table with one row per edge: edge, verdict, evidence,
    - what is missing from the diagram, and the edits you propose.
-5. If the user asked for an update, edit the source: fix what is wrong, add what is missing, and mark or remove an unconfirmed edge only after you name it in the report. Then continue with the render step of the skill.
+5. If the user asked for an update, edit the source: fix what is wrong, add what is missing, and mark or remove an unconfirmed edge. Then continue with the render step of the skill. In the report of step 8, add one line for each edge that was wrong, missing, or unconfirmed, and what you did with it; do not list the confirmed ones. When the user also asked whether the diagram is correct, print the sentence and the table of point 4 too.

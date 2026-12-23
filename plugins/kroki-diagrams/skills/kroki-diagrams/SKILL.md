@@ -20,9 +20,9 @@ Follow the steps in order. Do not skip step 6. One exception: when the user only
 Read the code, documentation, or request that the diagram must describe. Write down two lists before you choose anything:
 
 - **Must appear:** every component, actor, constraint, and grouping the user named, in their words.
-- **Sources:** the files and documents you actually read. You report them at the end.
+- **Sources:** the files and documents you actually read. You need them for the edge check and for the report.
 
-Draw only what the sources support, and mark everything you inferred in the report. **No evidence, no edge:** when the diagram describes code you can read, every edge needs a line of code or configuration that makes it true. Folder names and the order of steps in a README are hints, not evidence. Read [references/evidence.md](references/evidence.md) before you draw code; it says what proves each kind of edge and how to list the proof in the report. Note the file and line while you read, so you do not have to search again.
+Draw only what the sources support, and mark everything you inferred in the report. **No evidence, no edge:** when the diagram describes code you can read, every edge needs a line of code or configuration that makes it true. Folder names and the order of steps in a README are hints, not evidence. Read [references/evidence.md](references/evidence.md) before you draw code; it says what proves each kind of edge and how to check every edge. Note the file and line while you read, so you do not have to search again. These notes are for your own check; do not print them in the report.
 
 ### 2. Choose the artifact from the intent, then the engine
 
@@ -90,10 +90,11 @@ python3 SKILL_DIR/scripts/render.py docs/diagrams/checkout-request-flow/checkout
 A render that succeeded is not yet a good diagram. Do all of this before you report:
 
 1. **Open the PNG** (`<name>.png`) with your image-reading tool and look at it. Do not judge the layout from the source.
-2. **Look for these defects in the picture:** a label that is cut off, too small, or on top of something; edges that cross where another order or direction would avoid it; an edge that runs through a node it does not belong to; an edge label far from its edge; no clear reading direction; something huge next to something tiny; a crowded corner next to an empty half. Name the worst defect you see and fix it. If you see none, say for each item what in the picture rules it out; "looks fine" is not a check.
+2. **Look for these defects in the picture:** a label that is cut off, too small, or on top of something; edges that cross where another order or direction would avoid it; an edge that runs through a node it does not belong to; an edge label far from its edge; no clear reading direction; something huge next to something tiny; a crowded corner next to an empty half. Name the worst defect you see and fix it. If you see none, note for each item what in the picture rules it out (not in the report); "looks fine" is not a check.
 3. **Act on every `layout warning` line** from the tool. [references/readability.md](references/readability.md) lists the fix for each one.
 4. **Re-read the request** and your "must appear" list from step 1. Confirm that every named component, constraint, and grouping is in the diagram with the name the user used. Add what is missing; if you left something out on purpose, you must say so in the report.
-5. Fix the source and render again. Repeat until the picture is clean. Two or three rounds are normal.
+5. **Check every edge** of a diagram of code in the final source against the code, as "Check every edge before you report" in [references/evidence.md](references/evidence.md) describes. Remove an edge without evidence.
+6. Fix the source and render again. Repeat until the picture is clean. Two or three rounds are normal.
 
 ### 7. Check the interactive viewer
 
@@ -105,14 +106,15 @@ A viewer does not make a tangled diagram readable. Fix every warning about nodes
 
 ### 8. Report
 
-End with a short report in this shape:
+End with a short report. The reader opens the files, so give the links and what the picture cannot show:
 
 - **Artifact:** the type you chose and, in one sentence, why it answers the request. One entry per diagram if you made several.
-- **Files:** the source, SVG, PNG, the viewer if any, and the gallery page (the path on the `gallery:` line), as repository paths.
-- **Link:** the `link:` line the tool printed (a `https://kroki.io/...` URL that opens in any browser).
-- **Sources:** the files and documents that informed the diagram, and anything you inferred instead of read. For a diagram of code, add the edge evidence: the commit and one row per edge with its `file:line`, in the form shown in [references/evidence.md](references/evidence.md).
+- **Links:** for each diagram the source file and the page or picture to open: the viewer, without a viewer the PNG, without a PNG the SVG. Then once the gallery page, when the tool printed a `gallery:` line. Write them as links or paths that open from the conversation.
+- **Sources:** one line with the main files or folders you read. For a diagram of code, add the commit, and that every edge was checked against it.
+- **Inferred:** what you inferred instead of read, and each edge with a side you could not check. Leave this line out when there is nothing.
 - **Left out:** anything the user named that is not in the diagram, and why; in an overview of a repository also the top-level source folders it does not show. Write "nothing" if nothing.
-- **Source:** the diagram source in a fenced code block.
+
+Do not print the diagram source, the list of evidence per edge, or the long `https://kroki.io/...` URL from the `link:` line. Give one of them only when the user asks for it. The "Copy link" button in the viewer and on the gallery card copies that URL; when the user wants to share a diagram that has neither, give the URL.
 
 ## Updating an existing diagram
 

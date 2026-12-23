@@ -135,7 +135,7 @@ def render(args):
         files[html_path] = viewer.build(svg, meta, graph).encode("utf-8") if wanted else None
     files[meta_path] = (json.dumps(meta, indent=2) + "\n").encode("utf-8")
     save(source, files)
-    report(source, meta, graph, svg)
+    report(source, meta, graph, svg, root)
     viewer_notes(args, html_path, ours and not wanted, foreign and graph["level"] == "full")
     if args.gallery:
         update_gallery(Path(os.path.relpath(Path(os.path.abspath(source)).parent.parent)))
@@ -179,7 +179,7 @@ def update_gallery(folder):
     print(f"gallery: {target} ({count} diagrams)")
 
 
-def report(source, meta, graph, svg):
+def report(source, meta, graph, svg, root):
     print(f"svg: {source.with_name(meta['svg'])}")
     print(f"png: {source.with_name(meta['png']) if meta['png'] else 'not available for engine ' + meta['engine']}")
     if meta["viewer"]:
@@ -188,7 +188,7 @@ def report(source, meta, graph, svg):
     print(f"meta: {source.with_suffix('.diagram.json')}")
     print(f"link: {meta['link']}")
     problems = model.layout_problems(meta["width"], meta["height"], meta["kind"]) + model.graph_problems(
-        graph, meta["kind"])
+        root, graph, meta["kind"])
     if meta["engine"] == "mermaid" and DROPPED_FONT.search(svg):
         problems.append('Mermaid dropped the font, so text without its own font falls back to serif: put "fontFamily" '
                         'at the top level of the init block, not in "themeVariables", where a value with a hyphen is '

@@ -3,6 +3,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from collections import Counter
+from itertools import combinations
 
 TALL_KINDS = {"sequence"}
 WIDE_KINDS = {"gantt", "timeline", "timing", "chronology", "journey", "gitgraph"}
@@ -13,6 +14,8 @@ UNDIRECTED_LINKS = {"composition", "aggregation"}
 MAX_WIDTH, MAX_HEIGHT, MAX_RATIO, RATIO_FLOOR = 1600, 2000, 3, 1000
 MAX_NODES, MAX_EDGES_PER_NODE, MAX_DENSITY, DENSITY_FLOOR, SHOWN_HUBS = 25, 7, 1.5, 15, 3
 MAX_PARTICIPANTS, MAX_MESSAGES = 8, 30
+MAX_CROSSINGS, CURVE_STEPS = 9, 12
+CURVE = re.compile(r"M[^A-Za-z]+(?:C[^A-Za-z]+)+")
 NODE_LIMITS = {"er": 12}
 NOTE = re.compile(r"GMN\d+")
 
@@ -57,13 +60,49 @@ def layout_problems(width, height, kind):
     return problems
 
 
-def graph_problems(graph, kind):
+def graph_problems(root, graph, kind):
     nodes, edges = graph["nodes"], graph["edges"]
     if kind in WIDE_KINDS or not nodes:
         return []
     if kind in TALL_KINDS:
         return sequence_problems(len(nodes), len(edges))
-    return size_problems(len(nodes), len(edges), NODE_LIMITS.get(kind, MAX_NODES)) + hub_problems(nodes, edges)
+    problems = size_problems(len(nodes), len(edges), NODE_LIMITS.get(kind, MAX_NODES)) + hub_problems(nodes, edges)
+    return problems or crossing_problems(crossings(root, edges))
+
+
+def crossing_problems(count):
+    if count <= MAX_CROSSINGS:
+        return []
+    return [f"{count} edge crossings (limit {MAX_CROSSINGS}): regroup so that connected nodes share a group, remove a "
+            "group that cuts across the flow, or split the diagram"]
+
+
+def crossings(root, edges):
+    groups = {element.get("id"): element for element in root.iter() if element.get("id")}
+    curves = [({edge["from"], edge["to"]}, curve(groups[edge["el"]])) for edge in edges]
+    return sum(not ends & others and cross(line, other) for (ends, line), (others, other) in combinations(curves, 2))
+
+
+def curve(group):
+    drawn = next((element.get("d", "") for element in group.iter() if local(element) == "path"), "")
+    values = numbers(drawn) if CURVE.fullmatch(drawn) else []
+    points = list(zip(values[::2], values[1::2]))
+    return points[:1] + [bezier(points[start:start + 4], step / CURVE_STEPS)
+                         for start in range(0, len(points) - 3, 3) for step in range(1, CURVE_STEPS + 1)]
+
+
+def bezier(points, t):
+    weights = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t ** 2 * (1 - t), t ** 3)
+    return tuple(round(sum(weight * point[axis] for weight, point in zip(weights, points)), 3) for axis in (0, 1))
+
+
+def cross(line, other):
+    return any((side(a, b, c) > 0) != (side(a, b, d) > 0) and (side(c, d, a) > 0) != (side(c, d, b) > 0)
+               for a, b in zip(line, line[1:]) for c, d in zip(other, other[1:]))
+
+
+def side(a, b, point):
+    return (b[0] - a[0]) * (point[1] - a[1]) - (b[1] - a[1]) * (point[0] - a[0])
 
 
 def sequence_problems(participants, messages):

@@ -125,7 +125,6 @@ The README gives the exact commands per harness. The tools find their own files 
 
 - **No shell scripts.** The lint tool (which is also the git hook) and the e2e script are Python, so `ruff` covers them and only two linters are needed.
 - **One lint entry point** for both hooks, so the Claude Code hook and the git hook can never disagree.
-- **LOC measure for rule 4:** product code only, with the `cloc` command in `CLAUDE.md`, total `code` column. The first nine PRs also counted `e2e.py`, the skill instructions and the README, which a reduction attempt may not change, so the 15% bar was almost out of reach.
 - **Python for the tools.** `python3` is present on macOS and Linux developer machines, the standard library covers HTTP, zlib, JSON and XML, and `ruff` gives the required complexity lint.
 - **PNG comes from Kroki**, not from a local rasterizer: no third-party package may be required.
 - **Metadata per source file** (`<name>.diagram.json`), not per folder, so a folder that holds two sources with different names still works. Two sources with the same stem would share their outputs; the tool refuses the second one.
